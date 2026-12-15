@@ -1366,9 +1366,10 @@
           <label class="flex flex-col gap-1 font-bold text-slate-700">
             <span>KI-Anbieter:</span>
             <select id="ai-provider-select" class="border border-slate-300 rounded-xl px-2.5 py-2 bg-white font-semibold">
+              <option value="proxy">✨ SPIKE KI-Coach (Direkt bereit, ohne Key)</option>
               <option value="ollama">💻 Lokal auf diesem Mac (Ollama / Offline)</option>
               <option value="compatible">🏛️ Uni / DSGVO / OpenAI-kompatibel</option>
-              <option value="gemini">✨ Google Gemini API</option>
+              <option value="gemini">🔑 Eigener Google Gemini API-Key</option>
               <option value="openai">💬 OpenAI API (GPT)</option>
               <option value="offline">🧩 Lokaler Offline-Coach (ohne API)</option>
             </select>
@@ -1826,8 +1827,8 @@
     runToken: 0,
     activeChains: new Set(),
     selectedBlockId: null,
-    projects: [createStarterProject("Projekt 1")],
-    activeProjectIdx: 0,
+    projects: [],
+    activeProjectIdx: -1,
     undoStack: [],
     redoStack: [],
     tmClasses: ["linker Arm oben", "rechter Arm oben", "neutral"],
@@ -6623,12 +6624,23 @@ Stufe 3 (Konkrete Umsetzung): Hilf beim sauberen Einsetzen einer Variable in den
     }
   ];
 
+  const DEFAULT_PROXY_URL = "https://spike-ki-proxy.marc-tecklenborg.workers.dev";
+
   const AI_PROVIDER_DEFAULTS = {
+    proxy: {
+      label: "KI-Coach aktiv",
+      baseUrl: DEFAULT_PROXY_URL,
+      model: "gemini-3.5-flash-lite",
+      models: ["gemini-3.5-flash-lite", "gemini-2.5-flash"],
+      needsKey: false,
+      showBaseUrl: true,
+      keyHint: "Kein API-Key nötig – läuft sicher über deinen Cloudflare-Schul-Proxy"
+    },
     gemini: {
       label: "Google Gemini",
       baseUrl: "https://generativelanguage.googleapis.com/v1beta",
-      model: "gemini-2.5-flash",
-      models: ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-pro"],
+      model: "gemini-3.5-flash-lite",
+      models: ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-pro"],
       needsKey: true,
       showBaseUrl: false,
       keyHint: "Kostenloser API-Key unter aistudio.google.com"
@@ -6692,9 +6704,9 @@ Regeln:
 
   const AICoach = {
     config: {
-      provider: "offline",
-      baseUrl: "",
-      model: "gemini-2.5-flash",
+      provider: "proxy",
+      baseUrl: DEFAULT_PROXY_URL,
+      model: "gemini-3.5-flash-lite",
       apiKey: "",
       rememberKey: true,
       style: "socratic",
@@ -6875,7 +6887,9 @@ Regeln:
       let labelText = "Offline-Coach";
       if (this.isExternalActive(cfg)) {
         dotCls = "w-2 h-2 rounded-full bg-emerald-500 shrink-0";
-        labelText = String(cfg.model || AI_PROVIDER_DEFAULTS[cfg.provider]?.label || "KI").slice(0, 22);
+        labelText = cfg.provider === "proxy"
+          ? "KI-Coach aktiv"
+          : String(cfg.model || AI_PROVIDER_DEFAULTS[cfg.provider]?.label || "KI").slice(0, 22);
       } else if (cfg.provider !== "offline") {
         dotCls = "w-2 h-2 rounded-full bg-amber-500 shrink-0";
         labelText = "API-Key fehlt";
@@ -7258,23 +7272,32 @@ Regeln:
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
         if (cfg.provider === "gemini") {
-          const model = (cfg.model || "gemini-2.5-flash").trim();
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent((cfg.apiKey || "").trim())}`;
+          const model = (cfg.model || "gemini-3.5-flash-lite").trim();
+          const key = (cfg.apiKey || "").trim();
           const contents = messages.map(m => ({
             role: m.role === "assistant" ? "model" : "user",
             parts: [{ text: m.text }]
           }));
-          const res = await fetch(url, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            signal: controller.signal,
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: systemPrompt }] },
-              contents,
-              generationConfig: { temperature: 0.65, maxOutputTokens: 750 }
-            })
+          const bodyStr = JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents,
+            generationConfig: { temperature: 0.65, maxOutputTokens: 1500 }
           });
-          const data = await res.json().catch(() => ({}));
+          const endpoints = [`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`];
+          if (key.startsWith("AQ.")) {
+            endpoints.push(`https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent`);
+          }
+          let res = null, data = {};
+          for (const ep of endpoints) {
+            res = await fetch(ep, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+              signal: controller.signal,
+              body: bodyStr
+            });
+            data = await res.json().catch(() => ({}));
+            if (res.ok || (res.status !== 401 && res.status !== 403)) break;
+          }
           if (!res.ok) {
             throw new Error(data?.error?.message || `Gemini HTTP ${res.status}`);
           }
@@ -7283,10 +7306,12 @@ Regeln:
           return text;
         }
 
-        // OpenAI, Uni/DSGVO OpenAI-kompatibel (GWDG SAIA, Mistral, OpenRouter) & lokales Ollama
+        // Schul-Proxy (Cloudflare Worker), OpenAI, Uni/DSGVO OpenAI-kompatibel & lokales Ollama
         const meta = AI_PROVIDER_DEFAULTS[cfg.provider] || AI_PROVIDER_DEFAULTS.compatible;
         const base = (cfg.baseUrl || meta.baseUrl).trim().replace(/\/+$/, "");
-        const url = base.endsWith("/chat/completions") ? base : `${base}/chat/completions`;
+        const url = cfg.provider === "proxy"
+          ? base
+          : (base.endsWith("/chat/completions") ? base : `${base}/chat/completions`);
         const headers = { "Content-Type": "application/json" };
         if ((cfg.apiKey || "").trim()) {
           headers["Authorization"] = `Bearer ${cfg.apiKey.trim()}`;
