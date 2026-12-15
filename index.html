@@ -1146,8 +1146,8 @@
 
         <div id="chat-messages" class="flex-1 overflow-y-auto p-3 flex flex-col gap-2 text-xs">
           <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-slate-700 leading-relaxed">
-            <strong>Hallo! Ich bin dein SPIKE KI-Coach.</strong><br/>
-            Ich sehe deine aktuellen Blöcke, Ports, Sensoren und kenne deine aktuelle Aufgabe. Frag mich jederzeit, wenn du einen Tipp brauchst!
+            <strong>SPIKE KI-Coach bereit.</strong><br/>
+            Ich sehe deine aktuellen Blöcke, Ports und Sensoren. Stell eine konkrete Frage oder lass deinen Code kurz prüfen.
           </div>
         </div>
         <div class="p-2 border-t border-slate-100 flex flex-wrap gap-1">
@@ -1378,6 +1378,7 @@
           <label class="flex flex-col gap-1 font-bold text-slate-700">
             <span>Pädagogischer Coaching-Stil (Studie):</span>
             <select id="ai-style-select" class="border border-slate-300 rounded-xl px-2.5 py-2 bg-white font-semibold">
+              <option value="critical">🔎 Kritisch & knapp (sachlich, kein Lobhudeln)</option>
               <option value="socratic">🦉 Sokratischer Lern-Coach (Tipps statt Lösung)</option>
               <option value="direct">🛠️ Direkter Debugging-Helfer</option>
               <option value="creative">💡 Kreativer Ideen- & Problemlöse-Partner</option>
@@ -6545,7 +6546,7 @@
   // =========================================================================
   // 9B. ECHTER KI-COACH (GEMINI, OPENAI, UNI/GWDG SAIA, OLLAMA & SMART OFFLINE)
   // =========================================================================
-  const AI_CONFIG_STORAGE_KEY = "spike_ki_studio_v2_ai_config";
+  const AI_CONFIG_STORAGE_KEY = "spike_ki_studio_v3_ai_config";
   const AI_SESSION_KEY_STORAGE = "spike_ki_studio_v2_ai_session_key";
   const AI_TASKS_STORAGE_KEY = "spike_ki_studio_v3_tasks";
 
@@ -6620,7 +6621,7 @@ Stufe 3 (Konkrete Umsetzung): Hilf beim sauberen Einsetzen einer Variable in den
       studentBrief: "",
       aiKnowledge: "Die Kinder dürfen frei mit LEGO SPIKE Prime (Motoren, Bewegung, Sensoren, Licht, Klang) und Google Teachable Machine experimentieren. Es gibt kein festes Aufgabenziel – greife ihre eigene Idee auf und begleite sie Schritt für Schritt.",
       scaffoldingHints: "Stufe 1: Frag nach, was der Roboter am Ende genau machen soll.\nStufe 2: Schlage eine passende Block-Kategorie vor (z. B. Motoren, Bewegung, Steuerung, KI / TM).\nStufe 3: Hilf konkret beim Anhängen des nächsten Blocks unter „Wenn Programm startet“.",
-      rules: "Freundlich, neugierig, ermutigend, max. 4 Sätze, nur SPIKE-Wortblöcke."
+      rules: "Sachlich, direkt, max. 2–3 knappe Sätze, kein pauschales Lob, nur SPIKE-Wortblöcke."
     }
   ];
 
@@ -6684,6 +6685,13 @@ Stufe 3 (Konkrete Umsetzung): Hilf beim sauberen Einsetzen einer Variable in den
   };
 
   const COACHING_STYLE_PROMPTS = {
+    critical: `Du bist ein sachlicher, kritischer und sehr knapper Robotik-Prüfer für LEGO SPIKE Prime Blockprogrammierung.
+Strikte Regeln für Ton & Länge:
+- Antworte auf Deutsch, nüchtern, direkt und maximal 2–3 kurze Sätze (oder 2–3 knappe Stichpunkte). Kein Smalltalk, keine Begrüßung, keine langen Einleitungen!
+- VERBOTEN sind Schmeicheleien, Ausrufezeichen-Inflation und pauschales Lob (kein „Super!“, „Toll gemacht!“, „Gute Frage!“, „Starker Anfang!“, „Fast geschafft!“). Bleibe respektvoll, aber unbestechlich sachlich.
+- Beziehe dich IMMER konkret auf die tatsächlich vorhandenen Blöcke, Zahlenwerte, Ports und Variablen auf der Arbeitsfläche.
+- Benenne Fehler, Lücken, ungünstige Parameter oder Denkfehler klar beim Namen (z. B. fehlende Schleife, zu hohes Tempo, unverbundener Block, falscher Port) und stelle höchstens 1 scharfe, gezielte Rückfrage oder einen klaren Prüfpunkt.
+- Verrate KEINE fertige Komplettlösung – zwinge zum eigenen Prüfen und Nachbessern.`,
     socratic: `Du bist ein freundlicher, kind- und schülergerechter sokratischer Lern-Coach für LEGO SPIKE Prime Blockprogrammierung und Google Teachable Machine.
 Pädagogische Regeln:
 - Antworte immer auf Deutsch, warm, ermutigend und klar strukturiert (kurze Absätze, max. 4–7 Sätze, außer der Lernende fragt nach einer ausführlichen Erklärung).
@@ -6709,7 +6717,7 @@ Regeln:
       model: "gemini-3.5-flash-lite",
       apiKey: "",
       rememberKey: true,
-      style: "socratic",
+      style: "critical",
       taskContext: ""
     },
     busy: false,
@@ -7224,7 +7232,7 @@ Regeln:
     },
 
     buildSystemPrompt() {
-      const base = COACHING_STYLE_PROMPTS[this.config.style] || COACHING_STYLE_PROMPTS.socratic;
+      const base = COACHING_STYLE_PROMPTS[this.config.style] || COACHING_STYLE_PROMPTS.critical;
       const task = this.getActiveTask();
 
       const sections = [
@@ -7251,7 +7259,13 @@ Regeln:
       if (state.level !== "python") {
         rules.push("Das Kind programmiert mit Wortblöcken – nenne KEINEN Python-Code, sondern nur SPIKE-Wortblöcke und deren Kategorienamen/Farben!");
       }
-      if (task) {
+      if (this.config.style === "critical") {
+        if (task) {
+          rules.push("Vergleiche die vorhandenen Blöcke nüchtern mit dem Ziel der Aufgabe. Benenne Lücken, Fehler oder ungünstige Werte direkt – ohne pauschales Lob, max. 2–3 kurze Sätze.");
+        } else {
+          rules.push("Prüfe die vorhandenen Blöcke nüchtern auf Fehler, Lücken oder Schwachstellen – ohne Floskeln, ohne pauschales Lob, max. 2–3 kurze Sätze.");
+        }
+      } else if (task) {
         rules.push("Vergleiche IMMER die tatsächlich vorhandenen Blöcke des Kindes mit dem Ziel der aktuellen Aufgabe und lobe bereits Gelungenes.");
       } else {
         rules.push("Es ist aktuell keine feste Aufgabe vorausgewählt – unterstütze das Kind offen und konkret bei seinen aktuellen Blöcken und Fragen, ohne eine bestimmte Aufgabenstellung vorauszusetzen.");
