@@ -1271,142 +1271,177 @@
       </div>
     </main>
 
-    <!-- ZONE 3: EINKLAPPBARE RECHTE SEITENLEISTE (KI-COACH & KI-BAUER) -->
-    <aside id="right-sidebar" class="w-[336px] bg-white border-l border-slate-200 flex flex-col shrink-0 z-20 transition-all duration-150">
-      <div class="h-10 px-2.5 border-b border-slate-200 flex items-center justify-between bg-[#F8FAFC] shrink-0 gap-1.5">
-        <div class="flex items-center bg-slate-200/70 p-0.5 rounded-lg text-[11px] font-semibold">
-          <button type="button" data-rtab="chat" class="rtab-btn px-2.5 py-0.5 rounded-md bg-white text-slate-900 font-bold shadow-sm whitespace-nowrap">KI-Coach</button>
-          <button type="button" data-rtab="builder" class="rtab-btn px-2.5 py-0.5 rounded-md text-slate-500 hover:text-slate-900 whitespace-nowrap">✨ KI-Bauer</button>
+    <!-- ZONE 3: EINKLAPPBARE RECHTE SEITENLEISTE (IM INTEGRIERTEN LEGO SPIKE DESIGN) -->
+    <aside id="right-sidebar" class="w-[336px] bg-[#F7F9FC] border-l border-slate-200/90 shadow-[-2px_0_12px_rgba(15,23,42,0.03)] flex flex-col shrink-0 z-20 transition-all duration-150">
+      <!-- Einheitliche 44px Panel-Kopfzeile (passend zur linken Block-Palette) -->
+      <div class="h-11 px-3 border-b border-slate-200/90 flex items-center justify-between bg-white shrink-0 gap-2">
+        <div class="flex items-center bg-[#EEF2F6] p-0.5 rounded-lg text-[11.5px] font-semibold">
+          <button type="button" data-rtab="chat" class="rtab-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white text-[#006DB7] font-bold shadow-[0_1px_2px_rgba(15,23,42,0.08)] whitespace-nowrap transition">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>KI-Coach</span>
+          </button>
+          <button type="button" data-rtab="builder" class="rtab-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 whitespace-nowrap transition">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>
+            <span>KI-Bauer</span>
+          </button>
         </div>
-        <button id="btn-collapse-right" type="button" title="Seitenleiste einklappen" class="w-6 h-6 rounded-md hover:bg-slate-200 text-slate-500 hover:text-slate-800 text-xs font-bold flex items-center justify-center shrink-0 transition">›</button>
+
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="btn-open-ai-config" type="button" title="KI-Status & Verbindung" class="h-7 px-2 rounded-lg hover:bg-slate-100 text-[11px] font-semibold text-slate-600 flex items-center gap-1.5 transition">
+            <span id="ai-status-dot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+            <span id="ai-status-label" class="sr-only">Offline-Coach</span>
+            <svg id="btn-ai-settings-icon" class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+          <button id="btn-clear-chat" type="button" title="Chatverlauf leeren" class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-700 flex items-center justify-center transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </button>
+          <button id="btn-collapse-right" type="button" title="Seitenleiste einklappen" class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
       </div>
 
-      <!-- Tab 1: Echter KI-Lern- & Debugging-Chat -->
+      <!-- Tab 1: Integrierter KI-Lern- & Debugging-Chat -->
       <div id="rtab-chat" class="flex-1 flex flex-col min-h-0">
-        <!-- KI-Status- & Konfigurationsleiste -->
-        <div class="px-2.5 py-1.5 border-b border-slate-100 bg-slate-50/80 flex items-center justify-between gap-1.5">
-          <button id="btn-open-ai-config" type="button" title="KI-Verbindung konfigurieren" class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white border border-slate-200 hover:border-amber-400 text-[11px] font-bold text-slate-700 truncate max-w-[140px] transition">
-            <span id="ai-status-dot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
-            <span id="ai-status-label" class="truncate">Offline-Coach</span>
-          </button>
-          <div class="flex items-center gap-1 shrink-0">
-            <button id="btn-open-tasks" type="button" title="Aufgaben & Agenten-Hintergrundwissen verwalten" class="px-2 py-0.5 rounded-md bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[11px] font-bold text-sky-800 transition">🎯 Aufgaben</button>
-            <button id="btn-ai-settings-icon" type="button" title="KI-Verbindung & Verhalten" class="px-2 py-0.5 rounded-md bg-slate-200/75 hover:bg-amber-200 text-[11px] font-bold text-slate-700 transition">⚙️</button>
-            <button id="btn-clear-chat" type="button" title="Chatverlauf leeren" class="px-1.5 py-0.5 rounded-md hover:bg-slate-200 text-[11px] text-slate-500 transition">🧹</button>
+        <!-- Eine einzige integrierte Aufgaben-Karte (Auswahl + Auftrag ohne doppelten Titel) -->
+        <div class="px-3 pt-2.5 pb-1 shrink-0">
+          <div class="bg-white border border-slate-200/90 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.03)] overflow-hidden">
+            <div class="px-2.5 py-2 flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-md bg-[#006DB7]/10 text-[#006DB7] flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+              </span>
+              <select id="active-task-select" title="Aktive Aufgabe für den KI-Coach wählen" class="flex-1 min-w-0 bg-transparent text-[11.5px] font-bold text-slate-800 focus:outline-none truncate cursor-pointer pr-1"></select>
+              <button id="btn-open-tasks" type="button" title="Aufgaben & Agenten-Hintergrundwissen verwalten" class="w-6 h-6 rounded-md hover:bg-slate-100 text-slate-400 hover:text-[#006DB7] flex items-center justify-center shrink-0 transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </button>
+              <button id="btn-toggle-task-card" type="button" title="Aufgabentext ein-/ausblenden" class="hidden w-6 h-6 rounded-md hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center shrink-0 transition">
+                <span id="student-task-card-caret" class="text-[11px] leading-none">▾</span>
+              </button>
+            </div>
+            <!-- Einklappbarer kindgerechter Auftrag direkt in derselben Karte -->
+            <div id="student-task-card" class="hidden border-t border-slate-100 bg-[#F8FAFC]/80">
+              <span id="student-task-card-title" class="sr-only">Deine Aufgabe</span>
+              <div id="student-task-card-body" class="px-3 py-2 text-[11.5px] leading-relaxed text-slate-600 whitespace-pre-wrap"></div>
+            </div>
           </div>
         </div>
 
-        <!-- Aktive Aufgaben-Auswahl (1-Klick-Wechsel für die Datenerhebung) -->
-        <div class="px-2.5 py-1.5 border-b border-slate-100 bg-white flex items-center gap-1.5 text-[11px]">
-          <span class="text-slate-400 font-bold shrink-0">Aufgabe:</span>
-          <select id="active-task-select" title="Aktive Aufgabe für den KI-Coach wählen" class="flex-1 min-w-0 border border-slate-200 rounded-md px-2 py-0.5 text-[11px] font-semibold text-slate-700 bg-slate-50 focus:outline-none focus:border-sky-400 truncate"></select>
-        </div>
-
-        <!-- Optionale kindgerechte Aufgabenkarte (Hintergrundwissen bleibt geheim!) -->
-        <div id="student-task-card" class="hidden mx-2.5 mt-2 rounded-xl bg-sky-50 border border-sky-200/90 text-sky-950 text-[11.5px] overflow-hidden shrink-0">
-          <button id="btn-toggle-task-card" type="button" class="w-full px-2.5 py-1.5 flex items-center justify-between font-bold text-sky-900 hover:bg-sky-100/60 transition">
-            <span id="student-task-card-title" class="truncate">🎯 Deine Aufgabe</span>
-            <span id="student-task-card-caret" class="text-[10px] text-sky-600 ml-1">▾</span>
-          </button>
-          <div id="student-task-card-body" class="px-2.5 pb-2 text-[11.5px] leading-snug text-sky-900/90 whitespace-pre-wrap"></div>
-        </div>
-
-        <div id="chat-messages" class="flex-1 overflow-y-auto p-3 flex flex-col gap-2 text-xs">
-          <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-slate-700 leading-relaxed">
-            <strong>SPIKE KI-Coach bereit.</strong><br/>
+        <div id="chat-messages" class="flex-1 overflow-y-auto px-3 py-2.5 flex flex-col gap-2.5 text-xs">
+          <div class="bg-white border border-slate-200/90 border-l-[3px] border-l-[#006DB7] rounded-xl p-3 text-slate-600 leading-relaxed shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+            <div class="font-bold text-slate-900 mb-0.5">SPIKE KI-Coach bereit</div>
             Ich sehe deine aktuellen Blöcke, Ports und Sensoren. Stell eine konkrete Frage oder lass deinen Code kurz prüfen.
           </div>
         </div>
-        <div class="p-2 border-t border-slate-100 flex flex-wrap gap-1">
-          <button type="button" class="quick-ask px-2 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold" data-q="Schau dir mein aktuelles Programm an: Bin ich bei der Aufgabe schon auf dem richtigen Weg?">🔍 Aufgabe prüfen</button>
-          <button type="button" class="quick-ask px-2 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold" data-q="Ich komme gerade nicht weiter. Gib mir bitte einen kleinen Tipp für den nächsten Schritt!">💡 Kleiner Tipp</button>
-          <button type="button" class="quick-ask px-2 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold" data-q="Erkläre mir kurz, was mein aktuelles Programm Schritt für Schritt macht.">📖 Code erklären</button>
+
+        <!-- Ruhige Schnellfragen + integrierte Eingabeleiste -->
+        <div class="bg-white border-t border-slate-200/90 px-3 pt-2 pb-2.5 flex flex-col gap-2 shrink-0">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="quick-ask inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-slate-200 hover:border-[#006DB7]/40 text-[11px] font-semibold text-slate-600 hover:text-[#006DB7] transition" data-q="Schau dir mein aktuelles Programm an: Bin ich bei der Aufgabe schon auf dem richtigen Weg?">
+              <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Aufgabe prüfen</span>
+            </button>
+            <button type="button" class="quick-ask inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-slate-200 hover:border-[#006DB7]/40 text-[11px] font-semibold text-slate-600 hover:text-[#006DB7] transition" data-q="Ich komme gerade nicht weiter. Gib mir bitte einen kleinen Tipp für den nächsten Schritt!">
+              <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+              <span>Kleiner Tipp</span>
+            </button>
+            <button type="button" class="quick-ask inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-slate-200 hover:border-[#006DB7]/40 text-[11px] font-semibold text-slate-600 hover:text-[#006DB7] transition" data-q="Erkläre mir kurz, was mein aktuelles Programm Schritt für Schritt macht.">
+              <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span>Code erklären</span>
+            </button>
+          </div>
+          <form id="chat-form" class="flex items-center gap-1.5 bg-[#F8FAFC] border border-slate-200 focus-within:bg-white focus-within:border-[#006DB7] focus-within:ring-2 focus-within:ring-[#006DB7]/15 rounded-xl pl-3 pr-1.5 py-1 transition">
+            <input id="chat-input" type="text" placeholder="Frag deinen KI-Coach..." class="flex-1 bg-transparent text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none py-1" />
+            <button id="chat-submit-btn" type="submit" title="Nachricht senden" class="h-7 px-3 rounded-lg bg-[#006DB7] hover:bg-[#005996] disabled:opacity-50 text-white text-xs font-bold flex items-center gap-1 shadow-xs transition">
+              <span>Senden</span>
+            </button>
+          </form>
         </div>
-        <form id="chat-form" class="p-2 border-t border-slate-200 flex gap-1.5">
-          <input id="chat-input" type="text" placeholder="Frag deinen KI-Coach..." class="flex-1 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none focus:border-amber-400" />
-          <button id="chat-submit-btn" type="submit" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white text-xs font-bold">Senden</button>
-        </form>
       </div>
 
-      <!-- Tab 2: ✨ KI-Bauer (Einfache Sprache -> fertiges SPIKE-Blockprogramm) -->
-      <div id="rtab-builder" class="hidden flex-1 overflow-y-auto p-3 flex flex-col gap-2.5 text-xs bg-slate-50/40">
-        <div class="rounded-xl bg-gradient-to-br from-indigo-50 via-purple-50 to-sky-50 border border-indigo-200/80 p-2.5 text-slate-700 leading-snug">
-          <div class="flex items-center justify-between gap-1 mb-1">
-            <span class="font-extrabold text-indigo-950 text-[12px]">✨ Sprache → Roboter-Programm</span>
-            <span id="builder-provider-badge" class="px-1.5 py-0.5 rounded-full bg-white/90 border border-indigo-200 text-[10px] font-bold text-indigo-700">KI aktiv</span>
+      <!-- Tab 2: KI-Bauer (Einfache Sprache -> fertiges SPIKE-Blockprogramm, harmonisch im SPIKE-Stil) -->
+      <div id="rtab-builder" class="hidden flex-1 overflow-y-auto p-3 flex flex-col gap-2.5 text-xs">
+        <div class="rounded-xl bg-white border border-slate-200/90 border-l-[3px] border-l-[#006DB7] p-3 text-slate-600 leading-relaxed shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-bold text-slate-900 text-[12px]">Sprache → Blockprogramm</span>
+            <span id="builder-provider-badge" class="px-2 py-0.5 rounded-full bg-[#006DB7]/10 text-[10px] font-bold text-[#006DB7]">KI aktiv</span>
           </div>
-          <p class="text-[11px] text-slate-600">
-            Erkläre in einfachen Worten, was der Roboter tun soll. Die KI baut dir daraus echte, bearbeitbare SPIKE-Blöcke direkt auf die Arbeitsfläche.
+          <p class="text-[11px] text-slate-500">
+            Beschreibe in einfachen Worten, was der Roboter tun soll – die KI setzt echte SPIKE-Blöcke direkt auf deine Arbeitsfläche.
           </p>
         </div>
 
-        <div id="builder-akku-notice" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 text-[11px] text-emerald-900 font-semibold leading-snug">
-          🛡️ Akku-Simulation bleibt geschützt – dein Fahrprogramm wird links am freien Startblock eingesetzt.
+        <div id="builder-akku-notice" class="hidden rounded-xl bg-emerald-50/90 border border-emerald-200/90 px-3 py-2 text-[11px] text-emerald-900 font-semibold leading-snug flex items-start gap-2">
+          <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Akku-Simulation bleibt geschützt – dein Fahrprogramm wird links am freien Startblock eingesetzt.</span>
         </div>
 
-        <form id="builder-form" class="flex flex-col gap-2 bg-white border border-slate-200 rounded-xl p-2.5 shadow-sm">
+        <form id="builder-form" class="flex flex-col gap-2.5 bg-white border border-slate-200/90 rounded-xl p-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div class="flex items-center justify-between">
-            <label for="builder-prompt-input" class="text-[11px] font-bold text-slate-700">Was soll der Roboter machen?</label>
-            <button id="btn-builder-voice" type="button" title="Per Mikrofon auf Deutsch einsprechen" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-700 text-[10.5px] font-bold flex items-center gap-1 transition">
-              <span id="builder-voice-icon">🎤</span>
+            <label for="builder-prompt-input" class="text-[11.5px] font-bold text-slate-800">Was soll der Roboter machen?</label>
+            <button id="btn-builder-voice" type="button" title="Per Mikrofon auf Deutsch einsprechen" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#EFF6FF] hover:text-[#006DB7] text-slate-600 text-[10.5px] font-bold inline-flex items-center gap-1 transition">
+              <span id="builder-voice-icon"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg></span>
               <span id="builder-voice-label">Einsprechen</span>
             </button>
           </div>
-          <textarea id="builder-prompt-input" rows="3" placeholder="z. B.: Fahre 30 cm vorwärts, zeige ein Herz für 2 Sekunden, spiele einen Piepton und drehe dich nach rechts." class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs leading-relaxed focus:outline-none focus:border-indigo-500 resize-y"></textarea>
+          <textarea id="builder-prompt-input" rows="3" placeholder="z. B.: Fahre 30 cm vorwärts, zeige ein Herz für 2 Sekunden, spiele einen Piepton und drehe dich nach rechts." class="w-full bg-[#F8FAFC] focus:bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs text-slate-800 leading-relaxed focus:outline-none focus:border-[#006DB7] focus:ring-2 focus:ring-[#006DB7]/15 resize-y transition"></textarea>
 
           <!-- Einfüge-Modus: Neu bauen vs. Anhängen -->
           <div class="flex items-center justify-between gap-2 text-[11px]">
             <span class="text-slate-500 font-semibold shrink-0">Modus:</span>
-            <div class="flex-1 grid grid-cols-2 bg-slate-100 p-0.5 rounded-lg font-bold">
-              <button type="button" data-bmode="replace" class="builder-mode-btn py-1 rounded-md bg-white text-slate-900 shadow-sm text-[10.5px] transition">🔄 Neu bauen</button>
-              <button type="button" data-bmode="append" class="builder-mode-btn py-1 rounded-md text-slate-500 hover:text-slate-800 text-[10.5px] transition">➕ Anhängen</button>
+            <div class="flex-1 grid grid-cols-2 bg-[#EEF2F6] p-0.5 rounded-lg font-bold">
+              <button type="button" data-bmode="replace" class="builder-mode-btn py-1 rounded-md bg-white text-[#006DB7] shadow-xs text-[10.5px] transition">Neu bauen</button>
+              <button type="button" data-bmode="append" class="builder-mode-btn py-1 rounded-md text-slate-500 hover:text-slate-800 text-[10.5px] transition">Anhängen</button>
             </div>
           </div>
 
-          <button id="btn-builder-generate" type="submit" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-extrabold text-xs shadow-sm flex items-center justify-center gap-1.5 transition">
-            <span>✨ Programm aus Sprache erzeugen</span>
+          <button id="btn-builder-generate" type="submit" class="w-full py-2 px-3 rounded-xl bg-[#006DB7] hover:bg-[#005996] disabled:opacity-50 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition">
+            <span>Programm aus Sprache erzeugen</span>
           </button>
         </form>
 
         <!-- Beispiel-Ideen zum schnellen Ausprobieren -->
-        <div class="flex flex-col gap-1">
-          <div class="text-[10.5px] font-bold text-slate-400 uppercase tracking-wide px-0.5">Beispiele zum Ausprobieren</div>
-          <div class="flex flex-wrap gap-1">
-            <button type="button" class="builder-example-btn px-2 py-1 rounded-full bg-white border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-[10.5px] font-semibold text-slate-700 transition" data-prompt="Fahre ein Quadrat: wiederhole 4 mal, fahre 25 cm vorwärts und drehe dich 90 Grad nach rechts. Zeige am Ende ein Herz.">🔲 Quadrat</button>
-            <button type="button" class="builder-example-btn px-2 py-1 rounded-full bg-white border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-[10.5px] font-semibold text-slate-700 transition" data-prompt="Stelle Geschwindigkeit auf 40 %, starte Bewegung vorwärts, warte bis Abstandssensor an Port E näher als 15 cm ist, halte an, zeige ein Kreuz und spiele einen Piepton.">🚧 Hindernis-Stopp</button>
-            <button type="button" class="builder-example-btn px-2 py-1 rounded-full bg-white border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-[10.5px] font-semibold text-slate-700 transition" data-prompt="Wenn Farbsensor an Port C Rot sieht, halte an, schalte die Taste auf Rot und spiele Alert. Wenn er Grün sieht, fahre 20 cm vorwärts und schalte die Taste auf Grün.">🚦 Farb-Ampel</button>
-            <button type="button" class="builder-example-btn px-2 py-1 rounded-full bg-white border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-[10.5px] font-semibold text-slate-700 transition" data-prompt="Zeige ein lachendes Gesicht, spiele Tada, drehe Motor A 1 Umdrehung im Uhrzeigersinn und dann 1 Umdrehung zurück.">🎉 Jubel-Tanz</button>
+        <div class="flex flex-col gap-1.5">
+          <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-0.5">Beispiele</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="builder-example-btn px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-[#006DB7]/50 hover:bg-[#EFF6FF] hover:text-[#006DB7] text-[11px] font-semibold text-slate-600 transition" data-prompt="Fahre ein Quadrat: wiederhole 4 mal, fahre 25 cm vorwärts und drehe dich 90 Grad nach rechts. Zeige am Ende ein Herz.">Quadrat</button>
+            <button type="button" class="builder-example-btn px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-[#006DB7]/50 hover:bg-[#EFF6FF] hover:text-[#006DB7] text-[11px] font-semibold text-slate-600 transition" data-prompt="Stelle Geschwindigkeit auf 40 %, starte Bewegung vorwärts, warte bis Abstandssensor an Port E näher als 15 cm ist, halte an, zeige ein Kreuz und spiele einen Piepton.">Hindernis-Stopp</button>
+            <button type="button" class="builder-example-btn px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-[#006DB7]/50 hover:bg-[#EFF6FF] hover:text-[#006DB7] text-[11px] font-semibold text-slate-600 transition" data-prompt="Wenn Farbsensor an Port C Rot sieht, halte an, schalte die Taste auf Rot und spiele Alert. Wenn er Grün sieht, fahre 20 cm vorwärts und schalte die Taste auf Grün.">Farb-Ampel</button>
+            <button type="button" class="builder-example-btn px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-[#006DB7]/50 hover:bg-[#EFF6FF] hover:text-[#006DB7] text-[11px] font-semibold text-slate-600 transition" data-prompt="Zeige ein lachendes Gesicht, spiele Tada, drehe Motor A 1 Umdrehung im Uhrzeigersinn und dann 1 Umdrehung zurück.">Jubel-Tanz</button>
           </div>
         </div>
 
         <!-- Status / Fehler -->
-        <div id="builder-status-box" class="hidden rounded-xl px-2.5 py-2 text-[11px] font-semibold"></div>
+        <div id="builder-status-box" class="hidden rounded-xl px-3 py-2 text-[11px] font-semibold"></div>
 
         <!-- Ergebnis-Karte mit Zusammenfassung, Blockliste, Starten & Rückgängig -->
-        <div id="builder-result-card" class="hidden bg-white border border-indigo-200 rounded-xl p-2.5 shadow-sm flex flex-col gap-2">
+        <div id="builder-result-card" class="hidden bg-white border border-slate-200/90 rounded-xl p-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-col gap-2">
           <div class="flex items-center justify-between gap-1">
-            <span class="font-extrabold text-indigo-950 text-[11.5px]">✅ Programm gebaut</span>
+            <span class="font-bold text-slate-900 text-[11.5px] inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Programm erstellt</span>
+            </span>
             <span id="builder-result-meta" class="text-[10px] font-semibold text-slate-400"></span>
           </div>
-          <p id="builder-result-summary" class="text-[11.5px] text-slate-700 leading-snug bg-slate-50 rounded-lg p-2 border border-slate-100"></p>
+          <p id="builder-result-summary" class="text-[11.5px] text-slate-600 leading-snug bg-[#F8FAFC] rounded-lg p-2 border border-slate-100"></p>
           <div id="builder-result-steps" class="flex flex-col gap-1 max-h-40 overflow-y-auto text-[11px]"></div>
-          <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-slate-100">
-            <button id="btn-builder-run" type="button" class="py-1.5 px-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-[11px] shadow-sm transition">▶ Jetzt starten</button>
-            <button id="btn-builder-undo" type="button" class="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] transition">↩️ Rückgängig</button>
+          <div class="grid grid-cols-2 gap-1.5 pt-1.5 border-t border-slate-100">
+            <button id="btn-builder-run" type="button" class="py-1.5 px-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-[11px] shadow-xs transition">▶ Jetzt starten</button>
+            <button id="btn-builder-undo" type="button" class="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] transition">Rückgängig</button>
           </div>
         </div>
 
         <!-- Verlauf der Sprach-Befehle -->
         <div id="builder-history-wrap" class="hidden flex flex-col gap-1">
-          <div class="text-[10.5px] font-bold text-slate-400 uppercase tracking-wide px-0.5">Letzte Befehle</div>
+          <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-0.5">Letzte Befehle</div>
           <div id="builder-history-list" class="flex flex-col gap-1"></div>
         </div>
       </div>
     </aside>
 
     <!-- Schwebender Ausklapp-Button wenn rechte Seitenleiste eingeklappt ist -->
-    <button id="btn-expand-right" type="button" class="hidden fixed right-3 top-14 z-30 px-3 py-2 rounded-xl bg-slate-900 text-amber-400 font-bold text-xs shadow-lg border border-slate-700">
-      ◀ 🤖 KI-Assistent
+    <button id="btn-expand-right" type="button" class="hidden fixed right-3 top-14 z-30 px-3 py-2 rounded-xl bg-white hover:bg-[#F8FAFC] text-slate-800 hover:text-[#006DB7] font-bold text-xs shadow-md border border-slate-200 hover:border-[#006DB7]/40 inline-flex items-center gap-1.5 transition">
+      <svg class="w-3.5 h-3.5 text-[#006DB7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+      <span>KI-Assistent</span>
     </button>
   </div>
 
@@ -7668,8 +7703,8 @@
         const tab = btn.dataset.rtab;
         document.querySelectorAll(".rtab-btn").forEach(b => {
           b.className = b === btn
-            ? "rtab-btn px-2.5 py-0.5 rounded-md bg-white text-slate-900 font-bold shadow-sm whitespace-nowrap"
-            : "rtab-btn px-2.5 py-0.5 rounded-md text-slate-500 hover:text-slate-900 whitespace-nowrap";
+            ? "rtab-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white text-[#006DB7] font-bold shadow-[0_1px_2px_rgba(15,23,42,0.08)] whitespace-nowrap transition"
+            : "rtab-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 whitespace-nowrap transition";
         });
         document.getElementById("rtab-chat").classList.toggle("hidden", tab !== "chat");
         document.getElementById("rtab-builder").classList.toggle("hidden", tab !== "builder");
@@ -7967,11 +8002,13 @@ Regeln:
       }
       const task = this.getActiveTask();
       const card = document.getElementById("student-task-card");
+      const toggleBtn = document.getElementById("btn-toggle-task-card");
       if (card) {
         const show = Boolean(task && task.showBrief && (task.studentBrief || "").trim());
-        card.classList.toggle("hidden", !show);
+        card.classList.toggle("hidden", !show || this.taskCardCollapsed);
+        if (toggleBtn) toggleBtn.classList.toggle("hidden", !show);
         if (show) {
-          document.getElementById("student-task-card-title").textContent = `🎯 ${task.title}`;
+          document.getElementById("student-task-card-title").textContent = task.title;
           const body = document.getElementById("student-task-card-body");
           body.textContent = task.studentBrief.trim();
           body.classList.toggle("hidden", this.taskCardCollapsed);
@@ -7993,8 +8030,9 @@ Regeln:
       const box = document.getElementById("chat-messages");
       if (box) {
         box.innerHTML = `
-          <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-slate-700 leading-relaxed">
-            <strong>Chat geleert!</strong> Frag mich jederzeit zu deinen aktuellen Blöcken, Sensoren oder deinem KI-Modell.
+          <div class="bg-white border border-slate-200/90 border-l-[3px] border-l-[#006DB7] rounded-xl p-3 text-slate-600 leading-relaxed shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+            <div class="font-bold text-slate-900 mb-0.5">Chat geleert</div>
+            Stell eine konkrete Frage zu deinen aktuellen Blöcken, Ports oder Sensoren.
           </div>
         `;
       }
@@ -8056,6 +8094,8 @@ Regeln:
       }
       if (dot) dot.className = dotCls;
       if (lbl) lbl.textContent = labelText;
+      const cfgBtn = document.getElementById("btn-open-ai-config");
+      if (cfgBtn) cfgBtn.title = `${labelText} – KI-Einstellungen öffnen`;
       if (homeDot) homeDot.className = dotCls;
       const bBadge = document.getElementById("builder-provider-badge");
       if (bBadge) {
@@ -8612,14 +8652,14 @@ Regeln:
       });
 
       html = html
-        .replace(/`([^`\n]+)`/g, `<code class="px-1 py-0.5 rounded bg-amber-100/90 text-slate-900 font-mono text-[11px] font-semibold">$1</code>`)
-        .replace(/\*\*([^*\n]+)\*\*/g, `<strong>$1</strong>`)
+        .replace(/`([^`\n]+)`/g, `<code class="px-1.5 py-0.5 rounded bg-slate-100 text-[#006DB7] font-mono text-[11px] font-semibold">$1</code>`)
+        .replace(/\*\*([^*\n]+)\*\*/g, `<strong class="text-slate-900">$1</strong>`)
         .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, `$1<em>$2</em>`);
 
       const lines = html.split("\n");
       const out = lines.map(line => {
         const m = line.match(/^\s*[-•]\s+(.*)$/);
-        if (m) return `<div class="pl-3 relative my-0.5"><span class="absolute left-0 text-amber-600 font-black">•</span>${m[1]}</div>`;
+        if (m) return `<div class="pl-3 relative my-0.5"><span class="absolute left-0 text-[#006DB7] font-black">•</span>${m[1]}</div>`;
         return line === "" ? `<div class="h-1.5"></div>` : `<div>${line}</div>`;
       }).join("");
 
@@ -8631,12 +8671,12 @@ Regeln:
       if (!box) return null;
       const div = document.createElement("div");
       if (role === "user") {
-        div.className = "self-end bg-slate-900 text-white rounded-xl px-3 py-2 max-w-[88%] whitespace-pre-wrap leading-relaxed";
+        div.className = "self-end bg-[#006DB7] text-white rounded-2xl rounded-br-sm px-3 py-2 max-w-[88%] whitespace-pre-wrap leading-relaxed shadow-[0_1px_2px_rgba(0,109,183,0.22)]";
         div.textContent = text;
       } else {
-        div.className = "bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-slate-800 leading-relaxed max-w-[96%]";
+        div.className = "bg-white border border-slate-200/90 border-l-[3px] border-l-[#006DB7] rounded-xl p-3 text-slate-700 leading-relaxed max-w-[96%] shadow-[0_1px_2px_rgba(15,23,42,0.03)]";
         const badge = metaLabel
-          ? `<div class="text-[10px] font-bold text-amber-700/80 mb-1 flex items-center justify-between"><span>${esc(metaLabel)}</span></div>`
+          ? `<div class="text-[10px] font-bold text-slate-400 mb-1 flex items-center justify-between"><span>${esc(metaLabel)}</span></div>`
           : "";
         div.innerHTML = badge + this.renderMarkdownSafe(text);
       }
@@ -8996,7 +9036,6 @@ Regeln:
 
     setupUI() {
       document.getElementById("btn-open-ai-config").addEventListener("click", () => this.openConfigModal("connection"));
-      document.getElementById("btn-ai-settings-icon").addEventListener("click", () => this.openConfigModal("connection"));
       document.getElementById("btn-open-tasks").addEventListener("click", () => this.openConfigModal("tasks"));
       document.getElementById("btn-clear-chat").addEventListener("click", () => this.clearChat());
       document.getElementById("btn-close-ai-config").addEventListener("click", () => this.closeConfigModal());
@@ -9104,7 +9143,7 @@ Regeln:
       document.querySelectorAll(".builder-mode-btn").forEach(btn => {
         const active = btn.dataset.bmode === this.mode;
         btn.className = active
-          ? "builder-mode-btn py-1 rounded-md bg-white text-slate-900 shadow-sm text-[10.5px] transition"
+          ? "builder-mode-btn py-1 rounded-md bg-white text-[#006DB7] shadow-xs text-[10.5px] transition"
           : "builder-mode-btn py-1 rounded-md text-slate-500 hover:text-slate-800 text-[10.5px] transition";
       });
     },
@@ -10107,7 +10146,7 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
         this.busy = false;
         if (btn) {
           btn.disabled = false;
-          btn.innerHTML = `<span>✨ Programm aus Sprache erzeugen</span>`;
+          btn.innerHTML = `<span>Programm aus Sprache erzeugen</span>`;
         }
       }
     },
@@ -10137,8 +10176,8 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
 
       rec.onstart = () => {
         this.isListening = true;
-        if (btn) btn.className = "px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10.5px] font-bold flex items-center gap-1 animate-pulse transition";
-        if (icon) icon.textContent = "⏹";
+        if (btn) btn.className = "px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10.5px] font-bold inline-flex items-center gap-1 animate-pulse transition";
+        if (icon) icon.textContent = "■";
         if (lbl) lbl.textContent = "Höre zu…";
         logResearch("ai_program_voice_start");
       };
@@ -10160,8 +10199,8 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
       rec.onend = () => {
         this.isListening = false;
         this.recognition = null;
-        if (btn) btn.className = "px-2 py-0.5 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-700 text-[10.5px] font-bold flex items-center gap-1 transition";
-        if (icon) icon.textContent = "🎤";
+        if (btn) btn.className = "px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#EFF6FF] hover:text-[#006DB7] text-slate-600 text-[10.5px] font-bold inline-flex items-center gap-1 transition";
+        if (icon) icon.innerHTML = `<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>`;
         if (lbl) lbl.textContent = "Einsprechen";
       };
       try {
