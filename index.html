@@ -809,10 +809,9 @@
       pointer-events: none;
     }
 
-    /* KI-Chat Seitenleisten-Größenregler (Slider-Griff an der linken Kante) */
-    #right-resize-handle {
+    /* Seitenleisten-Größenregler (Slider-Griffe an der Block-Palette links & am KI-Chat rechts) */
+    .sidebar-resize-handle {
       position: absolute;
-      left: -6px;
       top: 0;
       bottom: 0;
       width: 12px;
@@ -826,7 +825,16 @@
       justify-content: center;
       outline: none;
     }
-    #right-resize-handle::before {
+    .sidebar-resize-handle.hidden {
+      display: none !important;
+    }
+    #left-resize-handle {
+      right: -6px;
+    }
+    #right-resize-handle {
+      left: -6px;
+    }
+    .sidebar-resize-handle::before {
       content: "";
       position: absolute;
       left: 5px;
@@ -836,12 +844,12 @@
       background: transparent;
       transition: background-color 0.14s ease;
     }
-    #right-resize-handle:hover::before,
-    #right-resize-handle:focus-visible::before,
-    #right-resize-handle.is-resizing::before {
+    .sidebar-resize-handle:hover::before,
+    .sidebar-resize-handle:focus-visible::before,
+    .sidebar-resize-handle.is-resizing::before {
       background: #006DB7;
     }
-    #right-resize-grip {
+    .sidebar-resize-grip {
       position: relative;
       z-index: 1;
       width: 10px;
@@ -857,29 +865,28 @@
       gap: 3px;
       transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
     }
-    #right-resize-grip .grip-dot {
+    .sidebar-resize-grip .grip-dot {
       width: 3px;
       height: 3px;
       border-radius: 9999px;
       background: #94a3b8;
       transition: background-color 0.14s ease;
     }
-    #right-resize-handle:hover #right-resize-grip,
-    #right-resize-handle:focus-visible #right-resize-grip,
-    #right-resize-handle.is-resizing #right-resize-grip {
+    .sidebar-resize-handle:hover .sidebar-resize-grip,
+    .sidebar-resize-handle:focus-visible .sidebar-resize-grip,
+    .sidebar-resize-handle.is-resizing .sidebar-resize-grip {
       background: #EFF6FF;
       border-color: #006DB7;
       box-shadow: 0 2px 8px rgba(0, 109, 183, 0.25);
       transform: scaleX(1.1);
     }
-    #right-resize-handle:hover #right-resize-grip .grip-dot,
-    #right-resize-handle:focus-visible #right-resize-grip .grip-dot,
-    #right-resize-handle.is-resizing #right-resize-grip .grip-dot {
+    .sidebar-resize-handle:hover .sidebar-resize-grip .grip-dot,
+    .sidebar-resize-handle:focus-visible .sidebar-resize-grip .grip-dot,
+    .sidebar-resize-handle.is-resizing .sidebar-resize-grip .grip-dot {
       background: #006DB7;
     }
-    #right-resize-badge {
+    .sidebar-resize-badge {
       position: absolute;
-      right: 16px;
       top: 50%;
       transform: translateY(-50%);
       padding: 2px 7px;
@@ -895,11 +902,19 @@
       opacity: 0;
       transition: opacity 0.12s ease;
     }
-    #right-resize-handle.is-resizing #right-resize-badge {
+    #left-resize-badge {
+      left: 16px;
+    }
+    #right-resize-badge {
+      right: 16px;
+    }
+    .sidebar-resize-handle.is-resizing .sidebar-resize-badge {
       opacity: 1;
     }
     body.is-resizing-right,
-    body.is-resizing-right * {
+    body.is-resizing-right *,
+    body.is-resizing-left,
+    body.is-resizing-left * {
       cursor: col-resize !important;
       user-select: none !important;
       -webkit-user-select: none !important;
@@ -1246,7 +1261,7 @@
   <div class="flex-1 flex flex-row min-h-0 w-full overflow-hidden relative">
 
     <!-- ZONE 1: LINKE KATEGORIEN-LEISTE + BLOCK-PALETTE (ORIGINAL SPIKE OPTIK) -->
-    <aside id="left-sidebar" class="flex flex-row bg-white border-r border-slate-200 shrink-0 z-20 transition-all duration-150 relative" style="width: 396px;">
+    <aside id="left-sidebar" class="flex flex-row bg-white border-r border-slate-200 shrink-0 z-20 relative" style="width: 396px;">
       <!-- Farbige Kategorie-Punkte (ohne Emojis, genau wie im Original-SPIKE!) -->
       <div id="category-rail" class="w-[82px] bg-white border-r border-slate-100 flex flex-col items-center py-2 px-1 gap-1 shrink-0 overflow-y-auto"></div>
 
@@ -1258,6 +1273,17 @@
         </div>
         <div id="palette-extra" class="px-3 pb-2 empty:hidden"></div>
         <div id="palette-list" class="flex-1 overflow-y-auto overflow-x-auto px-3 pb-5 pt-1 flex flex-col gap-3 items-start"></div>
+      </div>
+
+      <!-- Zieh-Slider zum stufenlosen Anpassen der Block-Paletten-Breite (Doppelklick: Standardbreite) -->
+      <div id="left-resize-handle" class="sidebar-resize-handle" role="separator" aria-orientation="vertical" aria-label="Breite der Block-Palette anpassen" aria-valuemin="280" aria-valuemax="720" aria-valuenow="396" tabindex="0" title="Ziehen zum Anpassen der Breite • Doppelklick für Standardbreite">
+        <div id="left-resize-grip" class="sidebar-resize-grip" aria-hidden="true">
+          <span class="grip-dot"></span>
+          <span class="grip-dot"></span>
+          <span class="grip-dot"></span>
+          <span class="grip-dot"></span>
+        </div>
+        <span id="left-resize-badge" class="sidebar-resize-badge" aria-hidden="true">396 px</span>
       </div>
 
       <!-- Zieh-zum-Löschen Overlay (über die gesamte linke Leiste, auch wenn eingeklappt!) -->
@@ -1417,14 +1443,14 @@
     <!-- ZONE 3: EINKLAPPBARE RECHTE SEITENLEISTE (IM INTEGRIERTEN LEGO SPIKE DESIGN) -->
     <aside id="right-sidebar" class="relative bg-[#F7F9FC] border-l border-slate-200/90 shadow-[-2px_0_12px_rgba(15,23,42,0.03)] flex flex-col shrink-0 z-20" style="width: 336px;">
       <!-- Zieh-Slider zum stufenlosen Anpassen der KI-Chat-Breite (Doppelklick: Standardbreite) -->
-      <div id="right-resize-handle" role="separator" aria-orientation="vertical" aria-label="Breite des KI-Chats anpassen" aria-valuemin="260" aria-valuemax="720" aria-valuenow="336" tabindex="0" title="Ziehen zum Anpassen der Breite • Doppelklick für Standardbreite">
-        <div id="right-resize-grip" aria-hidden="true">
+      <div id="right-resize-handle" class="sidebar-resize-handle" role="separator" aria-orientation="vertical" aria-label="Breite des KI-Chats anpassen" aria-valuemin="260" aria-valuemax="720" aria-valuenow="336" tabindex="0" title="Ziehen zum Anpassen der Breite • Doppelklick für Standardbreite">
+        <div id="right-resize-grip" class="sidebar-resize-grip" aria-hidden="true">
           <span class="grip-dot"></span>
           <span class="grip-dot"></span>
           <span class="grip-dot"></span>
           <span class="grip-dot"></span>
         </div>
-        <span id="right-resize-badge" aria-hidden="true">336 px</span>
+        <span id="right-resize-badge" class="sidebar-resize-badge" aria-hidden="true">336 px</span>
       </div>
 
       <!-- Einheitliche 44px Panel-Kopfzeile (passend zur linken Block-Palette) -->
@@ -2292,6 +2318,7 @@
     level: "words",
     activeCategory: "motors",
     leftOpen: true,
+    leftWidth: 396,
     rightOpen: true,
     rightWidth: 336,
     varDrawerOpen: false,
@@ -6341,6 +6368,7 @@
     document.getElementById("btn-expand-left-pill").addEventListener("click", () => toggleLeftSidebar(true));
     document.getElementById("btn-collapse-right").addEventListener("click", () => toggleRightSidebar(false));
     document.getElementById("btn-expand-right").addEventListener("click", () => toggleRightSidebar(true));
+    setupLeftSidebarResize();
     setupRightSidebarResize();
 
     document.querySelectorAll(".level-btn").forEach(btn => {
@@ -7045,16 +7073,179 @@
     });
   }
 
+  const LEFT_WIDTH_KEY = "spike_ki_left_width_v1";
+  const LEFT_WIDTH_DEFAULT = 396;
+  const LEFT_WIDTH_MIN = 280;
+  const LEFT_WIDTH_MAX = 720;
+  const LEFT_COLLAPSED_WIDTH = 82;
+
   const RIGHT_WIDTH_KEY = "spike_ki_right_width_v1";
   const RIGHT_WIDTH_DEFAULT = 336;
   const RIGHT_WIDTH_MIN = 260;
   const RIGHT_WIDTH_MAX = 720;
 
+  function getCurrentLeftSidebarWidth() {
+    if (!state.leftOpen) return LEFT_COLLAPSED_WIDTH;
+    const side = document.getElementById("left-sidebar");
+    const rendered = side ? parseFloat(side.style.width) : 0;
+    return rendered > 0 ? rendered : (state.leftWidth || LEFT_WIDTH_DEFAULT);
+  }
+
+  function getCurrentRightSidebarWidth() {
+    if (!state.rightOpen) return 0;
+    const side = document.getElementById("right-sidebar");
+    const rendered = side ? parseFloat(side.style.width) : 0;
+    return rendered > 0 ? rendered : (state.rightWidth || RIGHT_WIDTH_DEFAULT);
+  }
+
+  function getLeftSidebarMaxWidth() {
+    const vw = Math.max(0, window.innerWidth || 1280);
+    const rightW = getCurrentRightSidebarWidth();
+    const avail = vw - rightW - 280;
+    return Math.max(LEFT_WIDTH_MIN, Math.min(LEFT_WIDTH_MAX, avail));
+  }
+
   function getRightSidebarMaxWidth() {
     const vw = Math.max(0, window.innerWidth || 1280);
-    const leftW = state.leftOpen ? 396 : 82;
+    const leftW = getCurrentLeftSidebarWidth();
     const avail = vw - leftW - 280;
     return Math.max(RIGHT_WIDTH_MIN, Math.min(RIGHT_WIDTH_MAX, avail));
+  }
+
+  function applyLeftSidebarWidth(px, persist = false) {
+    const maxW = getLeftSidebarMaxWidth();
+    const numeric = Number(px);
+    const base = Number.isFinite(numeric) ? numeric : LEFT_WIDTH_DEFAULT;
+    const clamped = Math.round(Math.max(LEFT_WIDTH_MIN, Math.min(maxW, base)));
+    const side = document.getElementById("left-sidebar");
+    if (side && state.leftOpen) side.style.width = `${clamped}px`;
+    const handle = document.getElementById("left-resize-handle");
+    if (handle) {
+      handle.setAttribute("aria-valuemin", String(LEFT_WIDTH_MIN));
+      handle.setAttribute("aria-valuemax", String(maxW));
+      handle.setAttribute("aria-valuenow", String(clamped));
+    }
+    const badge = document.getElementById("left-resize-badge");
+    if (badge) badge.textContent = `${clamped} px`;
+    if (persist) {
+      state.leftWidth = clamped;
+      try { localStorage.setItem(LEFT_WIDTH_KEY, String(clamped)); } catch (_) {}
+    }
+    return clamped;
+  }
+
+  function restoreLeftSidebarWidth() {
+    let saved = LEFT_WIDTH_DEFAULT;
+    try {
+      const raw = localStorage.getItem(LEFT_WIDTH_KEY);
+      if (raw !== null) {
+        const parsed = Number(raw);
+        if (Number.isFinite(parsed) && parsed >= LEFT_WIDTH_MIN) {
+          saved = Math.min(LEFT_WIDTH_MAX, Math.round(parsed));
+        }
+      }
+    } catch (_) {}
+    state.leftWidth = saved;
+    return applyLeftSidebarWidth(saved, false);
+  }
+
+  function setupLeftSidebarResize() {
+    const handle = document.getElementById("left-resize-handle");
+    const side = document.getElementById("left-sidebar");
+    if (!handle || !side) return;
+
+    let dragging = false;
+    let moved = false;
+    let activePointerId = null;
+    let startX = 0;
+    let startWidth = LEFT_WIDTH_DEFAULT;
+    let lastApplied = LEFT_WIDTH_DEFAULT;
+
+    const finishDrag = (persist) => {
+      if (!dragging) return;
+      dragging = false;
+      handle.classList.remove("is-resizing");
+      document.body.classList.remove("is-resizing-left");
+      if (activePointerId !== null) {
+        try { handle.releasePointerCapture?.(activePointerId); } catch (_) {}
+        activePointerId = null;
+      }
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerCancel);
+      if (persist && moved) {
+        applyLeftSidebarWidth(lastApplied, true);
+      }
+      moved = false;
+    };
+
+    const onPointerMove = (e) => {
+      if (!dragging) return;
+      if (activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) >= 1) moved = true;
+      lastApplied = applyLeftSidebarWidth(startWidth + dx, false);
+    };
+
+    const onPointerUp = (e) => {
+      if (activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+      finishDrag(true);
+    };
+
+    const onPointerCancel = (e) => {
+      if (activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+      finishDrag(true);
+    };
+
+    handle.addEventListener("pointerdown", (e) => {
+      if (!state.leftOpen) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const rectW = side.getBoundingClientRect ? side.getBoundingClientRect().width : 0;
+      startWidth = rectW > 0 ? rectW : (parseFloat(side.style.width) || state.leftWidth || LEFT_WIDTH_DEFAULT);
+      startX = e.clientX;
+      lastApplied = Math.round(startWidth);
+      dragging = true;
+      moved = false;
+      activePointerId = e.pointerId !== undefined ? e.pointerId : null;
+      handle.classList.add("is-resizing");
+      document.body.classList.add("is-resizing-left");
+      const badge = document.getElementById("left-resize-badge");
+      if (badge) badge.textContent = `${lastApplied} px`;
+      if (activePointerId !== null) {
+        try { handle.setPointerCapture?.(activePointerId); } catch (_) {}
+      }
+      window.addEventListener("pointermove", onPointerMove);
+      window.addEventListener("pointerup", onPointerUp);
+      window.addEventListener("pointercancel", onPointerCancel);
+    });
+
+    handle.addEventListener("dblclick", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      applyLeftSidebarWidth(LEFT_WIDTH_DEFAULT, true);
+    });
+
+    handle.addEventListener("keydown", (e) => {
+      if (!state.leftOpen) return;
+      const step = e.shiftKey ? 48 : 24;
+      const cur = parseFloat(side.style.width) || state.leftWidth || LEFT_WIDTH_DEFAULT;
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        applyLeftSidebarWidth(cur + step, true);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        applyLeftSidebarWidth(cur - step, true);
+      } else if (e.key === "Home" || e.key === "0") {
+        e.preventDefault();
+        applyLeftSidebarWidth(LEFT_WIDTH_DEFAULT, true);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (state.leftOpen) applyLeftSidebarWidth(state.leftWidth || LEFT_WIDTH_DEFAULT, false);
+    });
   }
 
   function applyRightSidebarWidth(px, persist = false) {
@@ -7196,9 +7387,15 @@
     const side = document.getElementById("left-sidebar");
     const pane = document.getElementById("palette-pane");
     const pill = document.getElementById("btn-expand-left-pill");
-    side.style.width = open ? "396px" : "82px";
+    const handle = document.getElementById("left-resize-handle");
     pane.classList.toggle("hidden", !open);
     pill.classList.toggle("hidden", open);
+    if (handle) handle.classList.toggle("hidden", !open);
+    if (open) {
+      applyLeftSidebarWidth(state.leftWidth || LEFT_WIDTH_DEFAULT, false);
+    } else {
+      side.style.width = `${LEFT_COLLAPSED_WIDTH}px`;
+    }
     if (state.rightOpen) applyRightSidebarWidth(state.rightWidth || RIGHT_WIDTH_DEFAULT, false);
   }
 
@@ -7209,6 +7406,7 @@
     expBtn.classList.toggle("hidden", open);
     expBtn.classList.toggle("inline-flex", !open);
     if (open) applyRightSidebarWidth(state.rightWidth || RIGHT_WIDTH_DEFAULT, false);
+    if (state.leftOpen) applyLeftSidebarWidth(state.leftWidth || LEFT_WIDTH_DEFAULT, false);
   }
 
   function setZoom(z) {
@@ -8321,11 +8519,7 @@
     });
     document.getElementById("variables-list")?.addEventListener("click", (e) => {
       if (e.target.closest("#btn-quick-add-var")) {
-        if (!state.leftOpen) {
-          state.leftOpen = true;
-          document.getElementById("left-sidebar").classList.remove("hidden");
-          document.getElementById("btn-expand-left-pill").classList.add("hidden");
-        }
+        if (!state.leftOpen) toggleLeftSidebar(true);
         state.activeCategory = "variables";
         renderCategoryRail();
         renderPalette();
@@ -11957,6 +12151,7 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
   // =========================================================================
   window.addEventListener("load", () => {
     restoreFromStorage();
+    restoreLeftSidebarWidth();
     restoreRightSidebarWidth();
     AICoach.init();
     AIChatGate.init();
