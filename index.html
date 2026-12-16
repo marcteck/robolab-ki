@@ -1104,13 +1104,12 @@
       </div>
     </main>
 
-    <!-- ZONE 3: EINKLAPPBARE RECHTE SEITENLEISTE (KI-COACH, KI-BAUER & 2D-SIMULATOR) -->
+    <!-- ZONE 3: EINKLAPPBARE RECHTE SEITENLEISTE (KI-COACH & KI-BAUER) -->
     <aside id="right-sidebar" class="w-[336px] bg-white border-l border-slate-200 flex flex-col shrink-0 z-20 transition-all duration-150">
-      <div class="h-10 px-2 border-b border-slate-200 flex items-center justify-between bg-[#F8FAFC] shrink-0 gap-1">
+      <div class="h-10 px-2.5 border-b border-slate-200 flex items-center justify-between bg-[#F8FAFC] shrink-0 gap-1.5">
         <div class="flex items-center bg-slate-200/70 p-0.5 rounded-lg text-[11px] font-semibold">
-          <button type="button" data-rtab="chat" class="rtab-btn px-2 py-0.5 rounded-md bg-white text-slate-900 font-bold shadow-sm whitespace-nowrap">KI-Coach</button>
-          <button type="button" data-rtab="builder" class="rtab-btn px-2 py-0.5 rounded-md text-slate-500 hover:text-slate-900 whitespace-nowrap">✨ KI-Bauer</button>
-          <button type="button" data-rtab="sim" class="rtab-btn px-2 py-0.5 rounded-md text-slate-500 hover:text-slate-900 whitespace-nowrap">Simulator</button>
+          <button type="button" data-rtab="chat" class="rtab-btn px-2.5 py-0.5 rounded-md bg-white text-slate-900 font-bold shadow-sm whitespace-nowrap">KI-Coach</button>
+          <button type="button" data-rtab="builder" class="rtab-btn px-2.5 py-0.5 rounded-md text-slate-500 hover:text-slate-900 whitespace-nowrap">✨ KI-Bauer</button>
         </div>
         <button id="btn-collapse-right" type="button" title="Seitenleiste einklappen" class="w-6 h-6 rounded-md hover:bg-slate-200 text-slate-500 hover:text-slate-800 text-xs font-bold flex items-center justify-center shrink-0 transition">›</button>
       </div>
@@ -1236,66 +1235,11 @@
           <div id="builder-history-list" class="flex flex-col gap-1"></div>
         </div>
       </div>
-
-      <!-- Tab 3: 2D-Simulator, Virtuelle Sensoren & Dynamischer Variablen-Monitor -->
-      <div id="rtab-sim" class="hidden flex-1 overflow-y-auto p-3 flex flex-col gap-3 text-xs">
-        <div class="bg-slate-900 rounded-xl p-2 text-white">
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-bold text-amber-400">2D-Roboter-Simulator</span>
-            <button id="btn-reset-sim" type="button" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px]">Zurücksetzen</button>
-          </div>
-          <canvas id="sim-canvas" width="276" height="170" class="w-full rounded-lg bg-slate-800"></canvas>
-          <div id="sim-status" class="mt-1.5 text-[11px] text-slate-300 font-mono truncate">Bereit • Matrix: ♥</div>
-          <div id="sim-motor-dials" class="mt-1.5 grid grid-cols-6 gap-1 text-[10px] font-mono text-center"></div>
-        </div>
-
-        <div class="border border-slate-200 rounded-xl p-2.5 flex flex-col gap-2">
-          <div class="font-extrabold text-slate-700">Virtuelle Sensorwerte (zum Testen)</div>
-          <label class="flex items-center justify-between">
-            <span>Farbsensor:</span>
-            <select id="sim-color" class="border rounded px-2 py-0.5 font-bold">
-              <option value="Rot">Rot</option>
-              <option value="Blau">Blau</option>
-              <option value="Grün">Grün</option>
-              <option value="Gelb">Gelb</option>
-              <option value="Schwarz">Schwarz</option>
-              <option value="Weiß">Weiß</option>
-            </select>
-          </label>
-          <label class="flex items-center justify-between gap-2">
-            <span>Abstand (<span id="sim-dist-val">20</span> cm):</span>
-            <input id="sim-dist" type="range" min="2" max="50" value="20" class="w-28" />
-          </label>
-          <div class="grid grid-cols-2 gap-1.5">
-            <button id="sim-btn-pressed" type="button" class="py-1 rounded bg-slate-100 hover:bg-amber-200 font-bold border text-[11px]">🔘 Kraftsensor</button>
-            <button id="sim-btn-shake" type="button" class="py-1 rounded bg-slate-100 hover:bg-amber-200 font-bold border text-[11px]">📳 Schütteln</button>
-            <button id="sim-btn-left" type="button" class="py-1 rounded bg-slate-100 hover:bg-sky-200 font-bold border text-[11px]">◀ Linke Taste</button>
-            <button id="sim-btn-right" type="button" class="py-1 rounded bg-slate-100 hover:bg-sky-200 font-bold border text-[11px]">▶ Rechte Taste</button>
-          </div>
-        </div>
-
-        <!-- Variablen-Monitor (bleibt unsichtbar, bis eine Variable erstellt/verwendet wird) -->
-        <div id="variables-card" class="hidden border border-orange-200 bg-orange-50 rounded-xl p-2.5">
-          <div class="font-extrabold text-orange-800 mb-1">Variablen-Monitor</div>
-          <div id="variables-list" class="flex flex-col gap-1 font-mono text-xs"></div>
-        </div>
-
-        <!-- Kompaktes Ausführungsprotokoll -->
-        <div class="border border-slate-200 rounded-xl p-2 bg-slate-50">
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-extrabold text-slate-600 text-[11px]">Ausführungs-Log</span>
-            <button id="btn-clear-sim-log" type="button" class="text-[10px] text-slate-400 hover:text-slate-600">Leeren</button>
-          </div>
-          <div id="sim-exec-log" class="font-mono text-[10px] text-slate-600 max-h-24 overflow-y-auto flex flex-col gap-0.5">
-            <div class="text-slate-400">Bereit für Programmlauf…</div>
-          </div>
-        </div>
-      </div>
     </aside>
 
     <!-- Schwebender Ausklapp-Button wenn rechte Seitenleiste eingeklappt ist -->
     <button id="btn-expand-right" type="button" class="hidden fixed right-3 top-14 z-30 px-3 py-2 rounded-xl bg-slate-900 text-amber-400 font-bold text-xs shadow-lg border border-slate-700">
-      ◀ 🤖 KI & Roboter
+      ◀ 🤖 KI-Assistent
     </button>
   </div>
 
@@ -2108,7 +2052,7 @@
     // --- MOTOREN ---
     motor_run_for: {
       cat: "motors", shape: "stack", symbol: (b) => `${portBtn(b, "port")} ${sel(b, "dir", ["↻", "↺"])} ${num(b, "val")} ${sel(b, "unit", ["Umdrehungen", "Grad", "Sekunden"])}`,
-      defaults: { port: "C", dir: "↻", val: 1, unit: "Umdrehungen" },
+      defaults: { port: "A", dir: "↻", val: 1, unit: "Umdrehungen" },
       render: (b) => `${portBtn(b, "port")} lasse ${sel(b, "dir", ["↻", "↺"])} ${num(b, "val")} ${sel(b, "unit", ["Umdrehungen", "Grad", "Sekunden"])} laufen`
     },
     motor_goto_pos: {
@@ -2232,7 +2176,7 @@
     },
     light_distance: {
       cat: "light", shape: "stack", symbol: (b) => `💡📡 ${portBtn(b, "port")} ${sel(b, "level", ["100 %", "50 %", "aus"])}`,
-      defaults: { port: "A", level: "100 %" },
+      defaults: { port: "E", level: "100 %" },
       render: (b) => `lasse ${portBtn(b, "port")} Abstandssensor ${sel(b, "level", ["100 %", "50 %", "aus"])} aufleuchten`
     },
 
@@ -2301,17 +2245,17 @@
     },
     when_color: {
       cat: "events", shape: "hat", symbol: (b) => `🚩🎨 ${portBtn(b, "port")} ${sel(b, "color", ["Rot", "Blau", "Grün", "Gelb", "Schwarz", "Weiß"])}`,
-      defaults: { port: "A", color: "Rot" },
+      defaults: { port: "C", color: "Rot" },
       render: (b) => `${portBtn(b, "port")} Wenn Farbe ${sel(b, "color", ["Rot", "Blau", "Grün", "Gelb", "Schwarz", "Weiß"])}`
     },
     when_pressed: {
       cat: "events", shape: "hat", symbol: (b) => `🚩🔘 ${portBtn(b, "port")} ${sel(b, "state", ["gedrückt", "hart gedrückt", "losgelassen"])}`,
-      defaults: { port: "A", state: "gedrückt" },
+      defaults: { port: "D", state: "gedrückt" },
       render: (b) => `${portBtn(b, "port")} Wenn ${sel(b, "state", ["gedrückt", "hart gedrückt", "losgelassen"])}`
     },
     when_closer: {
       cat: "events", shape: "hat", symbol: (b) => `🚩📏 ${portBtn(b, "port")} ${sel(b, "cmp", ["näher als", "weiter weg als"])} ${num(b, "dist")}`,
-      defaults: { port: "A", cmp: "näher als", dist: 15, unit: "cm" },
+      defaults: { port: "E", cmp: "näher als", dist: 15, unit: "cm" },
       render: (b) => `${portBtn(b, "port")} Wenn ${sel(b, "cmp", ["näher als", "weiter weg als"])} ${num(b, "dist")} ${sel(b, "unit", ["cm", "%"])}`
     },
     when_tilt: {
@@ -2410,42 +2354,42 @@
     // --- SENSOREN ---
     sensor_color_is: {
       cat: "sensors", shape: "bool", symbol: (b) => `🎨 ${portBtn(b, "port")} = ${sel(b, "color", ["Rot", "Blau", "Grün", "Gelb", "Schwarz", "Weiß"])}?`,
-      defaults: { port: "A", color: "Rot" },
+      defaults: { port: "C", color: "Rot" },
       render: (b) => `${portBtn(b, "port")} Farbe ${sel(b, "color", ["Rot", "Blau", "Grün", "Gelb", "Schwarz", "Weiß"])}?`
     },
     sensor_color_val: {
       cat: "sensors", shape: "reporter", symbol: (b) => `🎨 ${portBtn(b, "port")}`,
-      defaults: { port: "A" },
+      defaults: { port: "C" },
       render: (b) => `${portBtn(b, "port")} Farbe`
     },
     sensor_refl_cmp: {
       cat: "sensors", shape: "bool", symbol: (b) => `☀ ${portBtn(b, "port")} ${sel(b, "op", ["<", "=", ">"])} ${num(b, "val")}%?`,
-      defaults: { port: "A", op: "<", val: 50 },
+      defaults: { port: "C", op: "<", val: 50 },
       render: (b) => `${portBtn(b, "port")} reflektiertes Licht ${sel(b, "op", ["<", "=", ">"])} ${num(b, "val")} %?`
     },
     sensor_refl_val: {
       cat: "sensors", shape: "reporter", symbol: (b) => `☀ ${portBtn(b, "port")}`,
-      defaults: { port: "A" },
+      defaults: { port: "C" },
       render: (b) => `${portBtn(b, "port")} reflektiertes Licht`
     },
     sensor_force_is: {
       cat: "sensors", shape: "bool", symbol: (b) => `🔘 ${portBtn(b, "port")} ${sel(b, "state", ["gedrückt", "hart gedrückt", "losgelassen"])}?`,
-      defaults: { port: "A", state: "gedrückt" },
+      defaults: { port: "D", state: "gedrückt" },
       render: (b) => `${portBtn(b, "port")} ${sel(b, "state", ["gedrückt", "hart gedrückt", "losgelassen"])}?`
     },
     sensor_force_val: {
       cat: "sensors", shape: "reporter", symbol: (b) => `N ${portBtn(b, "port")}`,
-      defaults: { port: "A", unit: "%" },
+      defaults: { port: "D", unit: "%" },
       render: (b) => `${portBtn(b, "port")} Druck in ${sel(b, "unit", ["%", "Newton"])}`
     },
     sensor_dist_cmp: {
       cat: "sensors", shape: "bool", symbol: (b) => `📏 ${portBtn(b, "port")} ${sel(b, "cmp", ["näher als", "weiter weg als"])} ${num(b, "val")}?`,
-      defaults: { port: "A", cmp: "näher als", val: 15, unit: "cm" },
+      defaults: { port: "E", cmp: "näher als", val: 15, unit: "cm" },
       render: (b) => `${portBtn(b, "port")} ${sel(b, "cmp", ["näher als", "weiter weg als"])} ${num(b, "val")} ${sel(b, "unit", ["cm", "%"])}?`
     },
     sensor_dist_val: {
       cat: "sensors", shape: "reporter", symbol: (b) => `📏 ${portBtn(b, "port")}`,
-      defaults: { port: "A", unit: "cm" },
+      defaults: { port: "E", unit: "cm" },
       render: (b) => `${portBtn(b, "port")} Abstand in ${sel(b, "unit", ["cm", "%"])}`
     },
     sensor_tilt_is: {
@@ -3241,14 +3185,18 @@
     const usedTypes = new Set(blocks.map(b => b.type));
     const hasPersistentBlock = blocks.some(b => PERSISTENT_TYPES.has(b.type));
     const needsMotors = ["motor_run_for","motor_goto_pos","motor_start","motor_stop","motor_speed","motor_pos_val","motor_speed_val","stop_all"].some(t => usedTypes.has(t));
-    const needsMove = ["move_pair","move_speed","move_scale","move_for","move_steer_for","move_start","move_steer_start","move_stop","stop_all"].some(t => usedTypes.has(t));
+    const needsMove = ["move_pair","move_speed","move_scale","move_for","move_steer_for","move_start","move_steer_start","move_stop","motor_speed","stop_all"].some(t => usedTypes.has(t));
     const needsOrient = usedTypes.has("light_rotate") || usedTypes.has("light_orientation");
     const needsIcon = usedTypes.has("light_show_sec") || usedTypes.has("light_on");
+    const needsMatrixCtrl = needsIcon || needsOrient || usedTypes.has("light_brightness") || usedTypes.has("light_pixel") || usedTypes.has("light_off");
     const needsMelody = usedTypes.has("sound_play_until") || usedTypes.has("sound_start");
     const needsNote = usedTypes.has("sound_beep") || usedTypes.has("sound_beep_start");
+    const needsAnySound = needsMelody || needsNote || usedTypes.has("sound_vol_set") || usedTypes.has("sound_vol_change") || usedTypes.has("sound_stop");
     const needsDist = ["sensor_dist_val","sensor_dist_cmp","when_closer","light_distance"].some(t => usedTypes.has(t));
-    const needsColor = ["sensor_color_val","sensor_color_is","sensor_refl_val","sensor_refl_cmp","when_color","light_button"].some(t => usedTypes.has(t));
+    const needsColorSensor = ["sensor_color_val","sensor_color_is","sensor_refl_val","sensor_refl_cmp","when_color"].some(t => usedTypes.has(t));
+    const needsColor = needsColorSensor || usedTypes.has("light_button");
     const needsForce = ["sensor_force_val","sensor_force_is","when_pressed"].some(t => usedTypes.has(t));
+    const needsAnySensor = needsColorSensor || needsDist || needsForce;
     const needsMotion = ["sensor_angle_val","sensor_tilt_is","sensor_orient_is","sensor_gesture_is","sensor_yaw_reset","when_tilt","when_orientation","when_gesture"].some(t => usedTypes.has(t));
     const needsBtn = usedTypes.has("sensor_btn_is") || usedTypes.has("when_hub_btn");
     const needsBroadcast = usedTypes.has("broadcast") || usedTypes.has("broadcast_wait") || usedTypes.has("when_msg");
@@ -3261,7 +3209,8 @@
     const topImports = ["runloop", "device"];
     if (needsMotors || needsMove) topImports.push("motor");
     if (needsMove) topImports.push("motor_pair");
-    if (needsColor) topImports.push("color", "color_sensor");
+    if (needsColor) topImports.push("color");
+    if (needsColorSensor) topImports.push("color_sensor");
     if (needsDist) topImports.push("distance_sensor");
     if (needsForce) topImports.push("force_sensor");
     if (needsOrient) topImports.push("orientation");
@@ -3288,33 +3237,93 @@
     lines.push(
       "",
       "_ALL_PORTS = (('A', port.A), ('B', port.B), ('C', port.C), ('D', port.D), ('E', port.E), ('F', port.F))",
+      "_PORT_NAMES = {port.A: 'A', port.B: 'B', port.C: 'C', port.D: 'D', port.E: 'E', port.F: 'F'}",
       "_SENSOR_IDS = (61, 62, 63, 64)",
       "matrix_brightness = 100",
       "sound_vol = 100",
       "sound_pitch = 0",
+      "sound_pan = 0",
       "_active_outputs = set()",
+      "_warned = set()",
       "_only_task = None",
       "_done_mains = 0",
       "_total_mains = 0"
     );
-    if (needsMotors) lines.push("motor_speeds = {'A': 720, 'B': 720, 'C': 720, 'D': 720, 'E': 720, 'F': 720}");
-    if (needsMove) lines.push("move_speed = 500", "wheel_cm = 17.5", "_pair_ports = (port.A, port.B)", "_pair_explicit = False", "_paired_active = None");
+    if (needsAnySound) {
+      lines.push("try: sound.volume(100)", "except Exception: pass");
+    }
+    if (needsMotors) lines.push("motor_speeds = {'A': 780, 'B': 780, 'C': 780, 'D': 780, 'E': 780, 'F': 780}", "_motor_dirs = {}");
+    if (needsMove) lines.push("move_speed = 525", "_move_speed_explicit = False", "wheel_cm = 17.5", "_pair_ports = (port.A, port.B)", "_pair_explicit = False", "_paired_active = None", "_last_move = (0, 1)");
+    if (needsMatrixCtrl) lines.push("_matrix_base = [0] * 25");
     if (needsTimer) lines.push("timer_start = time.ticks_ms()");
     if (needsBroadcast) lines.push("_msg_counts = {}", "_msg_running = {}");
 
     lines.push(
       "",
-      "def has_dev(p):",
-      "    try: return device.id(p) > 0",
-      "    except Exception: return False",
+      "def warn_once(key, msg):",
+      "    if key not in _warned: _warned.add(key); print(msg)",
+      "def dev_id(p):",
+      "    try: return device.id(p)",
+      "    except Exception: return -1",
       "def is_motor(p):",
-      "    try:",
-      "        d = device.id(p)",
-      "        return d > 0 and d not in _SENSOR_IDS",
-      "    except Exception: return False"
+      "    d = dev_id(p)",
+      "    return d > 0 and d not in _SENSOR_IDS"
     );
+    if (needsAnySensor) {
+      lines.push(
+        "def resolve_sensor(p, target_id, label):",
+        "    if dev_id(p) == target_id: return p",
+        "    matches = [(n, q) for n, q in _ALL_PORTS if dev_id(q) == target_id]",
+        "    if len(matches) == 1:",
+        "        warn_once('as_' + str(target_id), 'Auto-Sensor: ' + label + ' an Port ' + matches[0][0])",
+        "        return matches[0][1]",
+        "    warn_once('ms_' + str(target_id) + '_' + str(p), 'Hinweis: Kein ' + label + ' an Port ' + _PORT_NAMES.get(p, '?'))",
+        "    return None"
+      );
+    }
+    if (needsColorSensor) {
+      lines.push(
+        "def read_color(p):",
+        "    sp = resolve_sensor(p, 61, 'Farbsensor')",
+        "    return color_sensor.color(sp) if sp is not None else -1",
+        "def read_refl(p):",
+        "    sp = resolve_sensor(p, 61, 'Farbsensor')",
+        "    return color_sensor.reflection(sp) if sp is not None else 0"
+      );
+    }
+    if (needsForce) {
+      lines.push(
+        "def read_force(p, newton=False):",
+        "    sp = resolve_sensor(p, 63, 'Kraftsensor')",
+        "    if sp is None: return 0",
+        "    f = force_sensor.force(sp)",
+        "    return (f / 10.0) if newton else f",
+        "def read_pressed(p, hard=False):",
+        "    sp = resolve_sensor(p, 63, 'Kraftsensor')",
+        "    if sp is None: return False",
+        "    return (force_sensor.force(sp) >= 50) if hard else bool(force_sensor.pressed(sp))"
+      );
+    }
+    if (needsDist) {
+      lines.push(
+        "def read_dist(p, pct=False):",
+        "    sp = resolve_sensor(p, 62, 'Abstandssensor')",
+        "    if sp is None: return 100 if pct else 200",
+        "    d = distance_sensor.distance(sp)",
+        "    if d < 0: return 100 if pct else 200",
+        "    return min(100, d / 20.0) if pct else (d / 10.0)",
+        "def has_dist_reading(p):",
+        "    sp = resolve_sensor(p, 62, 'Abstandssensor')",
+        "    return sp is not None and distance_sensor.distance(sp) >= 0"
+      );
+    }
     if (needsMotors || needsMove) {
-      lines.push("def clamp_vel(v):", "    return max(-1050, min(1050, int(v)))");
+      lines.push(
+        "def clamp_vel(v):",
+        "    return max(-1050, min(1050, int(v)))",
+        "def pct_to_vel(pct):",
+        "    return clamp_vel(float(pct) * 10.5)"
+      );
     }
     if (needsDiv) {
       lines.push("def safe_div(a, b):", "    return (a / b) if b != 0 else 0");
@@ -3332,15 +3341,6 @@
     if (needsNote) {
       lines.push("def note_to_hz(note):", "    return max(80, min(4000, int(440 * (2 ** (((float(note) + sound_pitch / 10.0) - 69.0) / 12.0)))))");
     }
-    if (needsDist) {
-      lines.push(
-        "def read_dist(p, pct=False):",
-        "    if not has_dev(p): return 100 if pct else 200",
-        "    d = distance_sensor.distance(p)",
-        "    if d < 0: return 100 if pct else 200",
-        "    return min(100, d / 20.0) if pct else (d / 10.0)"
-      );
-    }
     if (needsMove) {
       lines.push(
         "def ensure_pair():",
@@ -3349,13 +3349,13 @@
         "    if not (is_motor(p1) and is_motor(p2)) and not _pair_explicit:",
         "        for n1, q1, n2, q2 in (('A',port.A,'B',port.B),('C',port.C,'D',port.D),('E',port.E,'F',port.F)):",
         "            if is_motor(q1) and is_motor(q2):",
-        "                p1, p2 = q1, q2; _pair_ports = (p1, p2); print('Auto-Motorpaar: ' + n1 + '+' + n2); break",
+        "                p1, p2 = q1, q2; _pair_ports = (p1, p2); warn_once('ap', 'Auto-Motorpaar: ' + n1 + '+' + n2); break",
         "        else:",
         "            found = [(n, pt) for n, pt in _ALL_PORTS if is_motor(pt)]",
         "            if len(found) >= 2:",
-        "                p1, p2 = found[0][1], found[1][1]; _pair_ports = (p1, p2); print('Auto-Motorpaar: ' + found[0][0] + '+' + found[1][0])",
+        "                p1, p2 = found[0][1], found[1][1]; _pair_ports = (p1, p2); warn_once('ap', 'Auto-Motorpaar: ' + found[0][0] + '+' + found[1][0])",
         "    if not (is_motor(p1) and is_motor(p2)):",
-        "        print('Hinweis: Keine 2 Fahrmotoren erkannt! Ports pruefen.')",
+        "        warn_once('np', 'Hinweis: Keine 2 Fahrmotoren erkannt! Ports pruefen.')",
         "        return False",
         "    if _paired_active == (p1, p2): return True",
         "    try: motor_pair.unpair(motor_pair.PAIR_1)",
@@ -3370,19 +3370,26 @@
         "def set_move_pair(p1, p2):",
         "    global _pair_ports, _pair_explicit, _paired_active",
         "    _pair_ports = (p1, p2); _pair_explicit = True; _paired_active = None; ensure_pair()",
+        "def set_move_speed(pct):",
+        "    global move_speed, _move_speed_explicit",
+        "    move_speed = pct_to_vel(pct); _move_speed_explicit = True",
+        "    if 'move' in _active_outputs and ensure_pair():",
+        "        motor_pair.move(motor_pair.PAIR_1, _last_move[0], velocity=_last_move[1] * move_speed, acceleration=6000)",
         "async def move_pair_for(steer, dir_sign, val, unit):",
         "    if not ensure_pair(): return",
         "    spd = clamp_vel(move_speed); st = max(-100, min(100, int(steer)))",
         "    if spd == 0: return",
         "    if unit == 'Sekunden':",
-        "        await motor_pair.move_for_time(motor_pair.PAIR_1, max(10, int(abs(val) * 1000)), st, velocity=(dir_sign * spd if val >= 0 else -dir_sign * spd))",
+        "        await motor_pair.move_for_time(motor_pair.PAIR_1, max(10, int(abs(val) * 1000)), st, velocity=(dir_sign * spd if val >= 0 else -dir_sign * spd), acceleration=6000, deceleration=6000)",
         "    else:",
         "        deg = int(dir_sign * (val / max(0.1, wheel_cm)) * 360) if unit == 'cm' else (int(dir_sign * val * 360) if unit == 'Umdrehungen' else int(dir_sign * val))",
         "        if spd < 0: deg = -deg; spd = -spd",
-        "        if deg != 0: await motor_pair.move_for_degrees(motor_pair.PAIR_1, deg, st, velocity=spd)",
+        "        if deg != 0: await motor_pair.move_for_degrees(motor_pair.PAIR_1, deg, st, velocity=spd, acceleration=6000, deceleration=6000)",
         "def move_pair_start(steer, dir_sign):",
+        "    global _last_move",
         "    if not ensure_pair(): return",
-        "    motor_pair.move(motor_pair.PAIR_1, max(-100, min(100, int(steer))), velocity=dir_sign * clamp_vel(move_speed))",
+        "    st = max(-100, min(100, int(steer))); _last_move = (st, dir_sign)",
+        "    motor_pair.move(motor_pair.PAIR_1, st, velocity=dir_sign * clamp_vel(move_speed), acceleration=6000)",
         "    _active_outputs.add('move')",
         "def move_pair_stop():",
         "    _active_outputs.discard('move')",
@@ -3390,24 +3397,60 @@
         "    except Exception: pass"
       );
     }
+    if (needsMotors) {
+      lines.push(
+        "def resolve_motor(pn, pt):",
+        "    if is_motor(pt): return pn, pt",
+        "    found = [(n, q) for n, q in _ALL_PORTS if is_motor(q)]",
+        "    if len(found) == 1:",
+        "        warn_once('am_' + pn, 'Auto-Motor: Port ' + found[0][0])",
+        "        return found[0][0], found[0][1]",
+        "    hint = ', '.join(n for n, _ in found) if found else 'keine'",
+        "    warn_once('nm_' + pn, 'Hinweis: Kein Motor an Port ' + pn + ' (erkannt: ' + hint + ')')",
+        "    return None, None"
+      );
+    }
+    if (usedTypes.has("motor_speed")) {
+      lines.push(
+        "def set_motor_speeds(ports_list, pct):",
+        "    global move_speed, _pair_ports",
+        "    v = pct_to_vel(pct)",
+        "    for pn, pt in ports_list:",
+        "        motor_speeds[pn] = v",
+        "        rpn, rpt = (pn, pt) if is_motor(pt) else resolve_motor(pn, pt)",
+        "        if rpt is not None:",
+        "            motor_speeds[rpn] = v",
+        "            if ('motor_' + rpn) in _active_outputs:",
+        "                motor.run(rpt, _motor_dirs.get(rpn, 1) * v, acceleration=6000)",
+        "    if not _move_speed_explicit:",
+        "        if not _pair_explicit and not (is_motor(_pair_ports[0]) and is_motor(_pair_ports[1])):",
+        "            for _, q1, _, q2 in (('A',port.A,'B',port.B),('C',port.C,'D',port.D),('E',port.E,'F',port.F)):",
+        "                if is_motor(q1) and is_motor(q2): _pair_ports = (q1, q2); break",
+        "        if len(ports_list) >= 2 or any(pt in _pair_ports or not is_motor(pt) for _, pt in ports_list):",
+        "            move_speed = v",
+        "            if 'move' in _active_outputs and ensure_pair():",
+        "                motor_pair.move(motor_pair.PAIR_1, _last_move[0], velocity=_last_move[1] * move_speed, acceleration=6000)"
+      );
+    }
     if (usedTypes.has("motor_run_for")) {
       lines.push(
         "async def run_motors_for(ports_list, sign, val, unit):",
         "    started = []",
         "    for pn, pt in ports_list:",
-        "        if not is_motor(pt): print('Hinweis: Kein Motor an Port ' + pn); continue",
-        "        spd = clamp_vel(motor_speeds.get(pn, 720))",
+        "        rpn, rpt = resolve_motor(pn, pt)",
+        "        if rpt is None: continue",
+        "        spd = clamp_vel(motor_speeds.get(pn, motor_speeds.get(rpn, 780)))",
         "        if spd == 0: continue",
         "        if unit == 'Sekunden':",
         "            ms = max(10, int(abs(val) * 1000)); v = sign * spd if val >= 0 else -sign * spd",
-        "            if len(ports_list) == 1: await motor.run_for_time(pt, ms, v); return",
-        "            motor.run_for_time(pt, ms, v); started.append(pt)",
+        "            if len(ports_list) == 1: await motor.run_for_time(rpt, ms, v, acceleration=6000, deceleration=6000); return",
+        "            motor.run_for_time(rpt, ms, v, acceleration=6000, deceleration=6000); started.append(rpt)",
         "        else:",
         "            deg = int(sign * val * (360 if unit == 'Umdrehungen' else 1))",
         "            if spd < 0: deg = -deg; spd = -spd",
         "            if deg == 0: continue",
-        "            if len(ports_list) == 1: await motor.run_for_degrees(pt, deg, spd); return",
-        "            motor.run_for_degrees(pt, deg, spd); started.append(pt)",
+        "            if len(ports_list) == 1: await motor.run_for_degrees(rpt, deg, spd, acceleration=6000, deceleration=6000); return",
+        "            motor.run_for_degrees(rpt, deg, spd, acceleration=6000, deceleration=6000); started.append(rpt)",
         "    if started:",
         "        await runloop.sleep_ms(30)",
         "        while any(motor.status(pt) == motor.RUNNING for pt in started): await runloop.sleep_ms(20)"
@@ -3418,10 +3461,11 @@
         "async def goto_motors_pos(ports_list, pos, direction):",
         "    started = []",
         "    for pn, pt in ports_list:",
-        "        if not is_motor(pt): print('Hinweis: Kein Motor an Port ' + pn); continue",
-        "        spd = abs(clamp_vel(motor_speeds.get(pn, 720))) or 360",
-        "        if len(ports_list) == 1: await motor.run_to_absolute_position(pt, int(pos), spd, direction=direction); return",
-        "        motor.run_to_absolute_position(pt, int(pos), spd, direction=direction); started.append(pt)",
+        "        rpn, rpt = resolve_motor(pn, pt)",
+        "        if rpt is None: continue",
+        "        spd = abs(clamp_vel(motor_speeds.get(pn, motor_speeds.get(rpn, 780)))) or 360",
+        "        if len(ports_list) == 1: await motor.run_to_absolute_position(rpt, int(pos), spd, direction=direction, acceleration=6000, deceleration=6000); return",
+        "        motor.run_to_absolute_position(rpt, int(pos), spd, direction=direction, acceleration=6000, deceleration=6000); started.append(rpt)",
         "    if started:",
         "        await runloop.sleep_ms(30)",
         "        while any(motor.status(pt) == motor.RUNNING for pt in started): await runloop.sleep_ms(20)"
@@ -3431,30 +3475,68 @@
       lines.push(
         "def start_motors(ports_list, sign):",
         "    for pn, pt in ports_list:",
-        "        if not is_motor(pt): print('Hinweis: Kein Motor an Port ' + pn); continue",
-        "        motor.run(pt, sign * clamp_vel(motor_speeds.get(pn, 720))); _active_outputs.add('motor_' + pn)"
+        "        rpn, rpt = resolve_motor(pn, pt)",
+        "        if rpt is None: continue",
+        "        _motor_dirs[rpn] = sign",
+        "        motor.run(rpt, sign * clamp_vel(motor_speeds.get(pn, motor_speeds.get(rpn, 780))), acceleration=6000)",
+        "        _active_outputs.add('motor_' + rpn)"
       );
     }
     if (usedTypes.has("motor_stop")) {
       lines.push(
         "def stop_motors(ports_list):",
         "    for pn, pt in ports_list:",
+        "        rpn, rpt = (pn, pt) if is_motor(pt) else resolve_motor(pn, pt)",
         "        _active_outputs.discard('motor_' + pn)",
-        "        if is_motor(pt):",
-        "            try: motor.stop(pt)",
+        "        if rpn: _active_outputs.discard('motor_' + rpn)",
+        "        if rpt is not None:",
+        "            try: motor.stop(rpt)",
         "            except Exception: pass"
       );
     }
-    if (needsIcon) {
+    if (needsMatrixCtrl) {
       lines.push(
-        "_ICON_STAR = (0,0,1,0,0,0,1,1,1,0,1,1,1,1,1,0,1,1,1,0,0,1,0,1,0)",
-        "_ICON_MAP = {'heart': light_matrix.IMAGE_HEART, 'happy': light_matrix.IMAGE_HAPPY, 'up': light_matrix.IMAGE_ARROW_N, 'yes': light_matrix.IMAGE_YES, 'no': light_matrix.IMAGE_NO}",
+        "_ICONS = {",
+        "    'heart': (0,1,0,1,0, 1,1,1,1,1, 1,1,1,1,1, 0,1,1,1,0, 0,0,1,0,0),",
+        "    'happy': (0,0,0,0,0, 0,1,0,1,0, 0,0,0,0,0, 1,0,0,0,1, 0,1,1,1,0),",
+        "    'star':  (0,0,1,0,0, 0,1,1,1,0, 1,1,1,1,1, 0,1,1,1,0, 0,1,0,1,0),",
+        "    'up':    (0,0,1,0,0, 0,1,1,1,0, 1,0,1,0,1, 0,0,1,0,0, 0,0,1,0,0),",
+        "    'yes':   (0,0,0,0,0, 0,0,0,0,1, 0,0,0,1,0, 1,0,1,0,0, 0,1,0,0,0),",
+        "    'no':    (1,0,0,0,1, 0,1,0,1,0, 0,0,1,0,0, 0,1,0,1,0, 1,0,0,0,1),",
+        "}",
+        "def redraw_matrix():",
+        "    b = max(0, min(100, int(matrix_brightness)))",
+        "    if any(_matrix_base):",
+        "        light_matrix.show([int(px * b / 100) for px in _matrix_base])",
         "def show_icon(key):",
-        "    if key == 'star':",
-        "        b = max(0, min(100, int(matrix_brightness)))",
-        "        light_matrix.show([b if px else 0 for px in _ICON_STAR])",
-        "    else:",
-        "        light_matrix.show_image(_ICON_MAP.get(key, light_matrix.IMAGE_HEART))"
+        "    global _matrix_base",
+        "    bmp = _ICONS.get(key, _ICONS['heart'])",
+        "    _matrix_base = [100 if px else 0 for px in bmp]",
+        "    redraw_matrix()",
+        "def clear_matrix():",
+        "    global _matrix_base",
+        "    _matrix_base = [0] * 25",
+        "    light_matrix.clear()",
+        "    _active_outputs.discard('light')",
+        "def set_matrix_pixel(x, y, pct):",
+        "    xi = max(0, min(4, int(x) - 1)); yi = max(0, min(4, int(y) - 1)); pi = max(0, min(100, int(pct)))",
+        "    _matrix_base[yi * 5 + xi] = pi",
+        "    light_matrix.set_pixel(xi, yi, int(pi * max(0, min(100, int(matrix_brightness))) / 100))",
+        "    _active_outputs.add('light')",
+        "def set_matrix_brightness(pct):",
+        "    global matrix_brightness",
+        "    matrix_brightness = max(0, min(100, int(pct)))",
+        "    redraw_matrix()"
+      );
+    }
+    if (needsOrient) {
+      lines.push(
+        "def set_matrix_orient(o):",
+        "    light_matrix.set_orientation(o)",
+        "    redraw_matrix()",
+        "def rotate_matrix(step):",
+        "    light_matrix.set_orientation((light_matrix.get_orientation() + step) % 4)",
+        "    redraw_matrix()"
       );
     }
     if (needsMelody) {
@@ -3528,12 +3610,10 @@
         case "motor_pos_val": return `(motor.relative_position(port.${fp}) if is_motor(port.${fp}) else 0)`;
         case "motor_speed_val": return `(motor.velocity(port.${fp}) if is_motor(port.${fp}) else 0)`;
         case "sound_vol_val": return `sound_vol`;
-        case "sensor_color_val": return `(color_sensor.color(port.${fp}) if has_dev(port.${fp}) else -1)`;
-        case "sensor_refl_val": return `(color_sensor.reflection(port.${fp}) if has_dev(port.${fp}) else 0)`;
+        case "sensor_color_val": return `read_color(port.${fp})`;
+        case "sensor_refl_val": return `read_refl(port.${fp})`;
         case "sensor_force_val":
-          return p.unit === "Newton"
-            ? `(force_sensor.force(port.${fp}) / 10.0 if has_dev(port.${fp}) else 0)`
-            : `(force_sensor.force(port.${fp}) if has_dev(port.${fp}) else 0)`;
+          return `read_force(port.${fp}, ${p.unit === "Newton" ? "True" : "False"})`;
         case "sensor_dist_val":
           return `read_dist(port.${fp}, ${p.unit === "%" ? "True" : "False"})`;
         case "sensor_angle_val": {
@@ -3578,24 +3658,33 @@
       return `(abs(motion_sensor.tilt_angles()[1]) > 150 or abs(motion_sensor.tilt_angles()[2]) > 150)`;
     }
 
+    function pyReadColorMatchExpr(portExpr, colorName) {
+      if (colorName === "Blau") return `(read_color(${portExpr}) in (color.BLUE, color.AZURE))`;
+      if (colorName === "Violett") return `(read_color(${portExpr}) in (color.MAGENTA, color.PURPLE))`;
+      return `(read_color(${portExpr}) == ${PY_COLOR_MAP[colorName] || "color.RED"})`;
+    }
+
     function compileBool(b) {
       const p = b.params;
-      const fp = firstPort(p.port);
+      const fp = firstPort(p.port, "C");
       switch (b.type) {
         case "sensor_color_is":
-          return `(has_dev(port.${fp}) and ${pyColorMatchExpr(`port.${fp}`, p.color)})`;
+          return pyReadColorMatchExpr(`port.${fp}`, p.color);
         case "sensor_refl_cmp": {
           const op = p.op === "=" ? "==" : p.op;
-          return `(has_dev(port.${fp}) and color_sensor.reflection(port.${fp}) ${op} ${compileExpr(b, "val")})`;
+          return `(resolve_sensor(port.${fp}, 61, 'Farbsensor') is not None and read_refl(port.${fp}) ${op} ${compileExpr(b, "val")})`;
         }
-        case "sensor_force_is":
-          if (p.state === "losgelassen") return `(has_dev(port.${fp}) and not force_sensor.pressed(port.${fp}))`;
-          if (p.state === "hart gedrückt") return `(has_dev(port.${fp}) and force_sensor.force(port.${fp}) >= 50)`;
-          return `(has_dev(port.${fp}) and force_sensor.pressed(port.${fp}))`;
+        case "sensor_force_is": {
+          const ffp = firstPort(p.port, "D");
+          if (p.state === "losgelassen") return `(resolve_sensor(port.${ffp}, 63, 'Kraftsensor') is not None and not read_pressed(port.${ffp}, False))`;
+          if (p.state === "hart gedrückt") return `read_pressed(port.${ffp}, True)`;
+          return `read_pressed(port.${ffp}, False)`;
+        }
         case "sensor_dist_cmp": {
+          const dfp = firstPort(p.port, "E");
           const cmp = p.cmp === "näher als" ? "<" : ">";
           const isPct = p.unit === "%" ? "True" : "False";
-          return `(has_dev(port.${fp}) and distance_sensor.distance(port.${fp}) >= 0 and read_dist(port.${fp}, ${isPct}) ${cmp} (${compileExpr(b, "val")}))`;
+          return `(has_dist_reading(port.${dfp}) and read_dist(port.${dfp}, ${isPct}) ${cmp} (${compileExpr(b, "val")}))`;
         }
         case "sensor_tilt_is":
           return compileTiltExpr(p.dir);
@@ -3623,7 +3712,7 @@
     }
 
     function compileChain(startId, indent, out) {
-      let count = 0;
+      const startLen = out.length;
       let curId = startId;
       const visited = new Set();
       while (curId && !visited.has(curId)) {
@@ -3631,11 +3720,10 @@
         const b = blocks.find(x => x.id === curId);
         if (!b) break;
         const p = b.params;
-        count++;
 
         if (b.type === "motor_run_for") {
           const sign = p.dir === "↺" ? -1 : 1;
-          out.push(`${indent}await run_motors_for(${portListExpr(p.port, "C")}, ${sign}, ${compileExpr(b, "val")}, ${pyStr(p.unit || "Umdrehungen")})`);
+          out.push(`${indent}await run_motors_for(${portListExpr(p.port, "A")}, ${sign}, ${compileExpr(b, "val")}, ${pyStr(p.unit || "Umdrehungen")})`);
         } else if (b.type === "motor_goto_pos") {
           const dirConst = PY_MOTOR_PATH_MAP[p.path] || "motor.SHORTEST_PATH";
           out.push(`${indent}await goto_motors_pos(${portListExpr(p.port, "A")}, ${compileExpr(b, "pos")}, ${dirConst})`);
@@ -3645,18 +3733,14 @@
         } else if (b.type === "motor_stop") {
           out.push(`${indent}stop_motors(${portListExpr(p.port, "A")})`);
         } else if (b.type === "motor_speed") {
-          const spdExpr = compileExpr(b, "speed");
-          const pts = String(p.port || "A").split("+").filter(pt => /^[A-F]$/.test(pt));
-          (pts.length ? pts : ["A"]).forEach(pt => {
-            out.push(`${indent}motor_speeds['${pt}'] = clamp_vel((${spdExpr}) * 10)`);
-          });
+          out.push(`${indent}set_motor_speeds(${portListExpr(p.port, "A")}, ${compileExpr(b, "speed")})`);
         } else if (b.type === "move_pair") {
           const parts = String(p.pair || "A+B").split("+");
           const p1 = /^[A-F]$/.test(parts[0]) ? parts[0] : "A";
           const p2 = /^[A-F]$/.test(parts[1]) ? parts[1] : "B";
           out.push(`${indent}set_move_pair(port.${p1}, port.${p2})`);
         } else if (b.type === "move_speed") {
-          out.push(`${indent}move_speed = clamp_vel((${compileExpr(b, "speed")}) * 10)`);
+          out.push(`${indent}set_move_speed(${compileExpr(b, "speed")})`);
         } else if (b.type === "move_scale") {
           const mul = p.unit === "Zoll" ? " * 2.54" : "";
           out.push(`${indent}wheel_cm = max(0.1, float(${compileExpr(b, "cm")})${mul})`);
@@ -3684,7 +3768,7 @@
           const key = PY_ICON_KEY_MAP[p.icon] || "heart";
           out.push(`${indent}show_icon('${key}')`);
           out.push(`${indent}await runloop.sleep_ms(max(20, int((${compileExpr(b, "sec")}) * 1000)))`);
-          out.push(`${indent}light_matrix.clear()`);
+          out.push(`${indent}clear_matrix()`);
         } else if (b.type === "light_on") {
           const key = PY_ICON_KEY_MAP[p.icon] || "heart";
           out.push(`${indent}show_icon('${key}')`);
@@ -3692,29 +3776,28 @@
         } else if (b.type === "light_write") {
           out.push(`${indent}await light_matrix.write(str(${compileExpr(b, "text", true)}), int(matrix_brightness))`);
         } else if (b.type === "light_off") {
-          out.push(`${indent}light_matrix.clear()`);
-          out.push(`${indent}_active_outputs.discard('light')`);
+          out.push(`${indent}clear_matrix()`);
         } else if (b.type === "light_brightness") {
-          out.push(`${indent}matrix_brightness = max(0, min(100, int(${compileExpr(b, "pct")})))`);
+          out.push(`${indent}set_matrix_brightness(${compileExpr(b, "pct")})`);
         } else if (b.type === "light_pixel") {
-          out.push(`${indent}light_matrix.set_pixel(max(0, min(4, int(${compileExpr(b, "x")}) - 1)), max(0, min(4, int(${compileExpr(b, "y")}) - 1)), max(0, min(100, int(${compileExpr(b, "pct")}))))`);
-          out.push(`${indent}_active_outputs.add('light')`);
+          out.push(`${indent}set_matrix_pixel(${compileExpr(b, "x")}, ${compileExpr(b, "y")}, ${compileExpr(b, "pct")})`);
         } else if (b.type === "light_rotate") {
           const step = p.dir === "↺" ? -1 : 1;
-          out.push(`${indent}light_matrix.set_orientation((light_matrix.get_orientation() + (${step})) % 4)`);
+          out.push(`${indent}rotate_matrix(${step})`);
         } else if (b.type === "light_orientation") {
-          out.push(`${indent}light_matrix.set_orientation(${PY_ORIENT_MAP[p.orient] || "orientation.UP"})`);
+          out.push(`${indent}set_matrix_orient(${PY_ORIENT_MAP[p.orient] || "orientation.UP"})`);
         } else if (b.type === "light_button") {
           out.push(`${indent}light.color(light.POWER, ${PY_COLOR_MAP[p.color] || "color.GREEN"})`);
           out.push(`${indent}_active_outputs.add('btn_light')`);
         } else if (b.type === "light_distance") {
-          const fp = firstPort(p.port, "A");
+          const fp = firstPort(p.port, "E");
           const lvl = p.level === "aus" ? 0 : (p.level === "50 %" ? 50 : 100);
+          out.push(`${indent}_dsp = resolve_sensor(port.${fp}, 62, 'Abstandssensor')`);
           if (lvl === 0) {
-            out.push(`${indent}if has_dev(port.${fp}): distance_sensor.clear(port.${fp})`);
+            out.push(`${indent}if _dsp is not None: distance_sensor.clear(_dsp)`);
             out.push(`${indent}_active_outputs.discard('dist_${fp}')`);
           } else {
-            out.push(`${indent}if has_dev(port.${fp}): distance_sensor.show(port.${fp}, [${lvl}, ${lvl}, ${lvl}, ${lvl}])`);
+            out.push(`${indent}if _dsp is not None: distance_sensor.show(_dsp, [${lvl}, ${lvl}, ${lvl}, ${lvl}])`);
             out.push(`${indent}_active_outputs.add('dist_${fp}')`);
           }
         } else if (b.type === "sound_beep") {
@@ -3731,20 +3814,22 @@
           out.push(`${indent}_active_outputs.discard('sound')`);
         } else if (b.type === "sound_vol_set") {
           out.push(`${indent}sound_vol = max(0, min(100, int(${compileExpr(b, "val")})))`);
-          out.push(`${indent}sound.volume(sound_vol)`);
         } else if (b.type === "sound_vol_change") {
           out.push(`${indent}sound_vol = max(0, min(100, sound_vol + int(${compileExpr(b, "val")})))`);
-          out.push(`${indent}sound.volume(sound_vol)`);
         } else if (b.type === "sound_effect_set") {
-          if (p.effect !== "Panorama") {
+          if (p.effect === "Panorama") {
+            out.push(`${indent}sound_pan = max(-100, min(100, int(${compileExpr(b, "val")})))`);
+          } else {
             out.push(`${indent}sound_pitch = max(-240, min(240, int(${compileExpr(b, "val")})))`);
           }
         } else if (b.type === "sound_effect_change") {
-          if (p.effect !== "Panorama") {
+          if (p.effect === "Panorama") {
+            out.push(`${indent}sound_pan = max(-100, min(100, sound_pan + int(${compileExpr(b, "val")})))`);
+          } else {
             out.push(`${indent}sound_pitch = max(-240, min(240, sound_pitch + int(${compileExpr(b, "val")})))`);
           }
         } else if (b.type === "sound_effects_clear") {
-          out.push(`${indent}sound_pitch = 0`);
+          out.push(`${indent}sound_pitch = 0; sound_pan = 0`);
         } else if (b.type === "broadcast") {
           out.push(`${indent}await send_broadcast(${pyStr(p.msg || "Nachricht1")}, False)`);
         } else if (b.type === "broadcast_wait") {
@@ -3802,23 +3887,25 @@
         }
         curId = b.nextId;
       }
-      return count;
+      return out.length - startLen;
     }
 
     function compileEventCondition(h) {
       const p = h.params || {};
-      const fp = firstPort(p.port, "A");
       switch (h.type) {
         case "when_color":
-          return `(has_dev(port.${fp}) and ${pyColorMatchExpr(`port.${fp}`, p.color)})`;
-        case "when_pressed":
-          if (p.state === "losgelassen") return `(has_dev(port.${fp}) and not force_sensor.pressed(port.${fp}))`;
-          if (p.state === "hart gedrückt") return `(has_dev(port.${fp}) and force_sensor.force(port.${fp}) >= 50)`;
-          return `(has_dev(port.${fp}) and force_sensor.pressed(port.${fp}))`;
+          return pyReadColorMatchExpr(`port.${firstPort(p.port, "C")}`, p.color);
+        case "when_pressed": {
+          const ffp = firstPort(p.port, "D");
+          if (p.state === "losgelassen") return `(resolve_sensor(port.${ffp}, 63, 'Kraftsensor') is not None and not read_pressed(port.${ffp}, False))`;
+          if (p.state === "hart gedrückt") return `read_pressed(port.${ffp}, True)`;
+          return `read_pressed(port.${ffp}, False)`;
+        }
         case "when_closer": {
+          const dfp = firstPort(p.port, "E");
           const cmp = p.cmp === "näher als" ? "<" : ">";
           const isPct = p.unit === "%" ? "True" : "False";
-          return `(has_dev(port.${fp}) and distance_sensor.distance(port.${fp}) >= 0 and read_dist(port.${fp}, ${isPct}) ${cmp} (${compileExpr(h, "dist")}))`;
+          return `(has_dist_reading(port.${dfp}) and read_dist(port.${dfp}, ${isPct}) ${cmp} (${compileExpr(h, "dist")}))`;
         }
         case "when_tilt":
           return compileTiltExpr(p.dir);
@@ -3842,7 +3929,7 @@
     const globalDecls = Array.from(new Set([
       ...(needsMove ? ["move_speed", "wheel_cm"] : []),
       ...(needsTimer ? ["timer_start"] : []),
-      "matrix_brightness", "sound_vol", "sound_pitch",
+      "matrix_brightness", "sound_vol", "sound_pitch", "sound_pan",
       "_only_task", "_done_mains", ...vars.map(safePyVar)
     ]));
     const globalHeaderLine = `    global ${globalDecls.join(", ")}`;
@@ -4291,6 +4378,7 @@
     const keys = Object.keys(vars);
     const card = document.getElementById("variables-card");
     const list = document.getElementById("variables-list");
+    if (!card || !list) return;
     if (!keys.length) {
       card.classList.add("hidden");
       return;
@@ -5579,15 +5667,16 @@
         if (trig.dataset.bid === "tpl") return;
         e.stopPropagation();
         closePopovers();
-        activePortTarget = { bid: trig.dataset.bid, key: trig.dataset.key, multi: false };
-        const rect = trig.getBoundingClientRect();
         const blk = currentProject().blocks.find(x => x.id === trig.dataset.bid);
+        const isPairBlock = blk?.type === "move_pair";
+        activePortTarget = { bid: trig.dataset.bid, key: trig.dataset.key, multi: isPairBlock, pairMode: isPairBlock, pairPicked: [] };
+        const rect = trig.getBoundingClientRect();
         const cat = CATEGORIES.find(c => c.id === blk?.cat) || CATEGORIES[0];
         pop.style.setProperty("--pop-bg", cat.color);
         pop.style.background = cat.color;
         pop.style.left = `${Math.min(window.innerWidth - 230, Math.max(8, rect.left))}px`;
         pop.style.top = `${Math.min(window.innerHeight - 280, rect.bottom + 6)}px`;
-        document.getElementById("btn-port-multi").classList.remove("action-active");
+        document.getElementById("btn-port-multi").classList.toggle("action-active", isPairBlock);
         pop.classList.remove("hidden");
         highlightSelectedPorts();
         return;
@@ -5671,7 +5760,20 @@
         if (!b) return;
         pushUndo();
         const p = btn.dataset.port;
-        if (activePortTarget.multi) {
+        if (activePortTarget.pairMode) {
+          if (!activePortTarget.pairPicked.includes(p)) {
+            activePortTarget.pairPicked.push(p);
+          }
+          if (activePortTarget.pairPicked.length === 1) {
+            const cur = String(b.params[activePortTarget.key] || "A+B").split("+").filter(Boolean);
+            const other = cur.find(x => x !== p) || (p === "A" ? "B" : "A");
+            b.params[activePortTarget.key] = `${p}+${other}`;
+          } else {
+            const pair = activePortTarget.pairPicked.slice(0, 2);
+            b.params[activePortTarget.key] = `${pair[0]}+${pair[1]}`;
+            document.getElementById("port-popover").classList.add("hidden");
+          }
+        } else if (activePortTarget.multi) {
           const cur = String(b.params[activePortTarget.key]).split("+").filter(Boolean);
           const idx = cur.indexOf(p);
           if (idx >= 0 && cur.length > 1) cur.splice(idx, 1);
@@ -5693,7 +5795,7 @@
       document.getElementById("btn-port-multi").classList.toggle("action-active", activePortTarget.multi);
     });
     document.getElementById("btn-port-all").addEventListener("click", () => {
-      if (!activePortTarget) return;
+      if (!activePortTarget || activePortTarget.pairMode) return;
       const b = currentProject().blocks.find(x => x.id === activePortTarget.bid);
       if (b) {
         pushUndo();
@@ -5987,13 +6089,17 @@
     pendingSleepCancels.clear();
   }
 
+  const recentExecLogs = [];
+
   function appendSimLog(msg) {
+    const t = new Date().toTimeString().slice(0, 8);
+    recentExecLogs.push(`[${t}] ${msg}`);
+    if (recentExecLogs.length > 40) recentExecLogs.shift();
     const box = document.getElementById("sim-exec-log");
     if (!box) return;
     if (box.firstElementChild?.classList.contains("text-slate-400")) {
       box.innerHTML = "";
     }
-    const t = new Date().toTimeString().slice(0, 8);
     const row = document.createElement("div");
     row.textContent = `[${t}] ${msg}`;
     box.appendChild(row);
@@ -6358,37 +6464,40 @@
 
     if (b.type === "motor_run_for" || b.type === "motor_start" || b.type === "motor_goto_pos") {
       const sign = p.dir === "↺" ? -1 : 1;
-      const ports = String(p.port || "C").split("+");
+      const ports = String(p.port || "A").split("+");
       const val = b.type === "motor_goto_pos" ? evalInputVal(b, "pos") : (b.type === "motor_start" ? 1 : evalInputVal(b, "val"));
       const deg = b.type === "motor_goto_pos"
         ? Math.round(val)
         : (p.unit === "Grad" ? Math.round(val) : (p.unit === "Sekunden" ? Math.round(val * 360) : Math.round((val || 1) * 360)));
+      const spdPct = Math.max(5, Math.abs(state.sim.motorSpeeds[ports[0] || "A"] ?? 75));
+      const degPerSec = Math.max(60, spdPct * 10.5);
       const secs = b.type === "motor_start"
         ? 0.45
-        : (p.unit === "Sekunden" ? Math.max(0.15, val) : Math.max(0.25, Math.abs(deg) / 480));
+        : (p.unit === "Sekunden" ? Math.max(0.15, Math.abs(val)) : Math.max(0.18, Math.abs(deg) / degPerSec));
 
       ports.forEach(pt => {
         if (b.type === "motor_goto_pos") state.sim.motorPos[pt] = deg % 360;
         else state.sim.motorPos[pt] = (state.sim.motorPos[pt] || 0) + sign * deg;
       });
       drawSimulator();
-      appendSimLog(`⚙️ Motor ${p.port}: ${b.type === "motor_goto_pos" ? "→ " + deg + "°" : `${p.dir || "↻"} ${val} ${p.unit || ""}`}`);
+      appendSimLog(`⚙️ Motor ${p.port}: ${b.type === "motor_goto_pos" ? "→ " + deg + "°" : `${p.dir || "↻"} ${val} ${p.unit || ""}`} (${spdPct}%)`);
 
       if (isLiveBleMode()) {
         const cleanPorts = ports.filter(pt => /^[A-F]$/.test(pt));
-        const usePorts = cleanPorts.length ? cleanPorts : ["C"];
+        const usePorts = cleanPorts.length ? cleanPorts : ["A"];
         const pt = usePorts[0];
-        const spd = Math.max(-1050, Math.min(1050, Math.round((state.sim.motorSpeeds[pt] || 75) * 10)));
+        const spd = Math.max(-1050, Math.min(1050, Math.round((state.sim.motorSpeeds[pt] ?? 75) * 10.5)));
         const dirConst = PY_MOTOR_PATH_MAP[p.path] || "motor.SHORTEST_PATH";
         let cmd;
         if (b.type === "motor_goto_pos") {
-          cmd = `await motor.run_to_absolute_position(port.${pt}, ${deg}, ${Math.abs(spd) || 360}, direction=${dirConst})`;
+          cmd = `await motor.run_to_absolute_position(port.${pt}, ${deg}, ${Math.abs(spd) || 360}, direction=${dirConst}, acceleration=6000, deceleration=6000)`;
         } else if (b.type === "motor_start") {
-          cmd = `motor.run(port.${pt}, ${sign * spd})\n        await runloop.sleep_ms(600)`;
+          cmd = `motor.run(port.${pt}, ${sign * spd}, acceleration=6000)\n        await runloop.sleep_ms(600)`;
         } else if (p.unit === "Sekunden") {
-          cmd = `await motor.run_for_time(port.${pt}, ${Math.max(10, Math.round(Math.abs(val) * 1000))}, ${sign * spd})`;
+          cmd = `await motor.run_for_time(port.${pt}, ${Math.max(10, Math.round(Math.abs(val) * 1000))}, ${sign * spd}, acceleration=6000, deceleration=6000)`;
         } else {
-          cmd = `await motor.run_for_degrees(port.${pt}, ${sign * deg}, ${Math.abs(spd) || 360})`;
+          const effSign = sign * (spd < 0 ? -1 : 1);
+          cmd = `await motor.run_for_degrees(port.${pt}, ${effSign * deg}, ${Math.abs(spd) || 360}, acceleration=6000, deceleration=6000)`;
         }
         const py = `import motor, runloop, device\nfrom hub import port\nasync def main():\n    try:\n        if device.id(port.${pt}) > 0:\n            ${cmd}\n    except Exception as e:\n        print("Hinweis: Kein Motor an Port ${pt}", e)\nrunloop.run(main())\n`;
         await SpikeBLE.uploadAndRunPython(py, state.slot, false).catch(err => SpikeBLE.log(err.message));
@@ -6403,23 +6512,31 @@
         await SpikeBLE.uploadAndRunPython(py, state.slot, false).catch(() => {});
       }
     } else if (b.type === "motor_speed") {
-      const spd = Math.max(0, Math.min(100, evalInputVal(b, "speed")));
-      String(p.port || "A").split("+").forEach(pt => { state.sim.motorSpeeds[pt] = spd; });
+      const spd = Math.max(-100, Math.min(100, evalInputVal(b, "speed")));
+      const pts = String(p.port || "A").split("+");
+      pts.forEach(pt => { state.sim.motorSpeeds[pt] = spd; });
+      const pairPts = String(state.sim.movePair || "A+B").split("+");
+      if (pts.length >= 2 || pts.some(pt => pairPts.includes(pt))) {
+        state.sim.moveSpeed = spd;
+      }
       appendSimLog(`⚙️ Tempo ${p.port} = ${spd}%`);
     } else if (b.type === "move_pair") {
       state.sim.movePair = p.pair;
       String(p.pair || "A+B").split("+").forEach(pt => { state.sim.motorSpeeds[pt] = state.sim.moveSpeed; });
       appendSimLog(`🛞 Paar = ${p.pair}`);
     } else if (b.type === "move_speed") {
-      state.sim.moveSpeed = Math.max(0, Math.min(100, evalInputVal(b, "speed")));
+      state.sim.moveSpeed = Math.max(-100, Math.min(100, evalInputVal(b, "speed")));
       String(state.sim.movePair || "A+B").split("+").forEach(pt => { state.sim.motorSpeeds[pt] = state.sim.moveSpeed; });
       appendSimLog(`🛞 Fahrtempo = ${state.sim.moveSpeed}%`);
     } else if (b.type === "move_scale") {
       const factor = p.unit === "Zoll" ? 2.54 : 1;
       state.sim.wheelCm = Math.max(1, evalInputVal(b, "cm") * factor);
+      appendSimLog(`🛞 1 Umdrehung = ${state.sim.wheelCm.toFixed(1)} cm`);
     } else if (b.type === "move_for" || b.type === "move_start" || b.type === "move_steer_for" || b.type === "move_steer_start") {
       const rawVal = (b.type === "move_start" || b.type === "move_steer_start") ? 8 : evalInputVal(b, "val");
-      let distPx = Math.min(90, Math.max(8, Math.abs(rawVal) * (p.unit === "cm" ? 2.8 : 24)));
+      const speedSign = (state.sim.moveSpeed ?? 50) < 0 ? -1 : 1;
+      const absMovePct = Math.max(5, Math.abs(state.sim.moveSpeed ?? 50));
+      let distPx = Math.min(90, Math.max(8, Math.abs(rawVal) * (p.unit === "cm" ? 2.8 : (p.unit === "Umdrehungen" ? state.sim.wheelCm * 1.4 : 24))));
       if (b.type === "move_steer_for" || b.type === "move_steer_start") {
         const m = String(p.steer || "").match(/-?\d+/);
         const steer = m ? Number(m[0]) : 0;
@@ -6434,10 +6551,13 @@
         state.sim.yaw = state.sim.angle;
         distPx = 12;
       }
-      const moveSign = p.dir === "↓" ? -1 : 1;
+      const moveSign = (p.dir === "↓" ? -1 : 1) * speedSign;
       const deg = p.unit === "cm"
         ? Math.round((rawVal / state.sim.wheelCm) * 360)
         : (p.unit === "Grad" ? Math.round(rawVal) : (p.unit === "Sekunden" ? Math.round(rawVal * 360) : Math.round((rawVal || 1) * 360)));
+      const moveSecs = p.unit === "Sekunden"
+        ? Math.max(0.15, Math.abs(rawVal))
+        : Math.max(0.18, Math.min(4.0, Math.abs(deg) / Math.max(60, absMovePct * 10.5)));
       const pairPorts = String(state.sim.movePair || "A+B").split("+");
       pairPorts.forEach(pt => {
         state.sim.motorPos[pt] = (state.sim.motorPos[pt] || 0) + moveSign * deg;
@@ -6449,22 +6569,22 @@
       state.sim.x = Math.max(22, Math.min(254, state.sim.x + Math.cos(rad) * distPx * moveSign));
       state.sim.y = Math.max(22, Math.min(148, state.sim.y + Math.sin(rad) * distPx * moveSign));
       drawSimulator();
-      appendSimLog(`🛞 Bewege ${p.dir || p.steer || "↑"} (${rawVal} ${p.unit || ""})`);
+      appendSimLog(`🛞 Bewege ${p.dir || p.steer || "↑"} (${rawVal} ${p.unit || ""}, ${state.sim.moveSpeed}%)`);
 
       if (isLiveBleMode()) {
         const p1 = /^[A-F]$/.test(pairPorts[0]) ? pairPorts[0] : "A";
         const p2 = /^[A-F]$/.test(pairPorts[1]) ? pairPorts[1] : "B";
-        const vel = Math.max(10, Math.min(1050, Math.round(Math.abs(state.sim.moveSpeed || 50) * 10)));
+        const vel = Math.max(10, Math.min(1050, Math.round(absMovePct * 10.5)));
         const steer = b.type === "move_steer_for" || b.type === "move_steer_start"
           ? Math.max(-100, Math.min(100, Number((String(p.steer || "").match(/-?\d+/) || [0])[0])))
           : (p.dir === "←" ? -100 : p.dir === "→" ? 100 : 0);
         const moveCmd = p.unit === "Sekunden"
-          ? `await motor_pair.move_for_time(motor_pair.PAIR_1, ${Math.max(10, Math.round(Math.abs(rawVal) * 1000))}, ${steer}, velocity=${moveSign * vel})`
-          : `await motor_pair.move_for_degrees(motor_pair.PAIR_1, ${moveSign * deg}, ${steer}, velocity=${vel})`;
-        const py = `import motor_pair, runloop, device\nfrom hub import port\ndef is_m(p):\n    try: d = device.id(p); return d > 0 and d not in (61, 62, 63, 64)\n    except Exception: return False\nasync def main():\n    p1, p2 = port.${p1}, port.${p2}\n    if not (is_m(p1) and is_m(p2)):\n        ms = [pt for pt in (port.A, port.B, port.C, port.D, port.E, port.F) if is_m(pt)]\n        if len(ms) >= 2: p1, p2 = ms[0], ms[1]\n    if not (is_m(p1) and is_m(p2)):\n        print("Hinweis: Keine 2 Fahrmotoren gefunden!")\n        return\n    try: motor_pair.unpair(motor_pair.PAIR_1)\n    except Exception: pass\n    motor_pair.pair(motor_pair.PAIR_1, p1, p2)\n    ${moveCmd}\nrunloop.run(main())\n`;
+          ? `await motor_pair.move_for_time(motor_pair.PAIR_1, ${Math.max(10, Math.round(Math.abs(rawVal) * 1000))}, ${steer}, velocity=${moveSign * vel}, acceleration=6000, deceleration=6000)`
+          : `await motor_pair.move_for_degrees(motor_pair.PAIR_1, ${moveSign * deg}, ${steer}, velocity=${vel}, acceleration=6000, deceleration=6000)`;
+        const py = `import motor_pair, runloop, device\nfrom hub import port\ndef is_m(p):\n    try: d = device.id(p); return d > 0 and d not in (61, 62, 63, 64)\n    except Exception: return False\nasync def main():\n    p1, p2 = port.${p1}, port.${p2}\n    if not (is_m(p1) and is_m(p2)):\n        for q1, q2 in ((port.A,port.B),(port.C,port.D),(port.E,port.F)):\n            if is_m(q1) and is_m(q2): p1, p2 = q1, q2; break\n    if not (is_m(p1) and is_m(p2)):\n        print("Hinweis: Keine 2 Fahrmotoren gefunden!")\n        return\n    try: motor_pair.unpair(motor_pair.PAIR_1)\n    except Exception: pass\n    motor_pair.pair(motor_pair.PAIR_1, p1, p2)\n    ${moveCmd}\nrunloop.run(main())\n`;
         await SpikeBLE.uploadAndRunPython(py, state.slot, false).catch(() => {});
       }
-      await abortableSleep(420, tok);
+      await abortableSleep(moveSecs * 1000, tok);
     } else if (b.type === "move_stop") {
       appendSimLog("🛞 Angehalten");
       if (isLiveBleMode()) {
@@ -6482,10 +6602,16 @@
           py = `import runloop\nfrom hub import light_matrix\nasync def main():\n    await light_matrix.write(${pyStr(String(state.sim.matrix))}, ${bri})\nrunloop.run(main())\n`;
         } else {
           const holdMs = b.type === "light_show_sec" ? Math.max(100, Math.round(evalInputVal(b, "sec") * 1000)) : 2000;
-          const showCmd = p.icon === "★"
-            ? `light_matrix.show([${bri} if x else 0 for x in (0,0,1,0,0,0,1,1,1,0,1,1,1,1,1,0,1,1,1,0,0,1,0,1,0)])`
-            : `light_matrix.show_image(${({ "♥": "light_matrix.IMAGE_HEART", "😊": "light_matrix.IMAGE_HAPPY", "↑": "light_matrix.IMAGE_ARROW_N", "✔": "light_matrix.IMAGE_YES", "✕": "light_matrix.IMAGE_NO" })[p.icon] || "light_matrix.IMAGE_HEART"})`;
-          py = `import runloop\nfrom hub import light_matrix\nasync def main():\n    ${showCmd}\n    await runloop.sleep_ms(${holdMs})\n${b.type === "light_show_sec" ? "    light_matrix.clear()\n" : ""}runloop.run(main())\n`;
+          const bitmaps = {
+            "♥": "0,1,0,1,0,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0,0,0,1,0,0",
+            "😊": "0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,1,0,1,1,1,0",
+            "★": "0,0,1,0,0,0,1,1,1,0,1,1,1,1,1,0,1,1,1,0,0,1,0,1,0",
+            "↑": "0,0,1,0,0,0,1,1,1,0,1,0,1,0,1,0,0,1,0,0,0,0,1,0,0",
+            "✔": "0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,0,0,1,0,0,0",
+            "✕": "1,0,0,0,1,0,1,0,1,0,0,0,1,0,0,0,1,0,1,0,1,0,0,0,1"
+          };
+          const bmp = bitmaps[p.icon] || bitmaps["♥"];
+          py = `import runloop\nfrom hub import light_matrix\nasync def main():\n    light_matrix.show([${bri} if x else 0 for x in (${bmp})])\n    await runloop.sleep_ms(${holdMs})\n${b.type === "light_show_sec" ? "    light_matrix.clear()\n" : ""}runloop.run(main())\n`;
         }
         await SpikeBLE.uploadAndRunPython(py, state.slot, false).catch(() => {});
       }
@@ -6508,6 +6634,22 @@
     } else if (b.type === "light_brightness") {
       state.sim.brightness = Math.max(0, Math.min(100, evalInputVal(b, "pct")));
       drawSimulator();
+      appendSimLog(`💡 Helligkeit = ${state.sim.brightness}%`);
+    } else if (b.type === "light_rotate" || b.type === "light_orientation") {
+      const orientStep = { "richtig herum": 0, "rechts": 1, "auf dem Kopf": 2, "links": 3 };
+      if (b.type === "light_rotate") {
+        state.sim.matrixOrient = ((state.sim.matrixOrient || 0) + (p.dir === "↺" ? 3 : 1)) % 4;
+      } else {
+        state.sim.matrixOrient = orientStep[p.orient] ?? 0;
+      }
+      drawSimulator();
+      appendSimLog(`💡 Matrix-Ausrichtung: ${p.dir || p.orient}`);
+      if (isLiveBleMode()) {
+        const cmd = b.type === "light_rotate"
+          ? `light_matrix.set_orientation((light_matrix.get_orientation() + (${p.dir === "↺" ? -1 : 1})) % 4)`
+          : `light_matrix.set_orientation(${PY_ORIENT_MAP[p.orient] || "orientation.UP"})`;
+        await SpikeBLE.uploadAndRunPython(`import orientation\nfrom hub import light_matrix\n${cmd}\n`, state.slot, false).catch(() => {});
+      }
     } else if (b.type === "light_pixel") {
       const px = Math.max(0, Math.min(4, Math.round(evalInputVal(b, "x")) - 1));
       const pyY = Math.max(0, Math.min(4, Math.round(evalInputVal(b, "y")) - 1));
@@ -6526,12 +6668,12 @@
         await SpikeBLE.uploadAndRunPython(py, state.slot, false).catch(() => {});
       }
     } else if (b.type === "light_distance") {
-      const fp = /^[A-F]$/.test(String(p.port || "A")[0]) ? String(p.port || "A")[0] : "A";
+      const fp = /^[A-F]$/.test(String(p.port || "E")[0]) ? String(p.port || "E")[0] : "E";
       const lvl = p.level === "aus" ? 0 : (p.level === "50 %" ? 50 : 100);
       appendSimLog(`💡 Abstandssensor ${fp}: ${p.level}`);
       if (isLiveBleMode()) {
-        const cmd = lvl === 0 ? `distance_sensor.clear(port.${fp})` : `distance_sensor.show(port.${fp}, [${lvl},${lvl},${lvl},${lvl}])`;
-        const py = `import distance_sensor, device, runloop\nfrom hub import port\nasync def main():\n    try:\n        if device.id(port.${fp}) > 0:\n            ${cmd}\n            await runloop.sleep_ms(1200)\n    except Exception: pass\nrunloop.run(main())\n`;
+        const cmd = lvl === 0 ? `distance_sensor.clear(sp)` : `distance_sensor.show(sp, [${lvl},${lvl},${lvl},${lvl}])`;
+        const py = `import distance_sensor, device, runloop\nfrom hub import port\nasync def main():\n    sp = None\n    try:\n        if device.id(port.${fp}) == 62: sp = port.${fp}\n    except Exception: pass\n    if sp is None:\n        for q in (port.A,port.B,port.C,port.D,port.E,port.F):\n            try:\n                if device.id(q) == 62: sp = q; break\n            except Exception: pass\n    if sp is not None:\n        ${cmd}\n        await runloop.sleep_ms(1200)\nrunloop.run(main())\n`;
         await SpikeBLE.uploadAndRunPython(py, state.slot, false).catch(() => {});
       }
     } else if (b.type === "sound_beep" || b.type === "sound_beep_start") {
@@ -6580,8 +6722,10 @@
       appendSimLog("🧹 Klangeffekte ausgeschaltet");
     } else if (b.type === "sound_vol_set") {
       state.sim.volume = Math.max(0, Math.min(100, evalInputVal(b, "val")));
+      appendSimLog(`🔊 Lautstärke = ${state.sim.volume}%`);
     } else if (b.type === "sound_vol_change") {
       state.sim.volume = Math.max(0, Math.min(100, state.sim.volume + evalInputVal(b, "val")));
+      appendSimLog(`🔊 Lautstärke = ${state.sim.volume}%`);
     } else if (b.type === "wait_sec") {
       const sec = Math.max(0, evalInputVal(b, "sec"));
       appendSimLog(`⏱️ Warte ${sec} s`);
@@ -7068,71 +7212,19 @@
       showToast("Neue saubere Sitzung mit Startblock bereit!", "ok");
     });
 
-    // Rechte Tabs (KI-Coach, KI-Bauer, Simulator)
+    // Rechte Tabs (KI-Coach & KI-Bauer)
     document.querySelectorAll(".rtab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const tab = btn.dataset.rtab;
         document.querySelectorAll(".rtab-btn").forEach(b => {
           b.className = b === btn
-            ? "rtab-btn px-2 py-0.5 rounded-md bg-white text-slate-900 font-bold shadow-sm whitespace-nowrap"
-            : "rtab-btn px-2 py-0.5 rounded-md text-slate-500 hover:text-slate-900 whitespace-nowrap";
+            ? "rtab-btn px-2.5 py-0.5 rounded-md bg-white text-slate-900 font-bold shadow-sm whitespace-nowrap"
+            : "rtab-btn px-2.5 py-0.5 rounded-md text-slate-500 hover:text-slate-900 whitespace-nowrap";
         });
         document.getElementById("rtab-chat").classList.toggle("hidden", tab !== "chat");
         document.getElementById("rtab-builder").classList.toggle("hidden", tab !== "builder");
-        document.getElementById("rtab-sim").classList.toggle("hidden", tab !== "sim");
-        if (tab === "sim") drawSimulator();
         if (tab === "builder" && typeof AIProgramBuilder !== "undefined") AIProgramBuilder.refreshUI();
       });
-    });
-
-    // Simulator & Virtuelle Sensoren
-    document.getElementById("btn-reset-sim").addEventListener("click", () => {
-      state.sim.x = 138; state.sim.y = 85; state.sim.angle = 0; state.sim.matrix = "♥";
-      state.sim.trail = [];
-      state.sim.motorPos = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 };
-      drawSimulator();
-    });
-    document.getElementById("btn-clear-sim-log").addEventListener("click", () => {
-      document.getElementById("sim-exec-log").innerHTML = `<div class="text-slate-400">Log geleert…</div>`;
-    });
-    document.getElementById("sim-color").addEventListener("change", (e) => {
-      state.sim.color = e.target.value;
-      const matching = currentProject().blocks.filter(b => b.type === "when_color" && b.params.color === state.sim.color);
-      if (matching.length) runProgram(matching);
-    });
-    document.getElementById("sim-dist").addEventListener("input", (e) => {
-      state.sim.dist = Number(e.target.value);
-      document.getElementById("sim-dist-val").textContent = e.target.value;
-    });
-    document.getElementById("sim-btn-pressed").addEventListener("click", () => {
-      state.sim.pressed = !state.sim.pressed;
-      document.getElementById("sim-btn-pressed").classList.toggle("bg-amber-300", state.sim.pressed);
-      const matching = currentProject().blocks.filter(b => b.type === "when_pressed" && (state.sim.pressed ? b.params.state !== "losgelassen" : b.params.state === "losgelassen"));
-      if (matching.length) runProgram(matching);
-    });
-    document.getElementById("sim-btn-shake").addEventListener("click", () => {
-      state.sim.shaken = true;
-      const btn = document.getElementById("sim-btn-shake");
-      btn.classList.add("bg-amber-300");
-      appendSimLog("📳 Hub wurde geschüttelt!");
-      const matching = currentProject().blocks.filter(b => b.type === "when_gesture" && b.params.gesture === "geschüttelt");
-      if (matching.length) runProgram(matching);
-      setTimeout(() => {
-        state.sim.shaken = false;
-        btn.classList.remove("bg-amber-300");
-      }, 600);
-    });
-    document.getElementById("sim-btn-left").addEventListener("click", () => {
-      state.sim.leftBtn = !state.sim.leftBtn;
-      document.getElementById("sim-btn-left").classList.toggle("bg-sky-300", state.sim.leftBtn);
-      const matching = currentProject().blocks.filter(b => b.type === "when_hub_btn" && b.params.btn === "linke" && (state.sim.leftBtn ? b.params.act === "gedrückt" : b.params.act === "losgelassen"));
-      if (matching.length) runProgram(matching);
-    });
-    document.getElementById("sim-btn-right").addEventListener("click", () => {
-      state.sim.rightBtn = !state.sim.rightBtn;
-      document.getElementById("sim-btn-right").classList.toggle("bg-sky-300", state.sim.rightBtn);
-      const matching = currentProject().blocks.filter(b => b.type === "when_hub_btn" && b.params.btn === "rechte" && (state.sim.rightBtn ? b.params.act === "gedrückt" : b.params.act === "losgelassen"));
-      if (matching.length) runProgram(matching);
     });
 
     // KI-Coach Chat & Konfiguration
@@ -7814,10 +7906,7 @@ Regeln:
         .map(pt => `${pt}:${SpikeBLE.ports[pt] ? `${SpikeBLE.ports[pt].type}(${SpikeBLE.ports[pt].info})` : "leer"}`)
         .join(", ");
 
-      const simLogBox = document.getElementById("sim-exec-log");
-      const recentLogs = simLogBox
-        ? Array.from(simLogBox.children).slice(-6).map(el => el.textContent).join(" | ")
-        : "";
+      const recentLogs = recentExecLogs.slice(-6).join(" | ");
 
       const vars = Object.entries(p.variables || {});
       const varsDesc = vars.length ? vars.map(([k, v]) => `${k}=${v}`).join(", ") : "keine";
@@ -7833,11 +7922,10 @@ Regeln:
         issues.length ? issues.map(x => `• [${x.severity.toUpperCase()}] ${x.msg}`).join("\n") : "• Keine offensichtlichen Strukturfehler erkannt.",
         ``,
         `--- HARDWARE, SENSOREN & KI-STATUS ---`,
-        `SPIKE Hub: ${SpikeBLE.connected ? `Verbunden (${SpikeBLE.device?.name || "Hub"}, Akku ${SpikeBLE.battery ?? "?"}%)` : "Nicht verbunden (2D-Simulator aktiv)"}`,
+        `SPIKE Hub: ${SpikeBLE.connected ? `Verbunden (${SpikeBLE.device?.name || "Hub"}, Akku ${SpikeBLE.battery ?? "?"}%)` : "Nicht verbunden"}`,
         `Hub-Ports: ${portsDesc}`,
         `Teachable Machine: ${state.tmActive ? "Aktiv" : "Noch nicht aktiviert"} | Klassen: [${state.tmClasses.join(", ")}] | Aktuell erkannt: ${state.tmCurrentClass} (${Math.round(state.tmConfidence * 100)}%, Schwelle ${Math.round(state.tmThreshold * 100)}%)`,
         `Variablen: ${varsDesc}`,
-        `Virtuelle Simulator-Sensoren: Farbe=${state.sim.color}, Abstand=${state.sim.dist}cm, Kraftsensor=${state.sim.pressed ? "gedrückt" : "nicht gedrückt"}, Motorwinkel C=${Math.round(state.sim.motorPos.C || 0)}°`,
         recentLogs ? `Letzte Ausführungs-Logs: ${recentLogs}` : "",
         ``,
         `--- GENERIERTER MICROPYTHON-CODE (SPIKE 3) ---`,
@@ -8016,12 +8104,12 @@ Regeln:
       }
 
       if (qLow.includes("motor") || qLow.includes("dreht") || qLow.includes("port") || qLow.includes("fährt") || qLow.includes("bewegung")) {
-        const motorPort = SpikeBLE.connected ? `Dein Hub erkennt gerade einen Motor an **Port ${SpikeBLE.getFirstMotorPort()}**.` : "Im Simulator siehst du die Motorwinkel `A–F` unter dem Tab **🏎️ Roboter & Sensoren**.";
-        return `Prüfe für Motoren & Bewegung diese 3 Punkte:\n- Hängt der Block wirklich **unter** \`Wenn Programm startet\`?\n- Stimmt der **Port** (z. B. \`C\` für Einzelmotor, \`A+B\` für Bewegungspaar)? ${motorPort}\n- Wenn du \`starte Motor\` nutzt, brauchst du danach ein \`warte\` + \`stoppe Motor\` – einfacher ist \`lasse [Port] ↻ 1 Umdrehungen laufen\`.`;
+        const motorPort = SpikeBLE.connected ? `Dein Hub erkennt gerade einen Motor an **Port ${SpikeBLE.getFirstMotorPort()}**.` : "Verbinde den SPIKE Hub oben über **Bluetooth**, um die belegten Ports live zu sehen.";
+        return `Prüfe für Motoren & Bewegung diese 3 Punkte:\n- Hängt der Block wirklich **unter** \`Wenn Programm startet\`?\n- Stimmt der **Port** (z. B. \`A\` für Einzelmotor, \`A+B\` für Bewegungspaar)? ${motorPort}\n- Wenn du \`starte Motor\` nutzt, brauchst du danach ein \`warte\` + \`stoppe Motor\` – einfacher ist \`lasse [Port] ↻ 1 Umdrehungen laufen\`.`;
       }
 
       if (qLow.includes("sensor") || qLow.includes("farbe") || qLow.includes("abstand") || qLow.includes("kraft")) {
-        return `Sensoren kannst du auf zwei Arten nutzen:\n- Als **Start-Ereignis** in **Ereignisse** (z. B. \`Wenn Farbe Rot\` oder \`Wenn näher als 15 cm\`).\n- Als **Sechseck-Bedingung** aus **Sensoren** innerhalb von \`wiederhole fortlaufend\` → \`falls < > , dann\`.\nZum Testen ohne echten Hub kannst du rechts im Tab **🏎️ Roboter & Sensoren** Farbe, Abstand und Kraftsensor live verstellen!`;
+        return `Sensoren kannst du auf zwei Arten nutzen:\n- Als **Start-Ereignis** in **Ereignisse** (z. B. \`Wenn Farbe Rot\` oder \`Wenn näher als 15 cm\`).\n- Als **Sechseck-Bedingung** aus **Sensoren** innerhalb von \`wiederhole fortlaufend\` → \`falls < > , dann\`.\nPrüfe außerdem, an welchem Port dein Sensor steckt (Standard: Farbe \`C\`, Kraft \`D\`, Abstand \`E\`).`;
       }
 
       if (qLow.includes("variab") || qLow.includes("zähl") || qLow.includes("punkt")) {
