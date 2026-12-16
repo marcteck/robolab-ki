@@ -2015,20 +2015,37 @@
   const STORAGE_KEY = "spike_ki_studio_v2_state";
 
   const SOUND_NAMES = [
-    "Jump", "Cat Meow 1", "Tada", "Laser", "Win", "Boing", "Power Up", "Alert", "Coin", "Pling"
+    "Jump", "Tada", "Laser", "Win", "Boing", "Power Up", "Alert", "Coin", "Pling",
+    "Roboter", "Rakete", "Sirene", "Hupe", "Applaus", "Trommelwirbel", "Geheimnis", "Fehler", "Herzschlag", "Blubbern"
   ];
 
+  function getAllSoundNames() {
+    const custom = (typeof SoundFX !== "undefined" && typeof SoundFX.getCustomNames === "function")
+      ? SoundFX.getCustomNames()
+      : [];
+    return [...SOUND_NAMES, ...custom];
+  }
+
   const HUB_SOUND_MELODIES = {
-    "Jump":       [[523, 90], [784, 140]],
-    "Cat Meow 1": [[587, 130], [740, 150], [440, 210]],
-    "Tada":       [[523, 110], [784, 340]],
-    "Laser":      [[1400, 75], [880, 75], [420, 110]],
-    "Win":        [[523, 110], [659, 110], [784, 110], [1046, 260]],
-    "Boing":      [[262, 95], [392, 95], [330, 95], [494, 130]],
-    "Power Up":   [[440, 85], [554, 85], [659, 85], [880, 170]],
-    "Alert":      [[880, 130], [620, 130], [880, 130], [620, 130]],
-    "Coin":       [[988, 90], [1319, 240]],
-    "Pling":      [[1046, 170]]
+    "Jump":          [[523, 90], [784, 140]],
+    "Tada":          [[523, 110], [784, 340]],
+    "Laser":         [[1400, 75], [880, 75], [420, 110]],
+    "Win":           [[523, 110], [659, 110], [784, 110], [1046, 260]],
+    "Boing":         [[262, 95], [392, 95], [330, 95], [494, 130]],
+    "Power Up":      [[440, 85], [554, 85], [659, 85], [880, 170]],
+    "Alert":         [[880, 130], [620, 130], [880, 130], [620, 130]],
+    "Coin":          [[988, 90], [1319, 240]],
+    "Pling":         [[1046, 170]],
+    "Roboter":       [[680, 80], [1420, 90], [880, 75], [1560, 110], [1180, 120]],
+    "Rakete":        [[180, 120], [260, 120], [380, 120], [560, 130], [840, 180]],
+    "Sirene":        [[440, 180], [587, 180], [440, 180], [587, 180]],
+    "Hupe":          [[370, 160], [466, 260]],
+    "Applaus":       [[523, 70], [659, 70], [784, 70], [1046, 120], [784, 70], [1046, 170]],
+    "Trommelwirbel": [[220, 60], [240, 60], [260, 60], [300, 60], [360, 60], [440, 60], [880, 220]],
+    "Geheimnis":     [[659, 130], [784, 130], [932, 130], [1109, 240]],
+    "Fehler":        [[311, 150], [294, 150], [277, 150], [247, 260]],
+    "Herzschlag":    [[130, 90], [100, 120], [130, 90], [100, 140]],
+    "Blubbern":      [[330, 65], [494, 65], [392, 65], [587, 65], [523, 65], [784, 100]]
   };
 
   const CATEGORIES = [
@@ -2668,14 +2685,14 @@
 
     // --- KLANG ---
     sound_play_until: {
-      cat: "sound", shape: "stack", symbol: (b) => `🔊 ${sel(b, "sound", SOUND_NAMES)}`,
-      defaults: { sound: "Cat Meow 1" },
-      render: (b) => `spiele ${sel(b, "sound", SOUND_NAMES)} ganz ab`
+      cat: "sound", shape: "stack", symbol: (b) => `🔊 ${sel(b, "sound", getAllSoundNames())}`,
+      defaults: { sound: "Jump" },
+      render: (b) => `spiele ${sel(b, "sound", getAllSoundNames())} ganz ab`
     },
     sound_start: {
-      cat: "sound", shape: "stack", symbol: (b) => `🔊▶ ${sel(b, "sound", SOUND_NAMES)}`,
-      defaults: { sound: "Cat Meow 1" },
-      render: (b) => `starte Wiedergabe von ${sel(b, "sound", SOUND_NAMES)}`
+      cat: "sound", shape: "stack", symbol: (b) => `🔊▶ ${sel(b, "sound", getAllSoundNames())}`,
+      defaults: { sound: "Jump" },
+      render: (b) => `starte Wiedergabe von ${sel(b, "sound", getAllSoundNames())}`
     },
     sound_beep: {
       cat: "sound", shape: "stack", symbol: (b) => `🔊♪ ${num(b, "note")} (${num(b, "sec")}s)`,
@@ -3333,6 +3350,7 @@
             if (stopped && this.slotProgramRunning) {
               this.slotProgramRunning = false;
               state.running = false;
+              SoundFX.stopAll();
               updateRunStatusUI("● Bereit", "idle");
               appendSimLog("✓ Hub-Programm beendet");
             }
@@ -3353,6 +3371,15 @@
                     if (vals[idx] !== undefined) state.liveVars[vn] = vals[idx];
                   });
                   varsUpdated = true;
+                }
+              } else if (ln.startsWith("@S:")) {
+                const payload = ln.slice(3).trim();
+                if (payload === "__STOP__") {
+                  SoundFX.stopAll();
+                } else if (payload) {
+                  let sName = payload;
+                  try { sName = decodeURIComponent(payload); } catch {}
+                  SoundFX.play(sName);
                 }
               } else {
                 visibleLines.push(ln);
@@ -4456,11 +4483,22 @@
           out.push(`${indent}sound.beep(note_to_hz(${compileExpr(b, "note")}), 60000, sound_vol)`);
           out.push(`${indent}_active_outputs.add('sound')`);
         } else if (b.type === "sound_play_until" || b.type === "sound_start") {
-          const notes = HUB_SOUND_MELODIES[p.sound] || [[660, 220]];
-          const tupleStr = "(" + notes.map(([hz, ms]) => `(${hz}, ${ms})`).join(", ") + (notes.length === 1 ? "," : "") + ")";
-          out.push(`${indent}await play_melody(${tupleStr})`);
+          const isCustomSound = typeof SoundFX !== "undefined" && typeof SoundFX.hasCustom === "function" && SoundFX.hasCustom(p.sound);
+          if (isCustomSound) {
+            const safeEnc = encodeURIComponent(p.sound || "").replace(/'/g, "%27");
+            out.push(`${indent}print('@S:${safeEnc}')`);
+            if (b.type === "sound_play_until") {
+              const durMs = Math.max(150, Math.min(60000, Math.round(SoundFX.getDurationMs(p.sound))));
+              out.push(`${indent}await runloop.sleep_ms(${durMs})`);
+            }
+          } else {
+            const notes = HUB_SOUND_MELODIES[p.sound] || [[660, 220]];
+            const tupleStr = "(" + notes.map(([hz, ms]) => `(${hz}, ${ms})`).join(", ") + (notes.length === 1 ? "," : "") + ")";
+            out.push(`${indent}await play_melody(${tupleStr})`);
+          }
         } else if (b.type === "sound_stop") {
           out.push(`${indent}sound.stop()`);
+          out.push(`${indent}print('@S:__STOP__')`);
           out.push(`${indent}_active_outputs.discard('sound')`);
         } else if (b.type === "sound_vol_set") {
           out.push(`${indent}sound_vol = max(0, min(100, int(${compileExpr(b, "val")})))`);
@@ -4784,19 +4822,106 @@
         renderCanvas();
       });
     } else if (state.activeCategory === "sound") {
-      extra.innerHTML = `
-        <div class="bg-purple-50/70 border border-purple-200/80 rounded-xl p-2 flex flex-col gap-1.5">
-          <div class="text-[10px] font-bold uppercase tracking-wide text-purple-700/80">🔊 Klänge vorhören</div>
-          <div id="sound-preview-strip" class="flex flex-wrap gap-1">
-            ${SOUND_NAMES.map(sn => `
-              <button type="button" data-preview-sound="${esc(sn)}" class="px-2 py-0.5 rounded-full bg-white hover:bg-[#C46AE0] hover:text-white border border-purple-200 text-[10.5px] font-semibold text-slate-700 transition">▶ ${esc(sn)}</button>
+      const customNames = SoundFX.getCustomNames();
+      const customSection = customNames.length ? `
+        <div class="pt-1.5 border-t border-purple-200/70 flex flex-col gap-1">
+          <div class="text-[10px] font-bold uppercase tracking-wide text-purple-700/80">🎵 Eigene Sounds (${customNames.length})</div>
+          <div id="custom-sound-strip" class="flex flex-wrap gap-1 max-h-[76px] overflow-y-auto pr-0.5">
+            ${customNames.map(sn => `
+              <span class="inline-flex items-center rounded-full bg-white border border-purple-300/90 shadow-2xs overflow-hidden">
+                <button type="button" data-preview-sound="${esc(sn)}" title="Sound „${esc(sn)}“ vorhören" class="pl-2 pr-1.5 py-0.5 hover:bg-[#C46AE0] hover:text-white text-[10.5px] font-semibold text-purple-900 transition max-w-[140px] truncate">▶ ${esc(sn)}</button>
+                <button type="button" data-delete-sound="${esc(sn)}" title="Eigenen Sound „${esc(sn)}“ entfernen" aria-label="Sound ${esc(sn)} löschen" class="px-1.5 py-0.5 text-[11px] font-bold text-slate-400 hover:bg-rose-500 hover:text-white transition leading-none">×</button>
+              </span>
             `).join("")}
           </div>
         </div>
+      ` : "";
+
+      extra.innerHTML = `
+        <div class="bg-purple-50/75 border border-purple-200/80 rounded-xl p-2 flex flex-col gap-2">
+          <!-- Drag & Drop Upload für eigene MP3-Sounds -->
+          <div id="sound-dropzone" role="button" tabindex="0" title="MP3-, WAV-, OGG- oder M4A-Datei hierher ziehen oder klicken" class="border-2 border-dashed border-purple-300/90 hover:border-[#C46AE0] bg-white/90 hover:bg-purple-50/60 rounded-lg px-2.5 py-2 text-center cursor-pointer transition select-none">
+            <div class="text-[11px] font-bold text-purple-900 flex items-center justify-center gap-1.5">
+              <span>🎵</span><span>Eigene MP3 hierher ziehen</span>
+            </div>
+            <div class="text-[10px] text-slate-500 mt-0.5">oder <span class="text-[#A34AC0] font-bold underline">Datei wählen</span> (.mp3, .wav, .ogg, .m4a)</div>
+            <input id="inp-upload-sound" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac" multiple class="hidden" />
+          </div>
+
+          ${customSection}
+
+          <!-- Eingebaute Klänge zum direkten Vorhören -->
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] font-bold uppercase tracking-wide text-purple-700/80">🔊 Klänge vorhören (${SOUND_NAMES.length})</span>
+              <button id="btn-stop-sound-preview" type="button" title="Vorschau stoppen" class="px-1.5 py-0.5 rounded bg-white hover:bg-rose-50 border border-purple-200 hover:border-rose-300 text-[10px] font-bold text-slate-500 hover:text-rose-600 transition">■ Stopp</button>
+            </div>
+            <div id="sound-preview-strip" class="flex flex-wrap gap-1 max-h-[112px] overflow-y-auto pr-0.5">
+              ${SOUND_NAMES.map(sn => `
+                <button type="button" data-preview-sound="${esc(sn)}" class="px-2 py-0.5 rounded-full bg-white hover:bg-[#C46AE0] hover:text-white border border-purple-200 text-[10.5px] font-semibold text-slate-700 transition">▶ ${esc(sn)}</button>
+              `).join("")}
+            </div>
+          </div>
+        </div>
       `;
-      document.getElementById("sound-preview-strip").addEventListener("click", (e) => {
+
+      const dropzone = document.getElementById("sound-dropzone");
+      const fileInp = document.getElementById("inp-upload-sound");
+      const setDropHighlight = (on) => {
+        if (!dropzone) return;
+        dropzone.classList.toggle("border-[#C46AE0]", on);
+        dropzone.classList.toggle("bg-purple-100/85", on);
+        dropzone.classList.toggle("ring-2", on);
+        dropzone.classList.toggle("ring-purple-300/60", on);
+      };
+      dropzone?.addEventListener("click", () => fileInp?.click());
+      dropzone?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          fileInp?.click();
+        }
+      });
+      fileInp?.addEventListener("change", (e) => {
+        if (e.target.files?.length) SoundFX.importAudioFiles(e.target.files);
+        e.target.value = "";
+      });
+      ["dragenter", "dragover"].forEach(ev => {
+        dropzone?.addEventListener(ev, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = "copy";
+          setDropHighlight(true);
+        });
+      });
+      ["dragleave", "dragend"].forEach(ev => {
+        dropzone?.addEventListener(ev, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setDropHighlight(false);
+        });
+      });
+      dropzone?.addEventListener("drop", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setDropHighlight(false);
+        const files = e.dataTransfer?.files;
+        if (files?.length) SoundFX.importAudioFiles(files);
+      });
+
+      document.getElementById("btn-stop-sound-preview")?.addEventListener("click", () => SoundFX.stopAll());
+      document.getElementById("sound-preview-strip")?.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-preview-sound]");
         if (btn) SoundFX.play(btn.dataset.previewSound);
+      });
+      document.getElementById("custom-sound-strip")?.addEventListener("click", (e) => {
+        const delBtn = e.target.closest("[data-delete-sound]");
+        if (delBtn) {
+          e.stopPropagation();
+          SoundFX.deleteCustomSound(delBtn.dataset.deleteSound);
+          return;
+        }
+        const prevBtn = e.target.closest("[data-preview-sound]");
+        if (prevBtn) SoundFX.play(prevBtn.dataset.previewSound);
       });
     } else {
       extra.innerHTML = "";
@@ -5230,6 +5355,418 @@
 
   const SoundFX = {
     activeStops: new Set(),
+    customSounds: new Map(),
+    noiseBuffer: null,
+    DB_NAME: "spike_ki_custom_sounds_db",
+    DB_STORE: "sounds",
+    MAX_FILE_BYTES: 10 * 1024 * 1024,
+
+    BUILTIN_DURATIONS: {
+      "Jump": 330,
+      "Tada": 720,
+      "Laser": 310,
+      "Win": 700,
+      "Boing": 520,
+      "Power Up": 540,
+      "Alert": 540,
+      "Coin": 390,
+      "Pling": 340,
+      "Roboter": 640,
+      "Rakete": 820,
+      "Sirene": 780,
+      "Hupe": 560,
+      "Applaus": 900,
+      "Trommelwirbel": 860,
+      "Geheimnis": 780,
+      "Fehler": 680,
+      "Herzschlag": 760,
+      "Blubbern": 620
+    },
+
+    hasCustom(name) {
+      return Boolean(name && this.customSounds.has(name));
+    },
+
+    getCustomNames() {
+      return Array.from(this.customSounds.keys());
+    },
+
+    getDurationMs(name) {
+      const custom = this.customSounds.get(name);
+      if (custom) return Math.max(150, Math.round(custom.durationMs || 1500));
+      return this.BUILTIN_DURATIONS[name] || 350;
+    },
+
+    openDB() {
+      return new Promise((resolve) => {
+        if (typeof indexedDB === "undefined") return resolve(null);
+        try {
+          const req = indexedDB.open(this.DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(this.DB_STORE)) {
+              db.createObjectStore(this.DB_STORE, { keyPath: "name" });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+    },
+
+    async saveCustomToDB(entry) {
+      const db = await this.openDB();
+      if (!db) return;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(this.DB_STORE, "readwrite");
+          tx.objectStore(this.DB_STORE).put({
+            name: entry.name,
+            dataUrl: entry.dataUrl,
+            durationMs: entry.durationMs,
+            mime: entry.mime || "audio/mpeg",
+            size: entry.size || 0,
+            addedAt: entry.addedAt || new Date().toISOString()
+          });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch {
+          resolve();
+        }
+      });
+    },
+
+    async removeCustomFromDB(name) {
+      const db = await this.openDB();
+      if (!db) return;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(this.DB_STORE, "readwrite");
+          tx.objectStore(this.DB_STORE).delete(name);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch {
+          resolve();
+        }
+      });
+    },
+
+    async loadCustomSounds() {
+      const db = await this.openDB();
+      if (!db) return;
+      const rows = await new Promise((resolve) => {
+        try {
+          const tx = db.transaction(this.DB_STORE, "readonly");
+          const req = tx.objectStore(this.DB_STORE).getAll();
+          req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+          req.onerror = () => resolve([]);
+        } catch {
+          resolve([]);
+        }
+      });
+      if (!rows.length) return;
+      rows.forEach((row) => {
+        if (row && row.name && row.dataUrl) {
+          this.customSounds.set(row.name, {
+            name: row.name,
+            dataUrl: row.dataUrl,
+            durationMs: Number(row.durationMs) || 1500,
+            mime: row.mime || "audio/mpeg",
+            size: Number(row.size) || 0,
+            addedAt: row.addedAt || "",
+            audioBuffer: null
+          });
+        }
+      });
+      if (state.activeCategory === "sound") renderPalette();
+      renderCanvas();
+    },
+
+    makeUniqueName(rawFilename) {
+      let base = String(rawFilename || "Mein Sound")
+        .replace(/\.[^.]+$/, "")
+        .replace(/[_]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (!base) base = "Mein Sound";
+      if (base.length > 28) base = base.slice(0, 28).trim();
+      const taken = new Set(getAllSoundNames().map(n => n.toLowerCase()));
+      if (!taken.has(base.toLowerCase())) return base;
+      let idx = 2;
+      while (taken.has(`${base} (${idx})`.toLowerCase())) idx++;
+      return `${base} (${idx})`;
+    },
+
+    dataUrlToArrayBuffer(dataUrl) {
+      const comma = String(dataUrl || "").indexOf(",");
+      if (comma < 0) return null;
+      const b64 = dataUrl.slice(comma + 1);
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes.buffer;
+    },
+
+    async decodeEntryBuffer(entry) {
+      if (!entry || !entry.dataUrl) return null;
+      if (entry.audioBuffer) return entry.audioBuffer;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return null;
+        const arrBuf = this.dataUrlToArrayBuffer(entry.dataUrl);
+        if (!arrBuf) return null;
+        const decoded = await ctx.decodeAudioData(arrBuf.slice(0));
+        entry.audioBuffer = decoded;
+        if (decoded && decoded.duration > 0) {
+          entry.durationMs = Math.round(decoded.duration * 1000);
+        }
+        return decoded;
+      } catch {
+        return null;
+      }
+    },
+
+    probeDurationWithAudio(dataUrl) {
+      return new Promise((resolve) => {
+        if (typeof Audio === "undefined") return resolve(1500);
+        try {
+          const a = new Audio();
+          let settled = false;
+          const finish = (ms) => {
+            if (settled) return;
+            settled = true;
+            resolve(Math.max(200, Math.round(ms || 1500)));
+          };
+          a.preload = "metadata";
+          a.onloadedmetadata = () => finish(isFinite(a.duration) && a.duration > 0 ? a.duration * 1000 : 1500);
+          a.onerror = () => finish(1500);
+          a.src = dataUrl;
+          setTimeout(() => finish(1500), 1800);
+        } catch {
+          resolve(1500);
+        }
+      });
+    },
+
+    async importAudioFile(file) {
+      if (!file) throw new Error("Keine Datei ausgewählt.");
+      const nameLower = String(file.name || "").toLowerCase();
+      const mimeLower = String(file.type || "").toLowerCase();
+      const validExt = /\.(mp3|wav|ogg|m4a|aac|webm|flac)$/i.test(nameLower);
+      if (!mimeLower.startsWith("audio/") && !validExt) {
+        throw new Error(`„${file.name}“ ist keine unterstützte Audiodatei (MP3, WAV, OGG, M4A).`);
+      }
+      if (file.size > this.MAX_FILE_BYTES) {
+        throw new Error(`„${file.name}“ ist größer als 10 MB.`);
+      }
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error(`Konnte „${file.name}“ nicht lesen.`));
+        reader.readAsDataURL(file);
+      });
+      const entry = {
+        name: this.makeUniqueName(file.name),
+        dataUrl,
+        durationMs: 1500,
+        mime: file.type || "audio/mpeg",
+        size: file.size || 0,
+        addedAt: new Date().toISOString(),
+        audioBuffer: null
+      };
+      const decoded = await this.decodeEntryBuffer(entry);
+      if (!decoded) {
+        entry.durationMs = await this.probeDurationWithAudio(dataUrl);
+      }
+      this.customSounds.set(entry.name, entry);
+      await this.saveCustomToDB(entry);
+      return entry;
+    },
+
+    async importAudioFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return [];
+      const added = [];
+      const errors = [];
+      for (const f of files) {
+        try {
+          const entry = await this.importAudioFile(f);
+          added.push(entry);
+        } catch (err) {
+          errors.push(err?.message || `Fehler bei ${f?.name || "Datei"}`);
+        }
+      }
+      if (added.length) {
+        logResearch("sound_upload", { names: added.map(a => a.name), count: added.length });
+        renderPalette();
+        renderCanvas();
+        if (added.length === 1) {
+          showToast(`🎵 Eigener Sound „${added[0].name}“ hinzugefügt!`, "ok");
+        } else {
+          showToast(`🎵 ${added.length} eigene Sounds hinzugefügt!`, "ok");
+        }
+      }
+      if (errors.length) {
+        showToast(errors[0], "warn");
+      }
+      return added;
+    },
+
+    async deleteCustomSound(name) {
+      if (!this.customSounds.has(name)) return;
+      this.stopAll();
+      this.customSounds.delete(name);
+      await this.removeCustomFromDB(name);
+      // Falls Blöcke diesen Sound genutzt haben, sauber auf "Jump" zurücksetzen
+      state.projects.forEach((proj) => {
+        (proj.blocks || []).forEach((b) => {
+          if ((b.type === "sound_play_until" || b.type === "sound_start") && b.params?.sound === name) {
+            b.params.sound = "Jump";
+          }
+        });
+      });
+      saveToStorageNow();
+      renderPalette();
+      renderCanvas();
+      showToast(`Sound „${name}“ entfernt.`, "ok");
+    },
+
+    exportCustomSoundsForProject(proj) {
+      if (!proj || !Array.isArray(proj.blocks) || !this.customSounds.size) return [];
+      const used = new Set();
+      proj.blocks.forEach((b) => {
+        if ((b.type === "sound_play_until" || b.type === "sound_start") && b.params?.sound && this.customSounds.has(b.params.sound)) {
+          used.add(b.params.sound);
+        }
+      });
+      const out = [];
+      let totalChars = 0;
+      const MAX_BUNDLE_CHARS = 4 * 1024 * 1024;
+      for (const name of used) {
+        const entry = this.customSounds.get(name);
+        if (!entry || !entry.dataUrl) continue;
+        if (totalChars + entry.dataUrl.length > MAX_BUNDLE_CHARS) continue;
+        totalChars += entry.dataUrl.length;
+        out.push({
+          name: entry.name,
+          dataUrl: entry.dataUrl,
+          durationMs: entry.durationMs,
+          mime: entry.mime || "audio/mpeg",
+          size: entry.size || 0
+        });
+      }
+      return out;
+    },
+
+    restoreBundledCustomSounds(list) {
+      if (!Array.isArray(list) || !list.length) return 0;
+      let count = 0;
+      list.forEach((item) => {
+        if (!item || !item.name || typeof item.dataUrl !== "string" || !item.dataUrl.startsWith("data:audio")) return;
+        const entry = {
+          name: String(item.name),
+          dataUrl: item.dataUrl,
+          durationMs: Number(item.durationMs) || 1500,
+          mime: item.mime || "audio/mpeg",
+          size: Number(item.size) || 0,
+          addedAt: new Date().toISOString(),
+          audioBuffer: null
+        };
+        this.customSounds.set(entry.name, entry);
+        this.saveCustomToDB(entry);
+        count++;
+      });
+      return count;
+    },
+
+    getNoiseBuffer(ctx) {
+      if (this.noiseBuffer && this.noiseBuffer.sampleRate === ctx.sampleRate) {
+        return this.noiseBuffer;
+      }
+      const len = Math.floor(ctx.sampleRate * 1.2);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      this.noiseBuffer = buf;
+      return buf;
+    },
+
+    playCustom(name) {
+      const entry = this.customSounds.get(name);
+      if (!entry) return 350;
+      const pm = this.getPitchMult();
+      const baseDurMs = Math.max(150, Math.round(entry.durationMs || 1500));
+      const effectiveDurMs = Math.max(120, Math.round(baseDurMs / Math.max(0.25, pm)));
+
+      const playHtmlAudioFallback = () => {
+        try {
+          if (typeof Audio === "undefined") return;
+          const pct = Math.max(0, Math.min(100, Number(state.sim.volume ?? 100)));
+          if (pct <= 0) return;
+          const a = new Audio(entry.dataUrl);
+          a.volume = pct / 100;
+          try { a.playbackRate = Math.max(0.25, Math.min(4, pm)); } catch {}
+          const stopAudio = () => {
+            try { a.pause(); a.currentTime = 0; } catch {}
+            this.activeStops.delete(stopAudio);
+          };
+          this.activeStops.add(stopAudio);
+          a.onended = () => this.activeStops.delete(stopAudio);
+          a.play().catch(() => this.activeStops.delete(stopAudio));
+        } catch {}
+      };
+
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) {
+          playHtmlAudioFallback();
+          return effectiveDurMs;
+        }
+        const vol = this.getMasterVol(1.0);
+        if (vol <= 0.001) return effectiveDurMs;
+
+        const startDecoded = (buf) => {
+          if (!buf) {
+            playHtmlAudioFallback();
+            return;
+          }
+          try {
+            const { input, stopFn } = this.createBus(ctx, Math.round((buf.duration / Math.max(0.25, pm)) * 1000) + 200);
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            src.playbackRate.setValueAtTime(Math.max(0.25, Math.min(4, pm)), ctx.currentTime);
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(vol, ctx.currentTime);
+            src.connect(gain);
+            gain.connect(input);
+            const stopSrc = () => {
+              try { src.stop(); } catch {}
+              try { src.disconnect(); } catch {}
+              try { stopFn(); } catch {}
+              this.activeStops.delete(stopSrc);
+            };
+            this.activeStops.add(stopSrc);
+            src.onended = () => this.activeStops.delete(stopSrc);
+            src.start(ctx.currentTime);
+          } catch {
+            playHtmlAudioFallback();
+          }
+        };
+
+        if (entry.audioBuffer) {
+          startDecoded(entry.audioBuffer);
+        } else {
+          this.decodeEntryBuffer(entry).then(startDecoded);
+        }
+      } catch {
+        playHtmlAudioFallback();
+      }
+      return effectiveDurMs;
+    },
 
     getMasterVol(base = 0.22) {
       const pct = Math.max(0, Math.min(100, Number(state.sim.volume ?? 100)));
@@ -5311,21 +5848,12 @@
       } catch {}
     },
 
-    // Spielt einen ausdrucksstarken, erkennbaren Soundeffekt und gibt die Dauer in ms zurück
+    // Spielt einen ausdrucksstarken, erkennbaren Soundeffekt (oder hochgeladenes MP3) und gibt die Dauer in ms zurück
     play(name = "Jump") {
-      const durations = {
-        "Jump": 330,
-        "Cat Meow 1": 580,
-        "Tada": 720,
-        "Laser": 310,
-        "Win": 700,
-        "Boing": 520,
-        "Power Up": 540,
-        "Alert": 540,
-        "Coin": 390,
-        "Pling": 340
-      };
-      const durMs = durations[name] || 350;
+      if (this.customSounds.has(name)) {
+        return this.playCustom(name);
+      }
+      const durMs = this.BUILTIN_DURATIONS[name] || 350;
       try {
         const ctx = getAudioCtx();
         if (!ctx) return durMs;
@@ -5335,7 +5863,7 @@
         const now = ctx.currentTime;
         const pm = this.getPitchMult();
         const f = (hz) => Math.max(45, Math.min(12000, hz * pm));
-        const { input, stopFn } = this.createBus(ctx);
+        const { input, stopFn } = this.createBus(ctx, durMs + 300);
 
         const toneAt = (startOff, dur, fStart, fEnd, type = "triangle", gainScale = 1, target = input) => {
           const osc = ctx.createOscillator();
@@ -5356,47 +5884,34 @@
           this.trackOsc(osc, t1 + 0.02, stopFn);
         };
 
+        const noiseAt = (startOff, dur, filterType, fStart, fEnd, qVal, gainScale = 0.7) => {
+          const src = ctx.createBufferSource();
+          src.buffer = this.getNoiseBuffer(ctx);
+          const flt = ctx.createBiquadFilter();
+          flt.type = filterType;
+          flt.Q.setValueAtTime(qVal, now + startOff);
+          flt.frequency.setValueAtTime(f(fStart), now + startOff);
+          if (fEnd !== fStart) {
+            flt.frequency.exponentialRampToValueAtTime(f(fEnd), now + startOff + Math.max(0.03, dur));
+          }
+          const g = ctx.createGain();
+          const t0 = now + startOff;
+          const t1 = t0 + Math.max(0.03, dur);
+          g.gain.setValueAtTime(0.001, t0);
+          g.gain.linearRampToValueAtTime(vol * gainScale, t0 + Math.min(0.02, dur * 0.25));
+          g.gain.exponentialRampToValueAtTime(0.001, t1);
+          src.connect(flt);
+          flt.connect(g);
+          g.connect(input);
+          src.start(t0);
+          this.trackOsc(src, t1 + 0.02, stopFn);
+        };
+
         if (name === "Jump") {
           // Klassisches aufsteigendes Arcade-Jump-Geräusch + heller Abschluss-Sparkle
           toneAt(0, 0.17, 250, 780, "triangle", 1.0);
           toneAt(0, 0.17, 500, 1180, "sine", 0.35);
           toneAt(0.13, 0.18, 880, 1175, "sine", 0.55);
-        } else if (name === "Cat Meow 1") {
-          // Formant-gefiltertes Katzen-Miau mit Pitch-Bogen & sanftem Vibrato
-          const filter = ctx.createBiquadFilter();
-          filter.type = "bandpass";
-          filter.Q.setValueAtTime(4.2, now);
-          filter.frequency.setValueAtTime(f(1050), now);
-          filter.frequency.exponentialRampToValueAtTime(f(1950), now + 0.14);
-          filter.frequency.exponentialRampToValueAtTime(f(880), now + 0.54);
-          filter.connect(input);
-
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(f(490), now);
-          osc.frequency.exponentialRampToValueAtTime(f(780), now + 0.13);
-          osc.frequency.linearRampToValueAtTime(f(690), now + 0.28);
-          osc.frequency.exponentialRampToValueAtTime(f(410), now + 0.54);
-
-          const vib = ctx.createOscillator();
-          const vibGain = ctx.createGain();
-          vib.frequency.setValueAtTime(6.5, now);
-          vibGain.gain.setValueAtTime(14, now);
-          vib.connect(vibGain);
-          vibGain.connect(osc.frequency);
-          vib.start(now);
-          this.trackOsc(vib, now + 0.56);
-
-          g.gain.setValueAtTime(0.001, now);
-          g.gain.linearRampToValueAtTime(vol * 1.15, now + 0.06);
-          g.gain.setValueAtTime(vol * 0.95, now + 0.28);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.56);
-
-          osc.connect(g);
-          g.connect(filter);
-          osc.start(now);
-          this.trackOsc(osc, now + 0.58, stopFn);
         } else if (name === "Tada") {
           // Fanfaren-Auftakt + voller C-Dur-Triumph-Akkord
           const lp = ctx.createBiquadFilter();
@@ -5478,6 +5993,84 @@
           toneAt(0, 0.32, 1046.5, 1046.5, "sine", 0.85);
           toneAt(0, 0.18, 2093.0, 2093.0, "sine", 0.32);
           toneAt(0, 0.10, 3135.96, 3135.96, "sine", 0.15);
+        } else if (name === "Roboter") {
+          // Fröhliches R2-D2-artiges Roboter-Zwitschern
+          toneAt(0.00, 0.11, 680, 1420, "sine", 0.85);
+          toneAt(0.11, 0.09, 1650, 780, "triangle", 0.75);
+          toneAt(0.21, 0.13, 920, 1580, "sine", 0.80);
+          toneAt(0.35, 0.09, 1340, 860, "triangle", 0.65);
+          toneAt(0.45, 0.16, 1020, 1780, "sine", 0.85);
+        } else if (name === "Rakete") {
+          // Zündung + aufsteigender Raketen-Schub
+          noiseAt(0.0, 0.78, "bandpass", 280, 2600, 1.8, 0.95);
+          toneAt(0.0, 0.72, 85, 240, "sawtooth", 0.45);
+          toneAt(0.15, 0.58, 180, 520, "triangle", 0.35);
+        } else if (name === "Sirene") {
+          // Klassisches Polizei-/Feuerwehr-Tatü-Tata (A4 ↔ D5)
+          const lp = ctx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.setValueAtTime(1900, now);
+          lp.connect(input);
+          [[0.0, 440], [0.19, 587.33], [0.38, 440], [0.57, 587.33]].forEach(([off, hz]) => {
+            toneAt(off, 0.18, hz, hz, "triangle", 0.72, lp);
+            toneAt(off, 0.18, hz, hz, "sawtooth", 0.32, lp);
+          });
+        } else if (name === "Hupe") {
+          // Doppel-Autohupe (Mööp-Mööp!)
+          const lp = ctx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.setValueAtTime(1350, now);
+          lp.connect(input);
+          [[0.0, 0.18], [0.24, 0.28]].forEach(([off, d]) => {
+            toneAt(off, d, 370, 366, "sawtooth", 0.55, lp);
+            toneAt(off, d, 466.16, 462, "sawtooth", 0.50, lp);
+          });
+        } else if (name === "Applaus") {
+          // Kurzer Jubel-Applaus aus gestaffelten Klatschen
+          const hits = [0.0, 0.05, 0.09, 0.14, 0.19, 0.24, 0.30, 0.35, 0.41, 0.47, 0.54, 0.61, 0.69, 0.77];
+          hits.forEach((off, i) => {
+            const center = 1150 + ((i * 277) % 1100);
+            const env = i < 10 ? 0.65 : 0.45;
+            noiseAt(off, 0.085, "bandpass", center, center * 0.75, 2.2, env);
+          });
+        } else if (name === "Trommelwirbel") {
+          // Spannender Snare-Wirbel + Abschluss-Becken
+          const taps = [0.00, 0.08, 0.15, 0.22, 0.28, 0.34, 0.40, 0.45, 0.50];
+          taps.forEach((off, i) => {
+            const scale = 0.42 + i * 0.05;
+            noiseAt(off, 0.055, "highpass", 1500, 1200, 1.0, scale);
+            toneAt(off, 0.05, 195, 125, "triangle", scale * 0.6);
+          });
+          noiseAt(0.56, 0.28, "highpass", 3800, 2600, 0.9, 0.85);
+          toneAt(0.56, 0.24, 523.25, 523.25, "triangle", 0.55);
+          toneAt(0.56, 0.24, 783.99, 783.99, "sine", 0.4);
+        } else if (name === "Geheimnis") {
+          // Geheimnisvolles schwebendes Glocken-Arpeggio
+          [659.25, 783.99, 932.33, 1108.73, 1318.51].forEach((hz, i) => {
+            toneAt(i * 0.11, 0.30, hz, hz * 0.992, "sine", 0.65);
+            toneAt(i * 0.11, 0.18, hz * 2, hz * 2, "sine", 0.18);
+          });
+        } else if (name === "Fehler") {
+          // Lustiger Spielshow-„Wah-Waaah“-Fehlerklang
+          const lp = ctx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.setValueAtTime(1100, now);
+          lp.connect(input);
+          toneAt(0.00, 0.15, 311.13, 305, "sawtooth", 0.65, lp);
+          toneAt(0.16, 0.15, 293.66, 288, "sawtooth", 0.65, lp);
+          toneAt(0.32, 0.15, 277.18, 271, "sawtooth", 0.65, lp);
+          toneAt(0.48, 0.22, 261.63, 215, "sawtooth", 0.72, lp);
+        } else if (name === "Herzschlag") {
+          // Tiefer doppelter Ba-Bumm-Puls
+          [[0.0, 115, 48], [0.15, 95, 42], [0.42, 115, 48], [0.57, 95, 42]].forEach(([off, hi, lo]) => {
+            toneAt(off, 0.13, hi, lo, "sine", 1.15);
+            toneAt(off, 0.09, hi * 1.5, lo * 1.2, "triangle", 0.35);
+          });
+        } else if (name === "Blubbern") {
+          // Lustige aufsteigende Unterwasser-Luftblasen
+          [[0.00, 220, 580], [0.09, 290, 740], [0.19, 250, 650], [0.29, 340, 880], [0.39, 300, 790], [0.49, 410, 1080]].forEach(([off, lo, hi]) => {
+            toneAt(off, 0.085, lo, hi, "sine", 0.8);
+          });
         } else {
           toneAt(0, 0.28, 520, 620, "triangle", 0.85);
         }
@@ -6371,6 +6964,36 @@
     setupLeftSidebarResize();
     setupRightSidebarResize();
 
+    // MP3/Audio Drag & Drop auf die gesamte Klang-Palette erlauben (verhindert Browser-Tab-Navigation)
+    const palettePane = document.getElementById("palette-pane");
+    if (palettePane) {
+      ["dragenter", "dragover"].forEach((ev) => {
+        palettePane.addEventListener(ev, (e) => {
+          if (state.activeCategory !== "sound") return;
+          const hasFiles = Array.from(e.dataTransfer?.types || []).includes("Files");
+          if (!hasFiles) return;
+          e.preventDefault();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = "copy";
+          const dz = document.getElementById("sound-dropzone");
+          dz?.classList.add("border-[#C46AE0]", "bg-purple-100/85", "ring-2", "ring-purple-300/60");
+        });
+      });
+      palettePane.addEventListener("dragleave", (e) => {
+        if (e.relatedTarget && palettePane.contains(e.relatedTarget)) return;
+        const dz = document.getElementById("sound-dropzone");
+        dz?.classList.remove("border-[#C46AE0]", "bg-purple-100/85", "ring-2", "ring-purple-300/60");
+      });
+      palettePane.addEventListener("drop", (e) => {
+        if (state.activeCategory !== "sound") return;
+        const files = e.dataTransfer?.files;
+        if (!files || !files.length) return;
+        e.preventDefault();
+        const dz = document.getElementById("sound-dropzone");
+        dz?.classList.remove("border-[#C46AE0]", "bg-purple-100/85", "ring-2", "ring-purple-300/60");
+        SoundFX.importAudioFiles(files);
+      });
+    }
+
     document.querySelectorAll(".level-btn").forEach(btn => {
       btn.addEventListener("click", () => setEditorLevel(btn.dataset.level, true));
     });
@@ -6510,6 +7133,9 @@
             if (Array.isArray(parsed.tmClasses) && parsed.tmClasses.length) state.tmClasses = parsed.tmClasses;
             let importedCount = 0;
             parsed.projects.forEach(entry => {
+              if (Array.isArray(entry.customSounds) && entry.customSounds.length) {
+                SoundFX.restoreBundledCustomSounds(entry.customSounds);
+              }
               const rawProj = entry.project || entry;
               if (!Array.isArray(rawProj?.blocks)) return;
               const norm = normalizeProject(rawProj);
@@ -6528,6 +7154,9 @@
             return;
           }
           // 2) Einzelnes Projekt / Datensatz-JSON
+          if (Array.isArray(parsed.customSounds) && parsed.customSounds.length) {
+            SoundFX.restoreBundledCustomSounds(parsed.customSounds);
+          }
           const proj = parsed.project || parsed;
           if (Array.isArray(proj.blocks)) {
             const norm = normalizeProject(proj);
@@ -8065,7 +8694,7 @@
     } else if (b.type === "sound_play_until" || b.type === "sound_start") {
       const durMs = SoundFX.play(p.sound);
       appendSimLog(`🔊 Klang: ${p.sound}`);
-      if (isLiveBleMode()) {
+      if (isLiveBleMode() && !SoundFX.hasCustom(p.sound)) {
         const notes = HUB_SOUND_MELODIES[p.sound] || [[660, 220]];
         const vol = Math.max(0, Math.min(100, Math.round(state.sim.volume ?? 100)));
         const beeps = notes.map(([hz, ms]) => `    await sound.beep(${hz}, ${ms}, ${vol})`).join("\n");
@@ -8407,6 +9036,7 @@
       tmClasses: state.tmClasses,
       stats: targetProj ? { totalBlocks: (p.blocks || []).length, events: (p.sessionLog || []).length } : getProjectStats(),
       chatHistory: AICoach.chatHistoryByProj[p.id] ? [...AICoach.chatHistoryByProj[p.id]] : [],
+      customSounds: SoundFX.exportCustomSoundsForProject(p),
       generatedPython: generatePythonCode(p),
       project: p
     };
@@ -10445,7 +11075,7 @@ LICHT:
 - light_distance: { port:"A".."F", level:"100 %"|"50 %"|"aus" }
 
 KLANG:
-- sound_play_until: { sound:"Cat Meow 1"|"Jump"|"Tada"|"Laser"|"Win"|"Boing"|"Power Up"|"Alert"|"Coin"|"Pling" }
+- sound_play_until: { sound:${getAllSoundNames().map(n => `"${n}"`).join("|")} }
 - sound_start: { sound:... }
 - sound_beep: { note:60, sec:0.3 } (MIDI-Note 48..84, z. B. 60=C, 64=E, 67=G, 72=C')
 - sound_beep_start: { note:60 }
@@ -10596,15 +11226,25 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
 
     normalizeSound(raw) {
       const s = String(raw || "").trim().toLowerCase();
-      const exact = SOUND_NAMES.find(n => n.toLowerCase() === s);
+      const all = getAllSoundNames();
+      const exact = all.find(n => n.toLowerCase() === s);
       if (exact) return exact;
-      const partial = SOUND_NAMES.find(n => n.toLowerCase().includes(s) || (s && s.includes(n.toLowerCase().split(" ")[0])));
+      const partial = all.find(n => n.toLowerCase().includes(s) || (s && s.includes(n.toLowerCase().split(" ")[0])));
       if (partial) return partial;
-      if (s.includes("katze") || s.includes("miau")) return "Cat Meow 1";
       if (s.includes("sprung") || s.includes("hüpf")) return "Jump";
       if (s.includes("alarm") || s.includes("warn")) return "Alert";
       if (s.includes("sieg") || s.includes("gewinn") || s.includes("jubel")) return "Win";
       if (s.includes("münz") || s.includes("muenz")) return "Coin";
+      if (s.includes("robot") || s.includes("r2")) return "Roboter";
+      if (s.includes("raket") || s.includes("start")) return "Rakete";
+      if (s.includes("siren") || s.includes("polizei") || s.includes("feuerwehr") || s.includes("tatü")) return "Sirene";
+      if (s.includes("hup") || s.includes("auto")) return "Hupe";
+      if (s.includes("applaus") || s.includes("klatsch")) return "Applaus";
+      if (s.includes("trommel") || s.includes("wirbel") || s.includes("drum")) return "Trommelwirbel";
+      if (s.includes("geheim") || s.includes("rätsel") || s.includes("magi")) return "Geheimnis";
+      if (s.includes("fehler") || s.includes("falsch") || s.includes("buzzer") || s.includes("fail")) return "Fehler";
+      if (s.includes("herz") || s.includes("puls")) return "Herzschlag";
+      if (s.includes("blubber") || s.includes("wasser") || s.includes("blase")) return "Blubbern";
       return "Jump";
     },
 
@@ -12153,6 +12793,7 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
     restoreFromStorage();
     restoreLeftSidebarWidth();
     restoreRightSidebarWidth();
+    SoundFX.loadCustomSounds();
     AICoach.init();
     AIChatGate.init();
     AIProgramBuilder.init();
