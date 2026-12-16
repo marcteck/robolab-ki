@@ -1104,14 +1104,15 @@
       </div>
     </main>
 
-    <!-- ZONE 3: EINKLAPPBARE RECHTE SEITENLEISTE (KI-COACH & 2D-SIMULATOR) -->
-    <aside id="right-sidebar" class="w-80 bg-white border-l border-slate-200 flex flex-col shrink-0 z-20 transition-all duration-150">
-      <div class="h-10 px-2.5 border-b border-slate-200 flex items-center justify-between bg-[#F8FAFC] shrink-0">
-        <div class="flex items-center bg-slate-200/70 p-0.5 rounded-lg text-[11.5px] font-semibold">
-          <button type="button" data-rtab="chat" class="rtab-btn px-2.5 py-0.5 rounded-md bg-white text-slate-900 font-bold shadow-sm">KI-Coach</button>
-          <button type="button" data-rtab="sim" class="rtab-btn px-2.5 py-0.5 rounded-md text-slate-500 hover:text-slate-900">Simulator</button>
+    <!-- ZONE 3: EINKLAPPBARE RECHTE SEITENLEISTE (KI-COACH, KI-BAUER & 2D-SIMULATOR) -->
+    <aside id="right-sidebar" class="w-[336px] bg-white border-l border-slate-200 flex flex-col shrink-0 z-20 transition-all duration-150">
+      <div class="h-10 px-2 border-b border-slate-200 flex items-center justify-between bg-[#F8FAFC] shrink-0 gap-1">
+        <div class="flex items-center bg-slate-200/70 p-0.5 rounded-lg text-[11px] font-semibold">
+          <button type="button" data-rtab="chat" class="rtab-btn px-2 py-0.5 rounded-md bg-white text-slate-900 font-bold shadow-sm whitespace-nowrap">KI-Coach</button>
+          <button type="button" data-rtab="builder" class="rtab-btn px-2 py-0.5 rounded-md text-slate-500 hover:text-slate-900 whitespace-nowrap">✨ KI-Bauer</button>
+          <button type="button" data-rtab="sim" class="rtab-btn px-2 py-0.5 rounded-md text-slate-500 hover:text-slate-900 whitespace-nowrap">Simulator</button>
         </div>
-        <button id="btn-collapse-right" type="button" title="Seitenleiste einklappen" class="w-6 h-6 rounded-md hover:bg-slate-200 text-slate-500 hover:text-slate-800 text-xs font-bold flex items-center justify-center transition">›</button>
+        <button id="btn-collapse-right" type="button" title="Seitenleiste einklappen" class="w-6 h-6 rounded-md hover:bg-slate-200 text-slate-500 hover:text-slate-800 text-xs font-bold flex items-center justify-center shrink-0 transition">›</button>
       </div>
 
       <!-- Tab 1: Echter KI-Lern- & Debugging-Chat -->
@@ -1161,7 +1162,82 @@
         </form>
       </div>
 
-      <!-- Tab 2: 2D-Simulator, Virtuelle Sensoren & Dynamischer Variablen-Monitor -->
+      <!-- Tab 2: ✨ KI-Bauer (Einfache Sprache -> fertiges SPIKE-Blockprogramm) -->
+      <div id="rtab-builder" class="hidden flex-1 overflow-y-auto p-3 flex flex-col gap-2.5 text-xs bg-slate-50/40">
+        <div class="rounded-xl bg-gradient-to-br from-indigo-50 via-purple-50 to-sky-50 border border-indigo-200/80 p-2.5 text-slate-700 leading-snug">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="font-extrabold text-indigo-950 text-[12px]">✨ Sprache → Roboter-Programm</span>
+            <span id="builder-provider-badge" class="px-1.5 py-0.5 rounded-full bg-white/90 border border-indigo-200 text-[10px] font-bold text-indigo-700">KI aktiv</span>
+          </div>
+          <p class="text-[11px] text-slate-600">
+            Erkläre in einfachen Worten, was der Roboter tun soll. Die KI baut dir daraus echte, bearbeitbare SPIKE-Blöcke direkt auf die Arbeitsfläche.
+          </p>
+        </div>
+
+        <div id="builder-akku-notice" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 text-[11px] text-emerald-900 font-semibold leading-snug">
+          🛡️ Akku-Simulation bleibt geschützt – dein Fahrprogramm wird links am freien Startblock eingesetzt.
+        </div>
+
+        <form id="builder-form" class="flex flex-col gap-2 bg-white border border-slate-200 rounded-xl p-2.5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <label for="builder-prompt-input" class="text-[11px] font-bold text-slate-700">Was soll der Roboter machen?</label>
+            <button id="btn-builder-voice" type="button" title="Per Mikrofon auf Deutsch einsprechen" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-700 text-[10.5px] font-bold flex items-center gap-1 transition">
+              <span id="builder-voice-icon">🎤</span>
+              <span id="builder-voice-label">Einsprechen</span>
+            </button>
+          </div>
+          <textarea id="builder-prompt-input" rows="3" placeholder="z. B.: Fahre 30 cm vorwärts, zeige ein Herz für 2 Sekunden, spiele einen Piepton und drehe dich nach rechts." class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs leading-relaxed focus:outline-none focus:border-indigo-500 resize-y"></textarea>
+
+          <!-- Einfüge-Modus: Neu bauen vs. Anhängen -->
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <span class="text-slate-500 font-semibold shrink-0">Modus:</span>
+            <div class="flex-1 grid grid-cols-2 bg-slate-100 p-0.5 rounded-lg font-bold">
+              <button type="button" data-bmode="replace" class="builder-mode-btn py-1 rounded-md bg-white text-slate-900 shadow-sm text-[10.5px] transition">🔄 Neu bauen</button>
+              <button type="button" data-bmode="append" class="builder-mode-btn py-1 rounded-md text-slate-500 hover:text-slate-800 text-[10.5px] transition">➕ Anhängen</button>
+            </div>
+          </div>
+
+          <button id="btn-builder-generate" type="submit" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-extrabold text-xs shadow-sm flex items-center justify-center gap-1.5 transition">
+            <span>✨ Programm aus Sprache erzeugen</span>
+          </button>
+        </form>
+
+        <!-- Beispiel-Ideen zum schnellen Ausprobieren -->
+        <div class="flex flex-col gap-1">
+          <div class="text-[10.5px] font-bold text-slate-400 uppercase tracking-wide px-0.5">Beispiele zum Ausprobieren</div>
+          <div class="flex flex-wrap gap-1">
+            <button type="button" class="builder-example-btn px-2 py-1 rounded-full bg-white border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-[10.5px] font-semibold text-slate-700 transition" data-prompt="Fahre ein Quadrat: wiederhole 4 mal, fahre 25 cm vorwärts und drehe dich 90 Grad nach rechts. Zeige am Ende ein Herz.">🔲 Quadrat</button>
+            <button type="button" class="builder-example-btn px-2 py-1 rounded-full bg-white border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-[10.5px] font-semibold text-slate-700 transition" data-prompt="Stelle Geschwindigkeit auf 40 %, starte Bewegung vorwärts, warte bis Abstandssensor an Port E näher als 15 cm ist, halte an, zeige ein Kreuz und spiele einen Piepton.">🚧 Hindernis-Stopp</button>
+            <button type="button" class="builder-example-btn px-2 py-1 rounded-full bg-white border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-[10.5px] font-semibold text-slate-700 transition" data-prompt="Wenn Farbsensor an Port C Rot sieht, halte an, schalte die Taste auf Rot und spiele Alert. Wenn er Grün sieht, fahre 20 cm vorwärts und schalte die Taste auf Grün.">🚦 Farb-Ampel</button>
+            <button type="button" class="builder-example-btn px-2 py-1 rounded-full bg-white border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-[10.5px] font-semibold text-slate-700 transition" data-prompt="Zeige ein lachendes Gesicht, spiele Tada, drehe Motor A 1 Umdrehung im Uhrzeigersinn und dann 1 Umdrehung zurück.">🎉 Jubel-Tanz</button>
+          </div>
+        </div>
+
+        <!-- Status / Fehler -->
+        <div id="builder-status-box" class="hidden rounded-xl px-2.5 py-2 text-[11px] font-semibold"></div>
+
+        <!-- Ergebnis-Karte mit Zusammenfassung, Blockliste, Starten & Rückgängig -->
+        <div id="builder-result-card" class="hidden bg-white border border-indigo-200 rounded-xl p-2.5 shadow-sm flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-extrabold text-indigo-950 text-[11.5px]">✅ Programm gebaut</span>
+            <span id="builder-result-meta" class="text-[10px] font-semibold text-slate-400"></span>
+          </div>
+          <p id="builder-result-summary" class="text-[11.5px] text-slate-700 leading-snug bg-slate-50 rounded-lg p-2 border border-slate-100"></p>
+          <div id="builder-result-steps" class="flex flex-col gap-1 max-h-40 overflow-y-auto text-[11px]"></div>
+          <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-slate-100">
+            <button id="btn-builder-run" type="button" class="py-1.5 px-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-[11px] shadow-sm transition">▶ Jetzt starten</button>
+            <button id="btn-builder-undo" type="button" class="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] transition">↩️ Rückgängig</button>
+          </div>
+        </div>
+
+        <!-- Verlauf der Sprach-Befehle -->
+        <div id="builder-history-wrap" class="hidden flex flex-col gap-1">
+          <div class="text-[10.5px] font-bold text-slate-400 uppercase tracking-wide px-0.5">Letzte Befehle</div>
+          <div id="builder-history-list" class="flex flex-col gap-1"></div>
+        </div>
+      </div>
+
+      <!-- Tab 3: 2D-Simulator, Virtuelle Sensoren & Dynamischer Variablen-Monitor -->
       <div id="rtab-sim" class="hidden flex-1 overflow-y-auto p-3 flex flex-col gap-3 text-xs">
         <div class="bg-slate-900 rounded-xl p-2 text-white">
           <div class="flex items-center justify-between mb-1">
@@ -6992,18 +7068,20 @@
       showToast("Neue saubere Sitzung mit Startblock bereit!", "ok");
     });
 
-    // Rechte Tabs
+    // Rechte Tabs (KI-Coach, KI-Bauer, Simulator)
     document.querySelectorAll(".rtab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const tab = btn.dataset.rtab;
         document.querySelectorAll(".rtab-btn").forEach(b => {
           b.className = b === btn
-            ? "rtab-btn px-2.5 py-0.5 rounded-md bg-white text-slate-900 font-bold shadow-sm"
-            : "rtab-btn px-2.5 py-0.5 rounded-md text-slate-500 hover:text-slate-900";
+            ? "rtab-btn px-2 py-0.5 rounded-md bg-white text-slate-900 font-bold shadow-sm whitespace-nowrap"
+            : "rtab-btn px-2 py-0.5 rounded-md text-slate-500 hover:text-slate-900 whitespace-nowrap";
         });
         document.getElementById("rtab-chat").classList.toggle("hidden", tab !== "chat");
+        document.getElementById("rtab-builder").classList.toggle("hidden", tab !== "builder");
         document.getElementById("rtab-sim").classList.toggle("hidden", tab !== "sim");
         if (tab === "sim") drawSimulator();
+        if (tab === "builder" && typeof AIProgramBuilder !== "undefined") AIProgramBuilder.refreshUI();
       });
     });
 
@@ -7293,6 +7371,9 @@ Regeln:
       if (typeof HomeManager !== "undefined" && HomeManager.render) {
         HomeManager.render();
       }
+      if (typeof AIProgramBuilder !== "undefined" && AIProgramBuilder.refreshUI) {
+        AIProgramBuilder.refreshUI();
+      }
     },
 
     getActiveTask() {
@@ -7434,6 +7515,10 @@ Regeln:
       if (dot) dot.className = dotCls;
       if (lbl) lbl.textContent = labelText;
       if (homeDot) homeDot.className = dotCls;
+      const bBadge = document.getElementById("builder-provider-badge");
+      if (bBadge) {
+        bBadge.textContent = this.isExternalActive(cfg) ? labelText : "Offline-Parser";
+      }
     },
 
     // --- Block-Baum in klares, menschenlesbares Deutsch übersetzen ---
@@ -7810,9 +7895,10 @@ Regeln:
       return sections.join("\n\n");
     },
 
-    async callProvider(cfg, messages, systemPrompt, timeoutMs = 28000) {
+    async callProvider(cfg, messages, systemPrompt, timeoutMs = 28000, opts = {}) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
+      const temperature = opts.temperature ?? 0.65;
       try {
         if (cfg.provider === "gemini") {
           const model = (cfg.model || "gemini-3.5-flash-lite").trim();
@@ -7824,7 +7910,7 @@ Regeln:
           const bodyStr = JSON.stringify({
             systemInstruction: { parts: [{ text: systemPrompt }] },
             contents,
-            generationConfig: { temperature: 0.65, maxOutputTokens: 1500 }
+            generationConfig: { temperature, maxOutputTokens: opts.maxTokens ?? 1500 }
           });
           const endpoints = [`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`];
           if (key.startsWith("AQ.")) {
@@ -7870,8 +7956,8 @@ Regeln:
           body: JSON.stringify({
             model: (cfg.model || meta.model).trim(),
             messages: payloadMessages,
-            temperature: 0.65,
-            max_tokens: 750
+            temperature,
+            max_tokens: opts.maxTokens ?? 750
           })
         });
         const data = await res.json().catch(() => ({}));
@@ -8437,6 +8523,1161 @@ Regeln:
             : "KI-Einstellungen gespeichert (Offline-Coach aktiv)",
           "ok"
         );
+      });
+    }
+  };
+
+  // =========================================================================
+  // 9C. KI-PROGRAMM-BAUER (EINFACHE SPRACHE -> ECHTE SPIKE-WORTBLÖCKE)
+  // =========================================================================
+  const AIProgramBuilder = {
+    mode: "replace", // "replace" | "append"
+    busy: false,
+    usedVoiceForCurrentPrompt: false,
+    recognition: null,
+    isListening: false,
+    history: [],
+    lastGeneratedCount: 0,
+
+    init() {
+      this.setupUI();
+      this.refreshUI();
+    },
+
+    hasAkkuProtectedStacks(blocks = currentProject()?.blocks || []) {
+      return blocks.some(b =>
+        String(b.id || "").startsWith("akku_") ||
+        (b.type === "var_set" && (b.params?.name === "verbraucht" || b.params?.name === "angezeigt"))
+      );
+    },
+
+    refreshUI() {
+      const notice = document.getElementById("builder-akku-notice");
+      if (notice) {
+        const hasAkku = hasActiveProject() && (currentProject().taskId === "task_akku" || this.hasAkkuProtectedStacks());
+        notice.classList.toggle("hidden", !hasAkku);
+      }
+      AICoach.updateStatusBadge();
+      this.renderHistory();
+    },
+
+    setMode(m) {
+      this.mode = m === "append" ? "append" : "replace";
+      document.querySelectorAll(".builder-mode-btn").forEach(btn => {
+        const active = btn.dataset.bmode === this.mode;
+        btn.className = active
+          ? "builder-mode-btn py-1 rounded-md bg-white text-slate-900 shadow-sm text-[10.5px] transition"
+          : "builder-mode-btn py-1 rounded-md text-slate-500 hover:text-slate-800 text-[10.5px] transition";
+      });
+    },
+
+    setStatus(msg, tone = "info") {
+      const box = document.getElementById("builder-status-box");
+      if (!box) return;
+      if (!msg) {
+        box.classList.add("hidden");
+        box.textContent = "";
+        return;
+      }
+      const cls = {
+        info: "rounded-xl px-2.5 py-2 text-[11px] font-semibold bg-indigo-50 border border-indigo-200 text-indigo-900",
+        warn: "rounded-xl px-2.5 py-2 text-[11px] font-semibold bg-amber-50 border border-amber-200 text-amber-900",
+        error: "rounded-xl px-2.5 py-2 text-[11px] font-semibold bg-rose-50 border border-rose-200 text-rose-900"
+      };
+      box.className = cls[tone] || cls.info;
+      box.textContent = msg;
+      box.classList.remove("hidden");
+    },
+
+    buildGeneratorSystemPrompt() {
+      const hasAkku = hasActiveProject() && (currentProject().taskId === "task_akku" || this.hasAkkuProtectedStacks());
+      const hubPorts = SpikeBLE.connected
+        ? Object.entries(SpikeBLE.ports).filter(([, v]) => v).map(([k, v]) => `Port ${k}: ${v.type}`).join(", ")
+        : "nicht verbunden (Standard: Fahrmotoren A+B, Farbsensor C, Kraftsensor D, Abstandssensor E)";
+
+      return `Du bist ein präziser Übersetzer von einfacher deutscher Sprache in ein LEGO Education SPIKE Prime Blockprogramm (JSON-Format).
+Antworte AUSSCHLIESSLICH mit EINEM gültigen JSON-Objekt (kein Markdown-Text davor oder danach, kein Python-Code!).
+
+=== JSON-SCHEMA ===
+{
+  "summary": "1-2 kurze, kindgerechte Sätze auf Deutsch, was das Programm tut.",
+  "variables": ["optionaler Variablenname"],
+  "stacks": [
+    {
+      "hat": { "type": "when_start", "params": {} },
+      "blocks": [
+        { "type": "move_speed", "params": { "speed": 50 } },
+        {
+          "type": "repeat_n",
+          "params": { "times": 4 },
+          "children": [
+            { "type": "move_for", "params": { "dir": "↑", "val": 25, "unit": "cm" } },
+            { "type": "move_for", "params": { "dir": "→", "val": 90, "unit": "Grad" } }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+=== ERLAUBTE BLOCK-TYPEN & EXAKTE PARAMETER ===
+HUT-BLÖCKE (nur in stack.hat):
+- when_start: {}
+- when_color: { port:"A".."F", color:"Rot"|"Blau"|"Grün"|"Gelb"|"Schwarz"|"Weiß" }
+- when_pressed: { port:"A".."F", state:"gedrückt"|"hart gedrückt"|"losgelassen" }
+- when_closer: { port:"A".."F", cmp:"näher als"|"weiter weg als", dist:15, unit:"cm"|"%" }
+- when_tilt: { dir:"nach links"|"nach rechts"|"nach vorne"|"nach hinten"|"beliebig" }
+- when_orientation: { side:"Vorderseite"|"Rückseite"|"Oberseite"|"Unterseite"|"linke Seite"|"rechte Seite" }
+- when_gesture: { gesture:"geschüttelt"|"angetippt"|"fällt" }
+- when_hub_btn: { btn:"linke"|"rechte", act:"gedrückt"|"losgelassen" }
+- when_timer: { sec:10 }
+- when_cond: {} + inputs:{ cond:<bool> }
+- when_msg: { msg:"Nachricht1"|"Nachricht2"|"Start"|"Stopp" }
+
+BEWEGUNG (Fahrroboter mit 2 Rädern):
+- move_pair: { pair:"A+B"|"C+D"|"E+F" }
+- move_speed: { speed:50 } (Prozent 0..100)
+- move_scale: { cm:17.5, unit:"cm"|"Zoll" }
+- move_for: { dir:"↑"|"↓"|"←"|"→", val:10, unit:"cm"|"Umdrehungen"|"Grad"|"Sekunden" }
+- move_start: { dir:"↑"|"↓"|"←"|"→" }
+- move_steer_for: { steer:"nach rechts: 30"|"nach links: -30"|"geradeaus: 0"|"scharf rechts: 75"|"scharf links: -75", val:10, unit:"cm"|"Umdrehungen"|"Sekunden" }
+- move_steer_start: { steer:"nach rechts: 30"|"nach links: -30"|"geradeaus: 0" }
+- move_stop: {}
+
+MOTOREN (einzelne Motoren):
+- motor_run_for: { port:"A".."F", dir:"↻"|"↺", val:1, unit:"Umdrehungen"|"Grad"|"Sekunden" }
+- motor_goto_pos: { port:"A".."F", path:"auf kürzestem Wege"|"im Uhrzeigersinn"|"gegen den Uhrzeigersinn", pos:0 }
+- motor_start: { port:"A".."F", dir:"↻"|"↺" }
+- motor_stop: { port:"A".."F" }
+- motor_speed: { port:"A".."F", speed:75 }
+
+LICHT:
+- light_show_sec: { icon:"♥"|"😊"|"★"|"↑"|"✔"|"✕", sec:2 }
+- light_on: { icon:"♥"|"😊"|"★"|"↑"|"✔"|"✕" }
+- light_write: { text:"Hallo" }
+- light_off: {}
+- light_brightness: { pct:75 }
+- light_pixel: { x:1..5, y:1..5, pct:100 }
+- light_rotate: { dir:"↻"|"↺" }
+- light_orientation: { orient:"richtig herum"|"links"|"rechts"|"auf dem Kopf" }
+- light_button: { color:"Rot"|"Grün"|"Blau"|"Gelb"|"Violett"|"Weiß" }
+- light_distance: { port:"A".."F", level:"100 %"|"50 %"|"aus" }
+
+KLANG:
+- sound_play_until: { sound:"Cat Meow 1"|"Jump"|"Tada"|"Laser"|"Win"|"Boing"|"Power Up"|"Alert"|"Coin"|"Pling" }
+- sound_start: { sound:... }
+- sound_beep: { note:60, sec:0.3 } (MIDI-Note 48..84, z. B. 60=C, 64=E, 67=G, 72=C')
+- sound_beep_start: { note:60 }
+- sound_stop: {}
+- sound_vol_set: { val:100 }
+- sound_vol_change: { val:-10 }
+
+STEUERUNG & NACHRICHTEN:
+- wait_sec: { sec:1 }
+- wait_until: {} + inputs:{ cond:<bool> }
+- repeat_n: { times:4 } + children:[...]
+- forever: {} + children:[...]
+- repeat_until: {} + inputs:{ cond:<bool> } + children:[...]
+- if_then: {} + inputs:{ cond:<bool> } + children:[...]
+- if_else: {} + inputs:{ cond:<bool> } + children:[...] + elseChildren:[...]
+- broadcast: { msg:"Nachricht1"|"Nachricht2"|"Start"|"Stopp" }
+- broadcast_wait: { msg:"Nachricht1"|"Nachricht2"|"Start"|"Stopp" }
+- sensor_timer_reset: {}
+- sensor_yaw_reset: {}
+- stop_other: {}
+- stop_all: { target:"alles"|"dieses Skript" }
+
+VARIABLEN:
+- var_set: { name:"Zähler", val:0 } (val auch über inputs:{ val:<reporter> })
+- var_change: { name:"Zähler", val:1 }
+
+WAHRHEITSBLÖCKE (nur in inputs.cond / inputs.c1 / inputs.c2):
+- sensor_color_is: { port:"A".."F", color:"Rot"|"Blau"|"Grün"|"Gelb"|"Schwarz"|"Weiß" }
+- sensor_refl_cmp: { port:"A".."F", op:"<"|"="|">", val:50 }
+- sensor_force_is: { port:"A".."F", state:"gedrückt"|"hart gedrückt"|"losgelassen" }
+- sensor_dist_cmp: { port:"A".."F", cmp:"näher als"|"weiter weg als", val:15, unit:"cm"|"%" }
+- sensor_tilt_is: { dir:"nach links"|"nach rechts"|"nach vorne"|"nach hinten" }
+- sensor_orient_is: { side:"Vorderseite"|"Rückseite"|"Oberseite"|"Unterseite" }
+- sensor_gesture_is: { gesture:"geschüttelt"|"angetippt"|"fällt" }
+- sensor_btn_is: { btn:"linke"|"rechte", act:"gedrückt"|"losgelassen" }
+- op_lt / op_eq / op_gt: { a:0, b:10 } (oder inputs:{ a:<rep>, b:<rep> })
+- op_and / op_or: {} + inputs:{ c1:<bool>, c2:<bool> }
+- op_not: {} + inputs:{ c1:<bool> }
+- op_between: { val:50, min:0, max:100 }
+
+WERTBLÖCKE / REPORTER (nur in inputs.<feld>):
+- var_get: { name:"Zähler" }
+- motor_pos_val / motor_speed_val: { port:"A".."F" }
+- sensor_color_val / sensor_refl_val / sensor_force_val / sensor_dist_val: { port:"A".."F" }
+- sensor_angle_val: { axis:"Gierwinkel"|"Nickwinkel"|"Rollwinkel" }
+- sensor_timer_val: {}
+- op_random: { min:1, max:10 }
+- op_add / op_sub / op_mul / op_div: { a:0, b:0 }
+- op_round: { val:0 }
+- op_math: { fn:"Betrag"|"abrunden"|"aufrunden"|"Quadratwurzel"|"sin"|"cos", val:0 }
+- op_join: { s1:"", s2:"" }
+
+=== REGELN ===
+- Verbundene Hub-Ports: ${hubPorts}. Nutze erkannte Ports passend!
+- Für Drehungen beim Fahren: move_for mit dir "←" oder "→" und unit "Grad" (z. B. 180 oder 90 Grad) oder "Umdrehungen".
+- Für „fahre bis Hindernis/Farbe“: erst move_start, dann wait_until mit passendem Sensor-Block, dann move_stop!
+- Wenn ein Ereignis („Wenn Farbe Rot ...“) gewünscht ist, nutze direkt einen passenden Ereignis-Hut (z. B. when_color, when_closer, when_pressed, when_hub_btn) ODER eine forever-Schleife mit if_then.
+${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter EINEM when_start-Hut (Tempo <= 50 % empfohlen, sonst doppelter Verbrauch). Erzeuge NICHT die Akku-Simulation neu!" : ""}
+- Modus: ${this.mode === "append" ? "ANHÄNGEN – erzeuge NUR die neuen zusätzlichen Blöcke, die ans bestehende Programm angehängt werden sollen." : "NEU BAUEN – erzeuge das vollständige gewünschte Programm (falls der Nutzer eine Änderung am bestehenden Programm beschreibt, übernimm die übrigen sinnvollen Schritte)."}`;
+    },
+
+    extractJsonObject(raw) {
+      if (!raw || typeof raw !== "string") throw new Error("Leere KI-Antwort");
+      let cleaned = raw.trim();
+      const fenceMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      if (fenceMatch) cleaned = fenceMatch[1].trim();
+
+      // Finde äußeres balanciertes { ... }
+      const startIdx = cleaned.indexOf("{");
+      if (startIdx < 0) throw new Error("Die KI hat kein gültiges Block-JSON zurückgegeben.");
+      let depth = 0, inStr = false, escNext = false, endIdx = -1;
+      for (let i = startIdx; i < cleaned.length; i++) {
+        const ch = cleaned[i];
+        if (escNext) { escNext = false; continue; }
+        if (ch === "\\") { escNext = true; continue; }
+        if (ch === '"') { inStr = !inStr; continue; }
+        if (inStr) continue;
+        if (ch === "{") depth++;
+        else if (ch === "}") {
+          depth--;
+          if (depth === 0) { endIdx = i; break; }
+        }
+      }
+      if (endIdx < 0) throw new Error("Unvollständige JSON-Antwort von der KI (evtl. zu lang).");
+      let jsonStr = cleaned.slice(startIdx, endIdx + 1)
+        .replace(/,\s*([}\]])/g, "$1");
+      return JSON.parse(jsonStr);
+    },
+
+    normalizeColor(raw, fallback = "Rot", allowViolet = false) {
+      const s = String(raw || "").trim().toLowerCase();
+      if (s.includes("rot") || s === "red") return "Rot";
+      if (s.includes("blau") || s === "blue" || s === "azure") return "Blau";
+      if (s.includes("grün") || s.includes("gruen") || s === "green") return "Grün";
+      if (s.includes("gelb") || s === "yellow") return "Gelb";
+      if (s.includes("schwarz") || s === "black") return "Schwarz";
+      if (s.includes("weiß") || s.includes("weiss") || s === "white") return "Weiß";
+      if (allowViolet && (s.includes("violett") || s.includes("lila") || s === "purple" || s === "magenta")) return "Violett";
+      return fallback;
+    },
+
+    normalizeIcon(raw) {
+      const s = String(raw || "").trim().toLowerCase();
+      if (s === "♥" || s.includes("herz") || s.includes("heart")) return "♥";
+      if (s === "😊" || s.includes("smil") || s.includes("happy") || s.includes("lach") || s.includes("fröh") || s.includes("froh")) return "😊";
+      if (s === "★" || s.includes("stern") || s.includes("star")) return "★";
+      if (s === "↑" || s.includes("pfeil") || s.includes("arrow") || s.includes("hoch")) return "↑";
+      if (s === "✔" || s.includes("haken") || s.includes("yes") || s.includes("ok") || s.includes("check") || s.includes("ja")) return "✔";
+      if (s === "✕" || s === "x" || s.includes("kreuz") || s.includes("no") || s.includes("nein") || s.includes("cross")) return "✕";
+      return "♥";
+    },
+
+    normalizeMoveDir(raw) {
+      const s = String(raw || "").trim().toLowerCase();
+      if (s === "↓" || s.includes("rück") || s.includes("rueck") || s.includes("zurück") || s.includes("zurueck") || s.includes("back") || s === "down") return "↓";
+      if (s === "←" || s.includes("link") || s.includes("left")) return "←";
+      if (s === "→" || s.includes("recht") || s.includes("right")) return "→";
+      return "↑";
+    },
+
+    normalizeRotDir(raw) {
+      const s = String(raw || "").trim().toLowerCase();
+      if (s === "↺" || s.includes("gegen") || s.includes("ccw") || s.includes("links") || s.includes("zurück") || s === "-1") return "↺";
+      return "↻";
+    },
+
+    normalizeUnit(raw, allowed, fallback) {
+      const s = String(raw || "").trim().toLowerCase();
+      if (allowed.includes("cm") && (s === "cm" || s.includes("zentimeter"))) return "cm";
+      if (allowed.includes("Sekunden") && (s.startsWith("sek") || s.startsWith("sec") || s === "s")) return "Sekunden";
+      if (allowed.includes("Grad") && (s.includes("grad") || s.includes("deg") || s === "°")) return "Grad";
+      if (allowed.includes("Umdrehungen") && (s.includes("umdreh") || s.includes("rot") || s.includes("turn"))) return "Umdrehungen";
+      if (allowed.includes("Zoll") && (s.includes("zoll") || s.includes("inch"))) return "Zoll";
+      if (allowed.includes("%") && (s === "%" || s.includes("proz"))) return "%";
+      if (allowed.includes("Newton") && (s.includes("newton") || s === "n")) return "Newton";
+      return allowed.includes(raw) ? raw : fallback;
+    },
+
+    normalizePort(raw, fallback = "A", allowMulti = false) {
+      const cleaned = String(raw || "").toUpperCase().replace(/[^A-F+]/g, "");
+      if (allowMulti && cleaned.includes("+")) {
+        const pts = Array.from(new Set(cleaned.split("+").filter(p => /^[A-F]$/.test(p)))).sort();
+        if (pts.length) return pts.join("+");
+      }
+      const m = cleaned.match(/[A-F]/);
+      return m ? m[0] : fallback;
+    },
+
+    normalizeSound(raw) {
+      const s = String(raw || "").trim().toLowerCase();
+      const exact = SOUND_NAMES.find(n => n.toLowerCase() === s);
+      if (exact) return exact;
+      const partial = SOUND_NAMES.find(n => n.toLowerCase().includes(s) || (s && s.includes(n.toLowerCase().split(" ")[0])));
+      if (partial) return partial;
+      if (s.includes("katze") || s.includes("miau")) return "Cat Meow 1";
+      if (s.includes("sprung") || s.includes("hüpf")) return "Jump";
+      if (s.includes("alarm") || s.includes("warn")) return "Alert";
+      if (s.includes("sieg") || s.includes("gewinn") || s.includes("jubel")) return "Win";
+      if (s.includes("münz") || s.includes("muenz")) return "Coin";
+      return "Jump";
+    },
+
+    normalizeType(rawType) {
+      if (!rawType) return null;
+      const t = String(rawType).trim();
+      if (BLOCK_DEFS[t]) return t;
+      const aliases = {
+        start: "when_start", on_start: "when_start", program_start: "when_start",
+        move_forward: "move_for", drive: "move_for", move: "move_for", turn: "move_for",
+        stop: "move_stop", stop_moving: "move_stop",
+        set_speed: "move_speed", speed: "move_speed",
+        wait: "wait_sec", sleep: "wait_sec", delay: "wait_sec",
+        repeat: "repeat_n", loop: "repeat_n",
+        if: "if_then", ifelse: "if_else",
+        beep: "sound_beep", play_beep: "sound_beep", play_sound: "sound_play_until",
+        show_icon: "light_on", show_image: "light_on", write_text: "light_write", clear_matrix: "light_off",
+        set_var: "var_set", change_var: "var_change", get_var: "var_get"
+      };
+      const mapped = aliases[t.toLowerCase()];
+      return mapped && BLOCK_DEFS[mapped] ? mapped : null;
+    },
+
+    normalizeParams(type, rawParams = {}) {
+      const def = BLOCK_DEFS[type];
+      const p = { ...(def?.defaults || {}), ...(rawParams && typeof rawParams === "object" ? rawParams : {}) };
+
+      if (type === "move_for" || type === "move_start") {
+        p.dir = this.normalizeMoveDir(p.dir);
+        if (type === "move_for") {
+          p.unit = this.normalizeUnit(p.unit, ["cm", "Umdrehungen", "Grad", "Sekunden"], "cm");
+          p.val = Number.isFinite(Number(p.val)) ? Number(p.val) : 10;
+        }
+      } else if (type === "move_steer_for" || type === "move_steer_start") {
+        const steerOpts = type === "move_steer_for"
+          ? ["nach rechts: 30", "nach links: -30", "geradeaus: 0", "scharf rechts: 75", "scharf links: -75"]
+          : ["nach rechts: 30", "nach links: -30", "geradeaus: 0"];
+        if (!steerOpts.includes(p.steer)) {
+          const m = String(p.steer ?? "0").match(/-?\d+/);
+          const n = m ? Number(m[0]) : 0;
+          if (n >= 55 && steerOpts.includes("scharf rechts: 75")) p.steer = "scharf rechts: 75";
+          else if (n <= -55 && steerOpts.includes("scharf links: -75")) p.steer = "scharf links: -75";
+          else if (n > 8) p.steer = "nach rechts: 30";
+          else if (n < -8) p.steer = "nach links: -30";
+          else p.steer = "geradeaus: 0";
+        }
+        if (type === "move_steer_for") {
+          p.unit = this.normalizeUnit(p.unit, ["cm", "Umdrehungen", "Sekunden"], "cm");
+          p.val = Number.isFinite(Number(p.val)) ? Number(p.val) : 10;
+        }
+      } else if (type === "move_pair") {
+        const cleaned = String(p.pair || "A+B").toUpperCase().replace(/[^A-F+]/g, "");
+        const pts = cleaned.split("+").filter(x => /^[A-F]$/.test(x));
+        p.pair = pts.length >= 2 ? `${pts[0]}+${pts[1]}` : "A+B";
+      } else if (type === "move_speed" || type === "motor_speed") {
+        p.speed = Math.max(-100, Math.min(100, Number.isFinite(Number(p.speed)) ? Number(p.speed) : 50));
+        if (type === "motor_speed") p.port = this.normalizePort(p.port, "A", true);
+      } else if (type === "move_scale") {
+        p.cm = Math.max(1, Number.isFinite(Number(p.cm)) ? Number(p.cm) : 17.5);
+        p.unit = this.normalizeUnit(p.unit, ["cm", "Zoll"], "cm");
+      } else if (type === "motor_run_for") {
+        p.port = this.normalizePort(p.port, "C", true);
+        p.dir = this.normalizeRotDir(p.dir);
+        p.unit = this.normalizeUnit(p.unit, ["Umdrehungen", "Grad", "Sekunden"], "Umdrehungen");
+        p.val = Number.isFinite(Number(p.val)) ? Number(p.val) : 1;
+      } else if (type === "motor_goto_pos") {
+        p.port = this.normalizePort(p.port, "A", true);
+        p.pos = Number.isFinite(Number(p.pos)) ? Number(p.pos) : 0;
+        const pathOpts = ["auf kürzestem Wege", "im Uhrzeigersinn", "gegen den Uhrzeigersinn"];
+        if (!pathOpts.includes(p.path)) {
+          const s = String(p.path || "").toLowerCase();
+          p.path = s.includes("gegen") || s.includes("ccw") ? "gegen den Uhrzeigersinn" : (s.includes("uhr") || s.includes("cw") ? "im Uhrzeigersinn" : "auf kürzestem Wege");
+        }
+      } else if (type === "motor_start" || type === "motor_stop") {
+        p.port = this.normalizePort(p.port, "A", true);
+        if (type === "motor_start") p.dir = this.normalizeRotDir(p.dir);
+      } else if (type === "motor_pos_val" || type === "motor_speed_val") {
+        p.port = this.normalizePort(p.port, "A", false);
+      } else if (type === "light_show_sec" || type === "light_on") {
+        p.icon = this.normalizeIcon(p.icon);
+        if (type === "light_show_sec") p.sec = Math.max(0.1, Number.isFinite(Number(p.sec)) ? Number(p.sec) : 2);
+      } else if (type === "light_write") {
+        p.text = String(p.text ?? "Hallo");
+      } else if (type === "light_brightness") {
+        p.pct = Math.max(0, Math.min(100, Number.isFinite(Number(p.pct)) ? Number(p.pct) : 75));
+      } else if (type === "light_pixel") {
+        p.x = Math.max(1, Math.min(5, Math.round(Number(p.x) || 1)));
+        p.y = Math.max(1, Math.min(5, Math.round(Number(p.y) || 1)));
+        p.pct = Math.max(0, Math.min(100, Math.round(Number(p.pct) ?? 100)));
+      } else if (type === "light_rotate") {
+        p.dir = this.normalizeRotDir(p.dir);
+      } else if (type === "light_orientation") {
+        const opts = ["richtig herum", "links", "rechts", "auf dem Kopf"];
+        if (!opts.includes(p.orient)) p.orient = "richtig herum";
+      } else if (type === "light_button") {
+        p.color = this.normalizeColor(p.color, "Grün", true);
+      } else if (type === "light_distance") {
+        p.port = this.normalizePort(p.port, "E", false);
+        const s = String(p.level || "100 %").toLowerCase();
+        p.level = s.includes("aus") || s === "0" ? "aus" : (s.includes("50") ? "50 %" : "100 %");
+      } else if (type === "sound_play_until" || type === "sound_start") {
+        p.sound = this.normalizeSound(p.sound);
+      } else if (type === "sound_beep" || type === "sound_beep_start") {
+        p.note = Math.max(36, Math.min(96, Math.round(Number(p.note) || 60)));
+        if (type === "sound_beep") p.sec = Math.max(0.05, Number.isFinite(Number(p.sec)) ? Number(p.sec) : 0.3);
+      } else if (type === "sound_vol_set" || type === "sound_vol_change") {
+        p.val = Number.isFinite(Number(p.val)) ? Number(p.val) : (type === "sound_vol_set" ? 100 : -10);
+      } else if (type === "wait_sec" || type === "when_timer") {
+        p.sec = Math.max(0.05, Number.isFinite(Number(p.sec)) ? Number(p.sec) : 1);
+      } else if (type === "repeat_n") {
+        p.times = Math.max(1, Math.min(100, Math.round(Number(p.times) || 4)));
+      } else if (type === "when_color" || type === "sensor_color_is") {
+        p.port = this.normalizePort(p.port, "C", false);
+        p.color = this.normalizeColor(p.color, "Rot", false);
+      } else if (type === "when_pressed" || type === "sensor_force_is") {
+        p.port = this.normalizePort(p.port, "D", false);
+        const s = String(p.state || "").toLowerCase();
+        p.state = s.includes("los") || s.includes("releas") ? "losgelassen" : (s.includes("hart") || s.includes("hard") ? "hart gedrückt" : "gedrückt");
+      } else if (type === "when_closer" || type === "sensor_dist_cmp") {
+        p.port = this.normalizePort(p.port, "E", false);
+        const s = String(p.cmp || "").toLowerCase();
+        p.cmp = s.includes("weiter") || s.includes("far") || s === ">" ? "weiter weg als" : "näher als";
+        p.unit = this.normalizeUnit(p.unit, ["cm", "%"], "cm");
+        if (type === "when_closer") p.dist = Number.isFinite(Number(p.dist)) ? Number(p.dist) : 15;
+        else p.val = Number.isFinite(Number(p.val)) ? Number(p.val) : 15;
+      } else if (type === "when_hub_btn" || type === "sensor_btn_is") {
+        p.btn = String(p.btn || "").toLowerCase().includes("recht") || String(p.btn || "").toLowerCase() === "right" ? "rechte" : "linke";
+        p.act = String(p.act || "").toLowerCase().includes("los") || String(p.act || "").toLowerCase().includes("releas") ? "losgelassen" : "gedrückt";
+      } else if (type === "when_gesture" || type === "sensor_gesture_is") {
+        const s = String(p.gesture || "").toLowerCase();
+        p.gesture = s.includes("tipp") || s.includes("tap") ? "angetippt" : (s.includes("fäll") || s.includes("fall") ? "fällt" : "geschüttelt");
+      } else if (type === "when_msg" || type === "broadcast" || type === "broadcast_wait") {
+        const opts = ["Nachricht1", "Nachricht2", "Start", "Stopp"];
+        if (!opts.includes(p.msg)) p.msg = "Nachricht1";
+      } else if (type === "stop_all") {
+        p.target = String(p.target || "").toLowerCase().includes("skript") ? "dieses Skript" : "alles";
+      } else if (type === "var_set" || type === "var_change" || type === "var_get") {
+        p.name = String(p.name || "Zähler").trim() || "Zähler";
+        if (type !== "var_get") p.val = Number.isFinite(Number(p.val)) ? Number(p.val) : (type === "var_change" ? 1 : 0);
+      } else if (type === "sensor_refl_cmp") {
+        p.port = this.normalizePort(p.port, "C", false);
+        p.op = ["<", "=", ">"].includes(p.op) ? p.op : "<";
+        p.val = Number.isFinite(Number(p.val)) ? Number(p.val) : 50;
+      } else if (type === "sensor_color_val" || type === "sensor_refl_val" || type === "sensor_force_val" || type === "sensor_dist_val") {
+        p.port = this.normalizePort(p.port, type.includes("dist") ? "E" : (type.includes("force") ? "D" : "C"), false);
+      }
+      return p;
+    },
+
+    materializeSpec(spec) {
+      if (!spec || typeof spec !== "object") throw new Error("Ungültiges Programmformat.");
+      const rawStacks = Array.isArray(spec.stacks) ? spec.stacks : [];
+      if (!rawStacks.length) throw new Error("Die KI hat keinen Block-Stapel erzeugt.");
+
+      const newBlocks = [];
+      const referencedVars = new Set(Array.isArray(spec.variables) ? spec.variables.filter(v => typeof v === "string" && v.trim()) : []);
+      const stackRoots = [];
+
+      const createInlineNode = (raw) => {
+        if (!raw || typeof raw !== "object") return null;
+        const type = this.normalizeType(raw.type);
+        if (!type) return null;
+        const def = BLOCK_DEFS[type];
+        if (def.shape !== "reporter" && def.shape !== "bool") return null;
+        const params = this.normalizeParams(type, raw.params);
+        if ((type === "var_get") && params.name) referencedVars.add(params.name);
+        const inputs = {};
+        if (raw.inputs && typeof raw.inputs === "object") {
+          Object.entries(raw.inputs).forEach(([k, v]) => {
+            const child = createInlineNode(v);
+            if (child) inputs[k] = child.id;
+          });
+        }
+        const blk = { id: uid("ai_"), type, cat: def.cat, x: 0, y: 0, params, inputs, nextId: null, childId: null, elseId: null };
+        newBlocks.push(blk);
+        return blk;
+      };
+
+      const createChainNodes = (rawList) => {
+        if (!Array.isArray(rawList) || !rawList.length) return null;
+        const created = [];
+        for (const raw of rawList) {
+          if (!raw || typeof raw !== "object") continue;
+          const type = this.normalizeType(raw.type);
+          if (!type) continue;
+          const def = BLOCK_DEFS[type];
+          if (def.shape === "hat" || def.shape === "reporter" || def.shape === "bool") continue;
+          const params = this.normalizeParams(type, raw.params);
+          if ((type === "var_set" || type === "var_change") && params.name) referencedVars.add(params.name);
+          const inputs = {};
+          if (raw.inputs && typeof raw.inputs === "object") {
+            Object.entries(raw.inputs).forEach(([k, v]) => {
+              const child = createInlineNode(v);
+              if (child) inputs[k] = child.id;
+            });
+          }
+          const blk = { id: uid("ai_"), type, cat: def.cat, x: 0, y: 0, params, inputs, nextId: null, childId: null, elseId: null };
+          newBlocks.push(blk);
+          if (def.shape === "c-block" || def.shape === "c-else-block") {
+            const innerHead = createChainNodes(raw.children || raw.body);
+            if (innerHead) blk.childId = innerHead.id;
+          }
+          if (def.shape === "c-else-block") {
+            const elseHead = createChainNodes(raw.elseChildren || raw.elseBody);
+            if (elseHead) blk.elseId = elseHead.id;
+          }
+          created.push(blk);
+          if (def.isCap || def.shape === "cap") break;
+        }
+        for (let i = 0; i < created.length - 1; i++) {
+          created[i].nextId = created[i + 1].id;
+        }
+        return created[0] || null;
+      };
+
+      rawStacks.forEach((st) => {
+        if (!st || typeof st !== "object") return;
+        let hatType = this.normalizeType(st.hat?.type) || "when_start";
+        if (BLOCK_DEFS[hatType]?.shape !== "hat") hatType = "when_start";
+        const hatDef = BLOCK_DEFS[hatType];
+        const hatParams = this.normalizeParams(hatType, st.hat?.params);
+        const hatInputs = {};
+        if (st.hat?.inputs && typeof st.hat.inputs === "object") {
+          Object.entries(st.hat.inputs).forEach(([k, v]) => {
+            const child = createInlineNode(v);
+            if (child) hatInputs[k] = child.id;
+          });
+        }
+        const firstBody = createChainNodes(st.blocks || st.children || []);
+        if (!firstBody) return;
+        const hatBlk = {
+          id: uid("ai_"), type: hatType, cat: hatDef.cat, x: 90, y: 44,
+          params: hatParams, inputs: hatInputs, nextId: firstBody.id, childId: null, elseId: null
+        };
+        newBlocks.push(hatBlk);
+        stackRoots.push(hatBlk);
+      });
+
+      if (!stackRoots.length) {
+        throw new Error("Es konnten keine gültigen Aktionsblöcke erkannt werden – formuliere deinen Wunsch bitte etwas konkreter.");
+      }
+
+      return {
+        summary: String(spec.summary || "Programm aus deiner Beschreibung erstellt.").trim(),
+        variables: Array.from(referencedVars),
+        blocks: newBlocks,
+        stackRoots
+      };
+    },
+
+    // --- Robuster deutscher Offline-Parser (funktioniert auch komplett ohne Internet!) ---
+    parseOfflinePrompt(rawText) {
+      const text = String(rawText || "").trim();
+      const lower = text.toLowerCase();
+      const defaultDistPort = Object.entries(SpikeBLE.ports).find(([, v]) => v?.type === "Abstand")?.[0] || "E";
+      const defaultColorPort = Object.entries(SpikeBLE.ports).find(([, v]) => v?.type === "Farbe")?.[0] || "C";
+      const defaultForcePort = Object.entries(SpikeBLE.ports).find(([, v]) => v?.type === "Kraft")?.[0] || "D";
+
+      const parseNum = (s, fallback) => {
+        const m = String(s).replace(",", ".").match(/-?\d+(?:\.\d+)?/);
+        return m ? Number(m[0]) : fallback;
+      };
+      const parsePortFrom = (s, fb) => {
+        const m = String(s).match(/(?:port|anschluss|motor)\s*([a-f])(?:\s*\+\s*([a-f]))?/i);
+        if (m) return m[2] ? `${m[1].toUpperCase()}+${m[2].toUpperCase()}` : m[1].toUpperCase();
+        return fb;
+      };
+
+      const parseClause = (clause) => {
+        const c = clause.trim();
+        const lc = c.toLowerCase();
+        if (!lc) return [];
+        const out = [];
+
+        // Quadrat-Abkürzung
+        if (lc.includes("quadrat")) {
+          const dist = parseNum(lc.match(/(\d+(?:[.,]\d+)?)\s*cm/)?.[1], 25);
+          out.push({
+            type: "repeat_n", params: { times: 4 },
+            children: [
+              { type: "move_for", params: { dir: "↑", val: dist, unit: "cm" } },
+              { type: "move_for", params: { dir: "→", val: 90, unit: "Grad" } }
+            ]
+          });
+          return out;
+        }
+        // Dreieck-Abkürzung
+        if (lc.includes("dreieck")) {
+          const dist = parseNum(lc.match(/(\d+(?:[.,]\d+)?)\s*cm/)?.[1], 25);
+          out.push({
+            type: "repeat_n", params: { times: 3 },
+            children: [
+              { type: "move_for", params: { dir: "↑", val: dist, unit: "cm" } },
+              { type: "move_for", params: { dir: "→", val: 120, unit: "Grad" } }
+            ]
+          });
+          return out;
+        }
+        // Geschwindigkeit / Tempo
+        if (lc.includes("geschwindigkeit") || lc.includes("tempo") || lc.includes("langsam") || lc.includes("schnell")) {
+          const spd = lc.match(/\d+/) ? parseNum(lc, 50) : (lc.includes("langsam") ? 30 : 80);
+          if (lc.includes("motor")) {
+            out.push({ type: "motor_speed", params: { port: parsePortFrom(c, "A"), speed: spd } });
+          } else {
+            out.push({ type: "move_speed", params: { speed: spd } });
+          }
+          if (!lc.includes("fahr") && !lc.includes("beweg") && !lc.includes("dreh")) return out;
+        }
+        // Warte bis Sensor
+        if (lc.includes("warte bis")) {
+          if (lc.includes("abstand") || lc.includes("hindernis") || lc.includes("näher") || lc.includes("naeher") || lc.includes("wand")) {
+            out.push({
+              type: "wait_until",
+              inputs: { cond: { type: "sensor_dist_cmp", params: { port: parsePortFrom(c, defaultDistPort), cmp: lc.includes("weiter") ? "weiter weg als" : "näher als", val: parseNum(lc, 15), unit: "cm" } } }
+            });
+            return out;
+          }
+          if (lc.includes("farbe") || /rot|grün|gruen|blau|gelb|schwarz|weiß|weiss/.test(lc)) {
+            out.push({
+              type: "wait_until",
+              inputs: { cond: { type: "sensor_color_is", params: { port: parsePortFrom(c, defaultColorPort), color: this.normalizeColor(lc, "Rot", false) } } }
+            });
+            return out;
+          }
+          if (lc.includes("gedrückt") || lc.includes("gedrueckt") || lc.includes("kraft") || lc.includes("taste")) {
+            out.push({
+              type: "wait_until",
+              inputs: { cond: { type: "sensor_force_is", params: { port: parsePortFrom(c, defaultForcePort), state: "gedrückt" } } }
+            });
+            return out;
+          }
+        }
+        // Warte X Sekunden
+        if (lc.includes("warte") || lc.includes("pause")) {
+          out.push({ type: "wait_sec", params: { sec: parseNum(lc, 1) } });
+          return out;
+        }
+        // Halte an / Stopp
+        if (lc.includes("halte an") || lc.includes("anhalten") || lc.includes("stoppe bewegung") || lc === "stopp" || lc === "stop") {
+          out.push({ type: "move_stop", params: {} });
+          return out;
+        }
+        if (lc.includes("stoppe motor")) {
+          out.push({ type: "motor_stop", params: { port: parsePortFrom(c, "A") } });
+          return out;
+        }
+        if (lc.includes("stoppe alles")) {
+          out.push({ type: "stop_all", params: { target: "alles" } });
+          return out;
+        }
+        // Einzelmotor
+        if (lc.includes("motor") && !lc.includes("bewegungsmotor")) {
+          const pt = parsePortFrom(c, "A");
+          const dir = (lc.includes("gegen") || lc.includes("links") || lc.includes("zurück") || lc.includes("zurueck")) ? "↺" : "↻";
+          if (lc.includes("starte")) {
+            out.push({ type: "motor_start", params: { port: pt, dir } });
+          } else {
+            const unit = lc.includes("sek") ? "Sekunden" : (lc.includes("grad") || lc.includes("°") ? "Grad" : "Umdrehungen");
+            out.push({ type: "motor_run_for", params: { port: pt, dir, val: parseNum(lc, unit === "Grad" ? 90 : 1), unit } });
+          }
+          return out;
+        }
+        // Bewegung (Fahren / Drehen)
+        if (lc.includes("fahr") || lc.includes("beweg") || lc.includes("dreh") || lc.includes("vorwärts") || lc.includes("vorwaerts") || lc.includes("rückwärts") || lc.includes("rueckwaerts")) {
+          const dir = (lc.includes("rück") || lc.includes("rueck") || lc.includes("zurück") || lc.includes("zurueck")) ? "↓"
+            : (lc.includes("links") ? "←" : (lc.includes("rechts") ? "→" : "↑"));
+          if (lc.includes("starte")) {
+            out.push({ type: "move_start", params: { dir } });
+          } else {
+            const hasNum = /\d/.test(lc);
+            const unit = lc.includes("sek") ? "Sekunden"
+              : (lc.includes("grad") || lc.includes("°") ? "Grad"
+                : (lc.includes("umdreh") ? "Umdrehungen"
+                  : (lc.includes("cm") ? "cm" : ((dir === "←" || dir === "→") ? "Grad" : "cm"))));
+            const val = hasNum ? parseNum(lc, 10) : (unit === "Grad" ? 90 : (unit === "Sekunden" ? 2 : (unit === "Umdrehungen" ? 1 : 20)));
+            out.push({ type: "move_for", params: { dir, val, unit } });
+          }
+          return out;
+        }
+        // Licht: Einschalttaste
+        if (lc.includes("taste") && /rot|grün|gruen|blau|gelb|violett|lila|weiß|weiss/.test(lc)) {
+          out.push({ type: "light_button", params: { color: this.normalizeColor(lc, "Grün", true) } });
+          return out;
+        }
+        // Licht: Schreiben
+        if (lc.includes("schreib")) {
+          const q = c.match(/[„"']([^„"']+)[“"']/);
+          const txt = q ? q[1] : c.replace(/.*schreib\w*\s*/i, "").trim() || "Hallo";
+          out.push({ type: "light_write", params: { text: txt.slice(0, 24) } });
+          return out;
+        }
+        // Licht: Aus
+        if (lc.includes("pixel aus") || lc.includes("licht aus") || lc.includes("matrix aus")) {
+          out.push({ type: "light_off", params: {} });
+          return out;
+        }
+        // Licht: Symbol
+        if (lc.includes("zeig") || lc.includes("herz") || lc.includes("smil") || lc.includes("gesicht") || lc.includes("stern") || lc.includes("kreuz") || lc.includes("haken")) {
+          const icon = this.normalizeIcon(lc);
+          if (lc.includes("sek")) {
+            out.push({ type: "light_show_sec", params: { icon, sec: parseNum(lc, 2) } });
+          } else {
+            out.push({ type: "light_on", params: { icon } });
+          }
+          return out;
+        }
+        // Klang: Effekte & Piepton
+        if (lc.includes("piep") || lc.includes("ton") || lc.includes("beep")) {
+          const secMatch = lc.match(/(\d+(?:[.,]\d+)?)\s*sek/);
+          out.push({ type: "sound_beep", params: { note: 60, sec: secMatch ? parseNum(secMatch[1], 0.3) : 0.3 } });
+          return out;
+        }
+        if (lc.includes("spiel") || lc.includes("klang") || lc.includes("sound") || SOUND_NAMES.some(n => lc.includes(n.toLowerCase()))) {
+          out.push({ type: "sound_play_until", params: { sound: this.normalizeSound(lc) } });
+          return out;
+        }
+        return out;
+      };
+
+      // Prüfe auf Ereignis-Hut am Anfang („Wenn Farbe Rot, ...“)
+      let hat = { type: "when_start", params: {} };
+      let bodyText = text;
+      const evColor = lower.match(/^wenn\s+(?:der\s+)?(?:farbsensor\s+)?(?:an\s+port\s+([a-f])\s+)?(?:farbe\s+)?(rot|blau|grün|gruen|gelb|schwarz|weiß|weiss)\b[^,.:;]*/i);
+      const evDist = lower.match(/^wenn\s+(?:der\s+)?(?:abstand|hindernis)[^,.:;]*?(?:näher|naeher|kleiner|<)\s*(?:als\s*)?(\d+)/i);
+      const evShake = lower.match(/^wenn\s+(?:der\s+)?(?:hub\s+)?geschüttelt/i);
+      if (evColor) {
+        hat = { type: "when_color", params: { port: (evColor[1] || defaultColorPort).toUpperCase(), color: this.normalizeColor(evColor[2], "Rot") } };
+        bodyText = text.slice(evColor[0].length);
+      } else if (evDist) {
+        hat = { type: "when_closer", params: { port: parsePortFrom(evDist[0], defaultDistPort), cmp: "näher als", dist: Number(evDist[1]) || 15, unit: "cm" } };
+        bodyText = text.slice(evDist[0].length);
+      } else if (evShake) {
+        hat = { type: "when_gesture", params: { gesture: "geschüttelt" } };
+        bodyText = text.slice(evShake[0].length);
+      }
+
+      // Prüfe auf äußere Wiederholung („wiederhole 4 mal: ...“ / „immer ...“)
+      let repeatTimes = null;
+      let isForever = false;
+      const repM = bodyText.match(/(?:wiederhole\s+)?(\d+)\s*(?:-|\s)?(?:mal|x)\b[:,-]?\s*/i);
+      if (repM && !lower.includes("quadrat") && !lower.includes("dreieck")) {
+        repeatTimes = Math.max(1, Math.min(50, Number(repM[1])));
+        bodyText = bodyText.replace(repM[0], "");
+      } else if (/\b(immer|fortlaufend|endlos|dauerhaft)\b/i.test(bodyText)) {
+        isForever = true;
+        bodyText = bodyText.replace(/\b(immer|fortlaufend|endlos|dauerhaft)\b/i, "");
+      }
+
+      const rawClauses = bodyText
+        .split(/(?:\s*,\s*|\s+und\s+dann\s+|\s+danach\s+|\s+anschließend\s+|\s+dann\s+|\s+und\s+|;|\n|\.\s+)/i)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      let bodyBlocks = [];
+      rawClauses.forEach(cl => { bodyBlocks.push(...parseClause(cl)); });
+
+      if (!bodyBlocks.length) {
+        bodyBlocks = [
+          { type: "move_for", params: { dir: "↑", val: 20, unit: "cm" } },
+          { type: "light_show_sec", params: { icon: "♥", sec: 1.5 } },
+          { type: "sound_beep", params: { note: 60, sec: 0.3 } }
+        ];
+      }
+
+      if (repeatTimes !== null) {
+        bodyBlocks = [{ type: "repeat_n", params: { times: repeatTimes }, children: bodyBlocks }];
+      } else if (isForever) {
+        bodyBlocks = [{ type: "forever", params: {}, children: bodyBlocks }];
+      }
+
+      return {
+        summary: `Offline-Übersetzung deiner Beschreibung in ${bodyBlocks.length} Block-Schritt(e). Du kannst jeden Block direkt auf der Arbeitsfläche anpassen.`,
+        variables: [],
+        stacks: [{ hat, blocks: bodyBlocks }]
+      };
+    },
+
+    collectSubtreeIds(blocks, rootId) {
+      const ids = new Set();
+      const visit = (id) => {
+        if (!id || ids.has(id)) return;
+        ids.add(id);
+        const b = blocks.find(x => x.id === id);
+        if (!b) return;
+        if (b.nextId) visit(b.nextId);
+        if (b.childId) visit(b.childId);
+        if (b.elseId) visit(b.elseId);
+        if (b.inputs) Object.values(b.inputs).forEach(visit);
+      };
+      visit(rootId);
+      return ids;
+    },
+
+    applyMaterializedToCanvas(mat, mode) {
+      if (!hasActiveProject()) {
+        HomeManager.createNewProject({ name: nextProjectName("KI-Projekt"), taskId: "", level: "words" });
+      }
+      const proj = currentProject();
+      pushUndo();
+
+      // Referenzierten Variablen anlegen (bestehende Werte erhalten)
+      mat.variables.forEach(v => {
+        if (!(v in proj.variables)) proj.variables[v] = 0;
+      });
+
+      const isAkku = proj.taskId === "task_akku" || this.hasAkkuProtectedStacks(proj.blocks);
+
+      if (mode === "append") {
+        // An bestehenden (linken) when_start-Stapel anhängen, zusätzliche Event-Hüte daneben setzen
+        const startHats = proj.blocks.filter(b => b.type === "when_start").sort((a, b) => (a.x || 0) - (b.x || 0));
+        let targetStart = startHats.find(h => !this.isAkkuMonitorStack(proj.blocks, h.id)) || startHats[0];
+
+        const maxX = proj.blocks.reduce((mx, b) => Math.max(mx, b.x || 0), 90);
+        let extraX = maxX + 320;
+
+        mat.stackRoots.forEach((root) => {
+          const subIds = this.collectSubtreeIds(mat.blocks, root.id);
+          const subBlocks = mat.blocks.filter(b => subIds.has(b.id));
+          if (root.type === "when_start" && targetStart) {
+            // Hänge Body-Kette ans Ende von targetStart an (ohne doppelten Start-Hut)
+            const bodyBlocks = subBlocks.filter(b => b.id !== root.id);
+            proj.blocks.push(...bodyBlocks);
+            if (root.nextId) {
+              let tail = targetStart;
+              const seen = new Set();
+              while (tail.nextId && !seen.has(tail.nextId)) {
+                seen.add(tail.nextId);
+                const nxt = proj.blocks.find(x => x.id === tail.nextId);
+                if (!nxt) break;
+                tail = nxt;
+              }
+              if (!isCapBlock(tail)) {
+                tail.nextId = root.nextId;
+              } else {
+                // Falls alter Stapel auf Cap (forever/stop_all) endet, daneben als neuen Stapel setzen
+                root.x = extraX;
+                root.y = 44;
+                extraX += 320;
+                proj.blocks.push(root);
+              }
+            }
+          } else {
+            root.x = extraX;
+            root.y = 44;
+            extraX += 320;
+            proj.blocks.push(...subBlocks);
+          }
+        });
+      } else if (isAkku) {
+        // AKKU-SCHUTZ: Behalte die 2 Akku-Monitor-Stapel, ersetze NUR den freien linken Schüler-Startblock!
+        const startHats = proj.blocks.filter(b => b.type === "when_start").sort((a, b) => (a.x || 0) - (b.x || 0));
+        const akkuRootIds = new Set(startHats.filter(h => this.isAkkuMonitorStack(proj.blocks, h.id)).map(h => h.id));
+        const keepIds = new Set();
+        akkuRootIds.forEach(rid => {
+          this.collectSubtreeIds(proj.blocks, rid).forEach(id => keepIds.add(id));
+        });
+        proj.blocks = proj.blocks.filter(b => keepIds.has(b.id));
+
+        let nextY = 36;
+        mat.stackRoots.forEach((root, idx) => {
+          root.x = 40;
+          root.y = idx === 0 ? 36 : nextY;
+          nextY += 280;
+        });
+        proj.blocks.push(...mat.blocks);
+      } else {
+        // Normales Projekt: Arbeitsfläche sauber neu bestücken
+        let curX = 90;
+        mat.stackRoots.forEach((root) => {
+          root.x = curX;
+          root.y = 44;
+          curX += 340;
+        });
+        proj.blocks = [...mat.blocks];
+      }
+
+      updateVariablesUI();
+      renderPalette();
+      renderCanvas();
+      centerOnStartBlock();
+      scheduleSave();
+    },
+
+    isAkkuMonitorStack(blocks, hatId) {
+      const subIds = this.collectSubtreeIds(blocks, hatId);
+      for (const id of subIds) {
+        const b = blocks.find(x => x.id === id);
+        if (b && (b.type === "var_set" && (b.params?.name === "verbraucht" || b.params?.name === "angezeigt"))) {
+          return true;
+        }
+      }
+      return false;
+    },
+
+    renderResultCard(mat, providerLabel) {
+      const card = document.getElementById("builder-result-card");
+      const meta = document.getElementById("builder-result-meta");
+      const sum = document.getElementById("builder-result-summary");
+      const stepsEl = document.getElementById("builder-result-steps");
+      if (!card || !stepsEl) return;
+
+      meta.textContent = `${providerLabel} • ${mat.blocks.length} Blöcke`;
+      sum.textContent = mat.summary;
+
+      const catColor = (catId) => (CATEGORIES.find(c => c.id === catId)?.color || "#64748b");
+      const rows = [];
+      const walk = (id, depth = 0) => {
+        let cur = id;
+        const seen = new Set();
+        while (cur && !seen.has(cur)) {
+          seen.add(cur);
+          const b = mat.blocks.find(x => x.id === cur);
+          if (!b) break;
+          rows.push({
+            color: catColor(b.cat),
+            depth,
+            text: AICoach.describeBlockPlain(b, mat.blocks)
+          });
+          if (b.childId) walk(b.childId, depth + 1);
+          if (b.elseId) {
+            rows.push({ color: "#FFAB19", depth, text: "sonst:" });
+            walk(b.elseId, depth + 1);
+          }
+          cur = b.nextId;
+        }
+      };
+      mat.stackRoots.forEach(r => walk(r.id, 0));
+
+      stepsEl.innerHTML = rows.map(r => `
+        <div class="flex items-start gap-1.5 leading-snug" style="padding-left:${r.depth * 12}px;">
+          <span class="w-2.5 h-2.5 rounded-full shrink-0 mt-0.5" style="background:${r.color};"></span>
+          <span class="text-slate-700">${esc(r.text)}</span>
+        </div>
+      `).join("");
+
+      card.classList.remove("hidden");
+    },
+
+    renderHistory() {
+      const wrap = document.getElementById("builder-history-wrap");
+      const list = document.getElementById("builder-history-list");
+      if (!wrap || !list) return;
+      if (!this.history.length) {
+        wrap.classList.add("hidden");
+        return;
+      }
+      wrap.classList.remove("hidden");
+      list.innerHTML = this.history.slice(0, 5).map((item, idx) => `
+        <button type="button" data-bhist="${idx}" class="text-left px-2 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 text-[11px] text-slate-600 truncate transition" title="${esc(item.prompt)}">
+          ${item.voice ? "🎤 " : "✏️ "}${esc(item.prompt)}
+        </button>
+      `).join("");
+    },
+
+    async generateFromPrompt(promptText) {
+      const prompt = String(promptText || "").trim();
+      if (!prompt || this.busy) return;
+
+      this.busy = true;
+      const btn = document.getElementById("btn-builder-generate");
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<span class="animate-pulse">⏳ KI baut dein Blockprogramm…</span>`;
+      }
+      this.setStatus("Übersetze deine Beschreibung in LEGO SPIKE Blöcke…", "info");
+
+      const usedVoice = this.usedVoiceForCurrentPrompt;
+      this.usedVoiceForCurrentPrompt = false;
+      const existingCount = hasActiveProject() ? currentProject().blocks.length : 0;
+
+      logResearch("ai_program_generate_request", {
+        prompt,
+        mode: this.mode,
+        usedVoice,
+        existingBlockCount: existingCount,
+        taskId: AICoach.activeTaskId || ""
+      });
+
+      try {
+        let spec = null;
+        let providerLabel = "⚡ Offline-Parser";
+
+        if (AICoach.isExternalActive()) {
+          const wsSummary = hasActiveProject() ? AICoach.buildWorkspaceSummary() : "";
+          const userMsg = [
+            `Wunsch in einfacher Sprache:\n"""\n${prompt}\n"""`,
+            wsSummary ? `\nAktuelle Arbeitsfläche (als Kontext):\n${wsSummary}` : "",
+            `\nGib NUR das JSON-Objekt mit summary, variables und stacks zurück.`
+          ].filter(Boolean).join("\n");
+
+          try {
+            const rawReply = await AICoach.callProvider(
+              AICoach.config,
+              [{ role: "user", text: userMsg }],
+              this.buildGeneratorSystemPrompt(),
+              45000,
+              { temperature: 0.15, maxTokens: 2200 }
+            );
+            spec = this.extractJsonObject(rawReply);
+            providerLabel = AICoach.config.provider === "proxy" ? "✨ KI-Bauer" : `✨ ${AICoach.config.model || AICoach.config.provider}`;
+          } catch (apiErr) {
+            this.setStatus(`KI-Server nicht erreichbar (${apiErr.message}) – nutze lokalen Offline-Parser.`, "warn");
+            spec = this.parseOfflinePrompt(prompt);
+            providerLabel = "⚡ Offline-Fallback";
+          }
+        } else {
+          spec = this.parseOfflinePrompt(prompt);
+          providerLabel = "⚡ Offline-Parser";
+        }
+
+        const mat = this.materializeSpec(spec);
+        this.applyMaterializedToCanvas(mat, this.mode);
+        this.renderResultCard(mat, providerLabel);
+        this.setStatus("", "info");
+
+        this.history.unshift({ prompt, voice: usedVoice, ts: new Date().toISOString() });
+        if (this.history.length > 8) this.history.pop();
+        this.renderHistory();
+
+        logResearch("ai_program_generate_success", {
+          prompt,
+          mode: this.mode,
+          usedVoice,
+          provider: providerLabel,
+          summary: mat.summary,
+          generatedBlockCount: mat.blocks.length,
+          blockTypes: mat.blocks.map(b => b.type),
+          variablesCreated: mat.variables
+        });
+
+        const hasAkku = currentProject().taskId === "task_akku" || this.hasAkkuProtectedStacks();
+        showToast(
+          hasAkku
+            ? `✨ ${mat.blocks.length} Blöcke am Startblock eingesetzt (Akku-Code geschützt)!`
+            : `✨ ${mat.blocks.length} SPIKE-Blöcke aus Sprache erstellt!`,
+          "ok"
+        );
+      } catch (err) {
+        logResearch("ai_program_generate_error", { prompt, error: err.message });
+        this.setStatus(`Konnte Programm nicht erzeugen: ${err.message}`, "error");
+        showToast("Programm-Erzeugung fehlgeschlagen", "warn");
+      } finally {
+        this.busy = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = `<span>✨ Programm aus Sprache erzeugen</span>`;
+        }
+      }
+    },
+
+    toggleVoice() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast("Spracheingabe wird von diesem Browser nicht unterstützt (bitte Chrome nutzen).", "warn");
+        return;
+      }
+      const btn = document.getElementById("btn-builder-voice");
+      const lbl = document.getElementById("builder-voice-label");
+      const icon = document.getElementById("builder-voice-icon");
+
+      if (this.isListening && this.recognition) {
+        this.recognition.stop();
+        return;
+      }
+
+      const rec = new SR();
+      rec.lang = "de-DE";
+      rec.interimResults = true;
+      rec.continuous = false;
+      this.recognition = rec;
+      const inp = document.getElementById("builder-prompt-input");
+      const baseText = (inp?.value || "").trim();
+
+      rec.onstart = () => {
+        this.isListening = true;
+        if (btn) btn.className = "px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10.5px] font-bold flex items-center gap-1 animate-pulse transition";
+        if (icon) icon.textContent = "⏹";
+        if (lbl) lbl.textContent = "Höre zu…";
+        logResearch("ai_program_voice_start");
+      };
+      rec.onresult = (ev) => {
+        let transcript = "";
+        for (let i = 0; i < ev.results.length; i++) {
+          transcript += ev.results[i][0].transcript;
+        }
+        if (inp) {
+          inp.value = baseText ? `${baseText} ${transcript.trim()}` : transcript.trim();
+        }
+        this.usedVoiceForCurrentPrompt = true;
+      };
+      rec.onerror = (ev) => {
+        if (ev.error !== "no-speech" && ev.error !== "aborted") {
+          showToast(`Mikrofon-Hinweis: ${ev.error}`, "warn");
+        }
+      };
+      rec.onend = () => {
+        this.isListening = false;
+        this.recognition = null;
+        if (btn) btn.className = "px-2 py-0.5 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-700 text-[10.5px] font-bold flex items-center gap-1 transition";
+        if (icon) icon.textContent = "🎤";
+        if (lbl) lbl.textContent = "Einsprechen";
+      };
+      try {
+        rec.start();
+      } catch (e) {
+        showToast("Mikrofon konnte nicht gestartet werden.", "warn");
+      }
+    },
+
+    setupUI() {
+      const form = document.getElementById("builder-form");
+      const inp = document.getElementById("builder-prompt-input");
+      if (form && inp) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          this.generateFromPrompt(inp.value);
+        });
+        inp.addEventListener("keydown", (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+            e.preventDefault();
+            this.generateFromPrompt(inp.value);
+          }
+        });
+      }
+
+      document.querySelectorAll(".builder-mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => this.setMode(btn.dataset.bmode));
+      });
+
+      document.querySelectorAll(".builder-example-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (inp) {
+            inp.value = btn.dataset.prompt || "";
+            inp.focus();
+          }
+        });
+      });
+
+      document.getElementById("btn-builder-voice")?.addEventListener("click", () => this.toggleVoice());
+      document.getElementById("btn-builder-run")?.addEventListener("click", () => runProgram());
+      document.getElementById("btn-builder-undo")?.addEventListener("click", () => {
+        document.getElementById("btn-undo")?.click();
+        logResearch("ai_program_undo");
+        showToast("Letzte KI-Änderung rückgängig gemacht ↩️", "info");
+      });
+
+      document.getElementById("builder-history-list")?.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-bhist]");
+        if (!b || !inp) return;
+        const item = this.history[Number(b.dataset.bhist)];
+        if (item) {
+          inp.value = item.prompt;
+          inp.focus();
+        }
       });
     }
   };
@@ -9076,6 +10317,7 @@ Regeln:
   window.addEventListener("load", () => {
     restoreFromStorage();
     AICoach.init();
+    AIProgramBuilder.init();
     renderTabs();
     renderPalette();
     renderCanvas();
