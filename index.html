@@ -10045,7 +10045,7 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
         let providerLabel = "⚡ Offline-Parser";
 
         if (AICoach.isExternalActive()) {
-          const wsSummary = hasActiveProject() ? AICoach.buildWorkspaceSummary() : "";
+          const wsSummary = hasActiveProject() ? AICoach.buildWorkspaceContextForAI() : "";
           const userMsg = [
             `Wunsch in einfacher Sprache:\n"""\n${prompt}\n"""`,
             wsSummary ? `\nAktuelle Arbeitsfläche (als Kontext):\n${wsSummary}` : "",
