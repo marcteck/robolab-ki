@@ -939,9 +939,12 @@
 
         <!-- Unterer weißer Bereich: Zuletzt verwendete Projekte (genau wie im SPIKE-Screenshot!) -->
         <div class="px-10 py-8 md:px-14 flex flex-col gap-4">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
             <h2 class="text-sm font-semibold text-slate-500">Zuletzt verwendete Projekte</h2>
-            <button id="btn-home-import-json" type="button" class="text-xs font-semibold text-[#006DB7] hover:underline">📂 Projekt aus JSON laden</button>
+            <div class="flex items-center gap-3">
+              <button id="btn-home-export-all" type="button" class="text-xs font-semibold text-slate-600 hover:text-[#006DB7] hover:underline">💾 Alle Projekte sichern (JSON)</button>
+              <button id="btn-home-import-json" type="button" class="text-xs font-semibold text-[#006DB7] hover:underline">📂 Projekt / Backup laden (JSON)</button>
+            </div>
           </div>
 
           <div class="flex items-start gap-5 flex-wrap">
@@ -981,6 +984,7 @@
             <p class="text-xs text-slate-500 mt-0.5">Öffne ein gespeichertes Projekt zum Weiterarbeiten, benenne es um oder lösche es über das „×“.</p>
           </div>
           <div class="flex items-center gap-2">
+            <button id="btn-home-projects-export-all" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">💾 Alle sichern</button>
             <button id="btn-home-projects-import" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">📂 JSON laden</button>
             <button id="btn-home-projects-new" type="button" class="px-4 py-2 rounded-xl bg-[#3B8EEA] hover:brightness-105 text-white font-bold text-xs shadow-sm">+ Neues Projekt</button>
           </div>
@@ -1091,25 +1095,28 @@
       <div id="project-tabs" class="flex items-center gap-1 overflow-x-auto"></div>
       <button id="btn-new-tab" type="button" title="Neues leeres Projekt erstellen" class="w-6 h-6 rounded-md hover:bg-slate-100 text-slate-500 hover:text-slate-800 text-sm font-bold flex items-center justify-center shrink-0 transition">+</button>
 
-      <!-- Dezente rahmenlose SVG-Werkzeugleiste -->
-      <div class="hidden md:flex items-center gap-0.5 ml-1 border-l border-slate-200 pl-2 text-slate-500">
+      <!-- Immer sichtbare Werkzeugleiste (Undo/Redo, Projekt speichern/laden, Datenerhebung) -->
+      <div class="flex items-center gap-1 ml-1 border-l border-slate-200 pl-2 text-slate-600 shrink-0">
         <button id="btn-undo" type="button" title="Rückgängig (⌘Z)" class="p-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
         </button>
         <button id="btn-redo" type="button" title="Wiederherstellen (⇧⌘Z)" class="p-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
         </button>
-        <span class="w-px h-4 bg-slate-200 mx-1"></span>
-        <button id="btn-export-json" type="button" title="Projekt & Protokoll speichern (JSON)" class="p-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        <span class="w-px h-4 bg-slate-200 mx-0.5"></span>
+        <button id="btn-export-json" type="button" title="Aktuelles Projekt, Blöcke & Protokoll als JSON herunterladen" class="px-2 py-1 rounded-lg bg-slate-50 hover:bg-[#EFF6FF] hover:text-[#006DB7] border border-slate-200/80 text-[11.5px] font-semibold transition inline-flex items-center gap-1 whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="hidden lg:inline">Speichern</span>
         </button>
-        <button id="btn-import-json" type="button" title="Projekt laden (JSON)" class="p-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <button id="btn-import-json" type="button" title="Gespeichertes Projekt oder Backup (JSON) laden" class="px-2 py-1 rounded-lg bg-slate-50 hover:bg-[#EFF6FF] hover:text-[#006DB7] border border-slate-200/80 text-[11.5px] font-semibold transition inline-flex items-center gap-1 whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span class="hidden lg:inline">Laden</span>
         </button>
         <input id="file-import-json" type="file" accept=".json" class="hidden" />
-        <button id="btn-open-research" type="button" title="Datenerhebung & Sitzungsprotokoll" class="px-2 py-1.5 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition flex items-center gap-1.5">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          <span id="research-id-pill" class="hidden text-[10.5px] font-mono text-indigo-700 font-bold bg-indigo-100 px-1.5 py-0.5 rounded"></span>
+        <button id="btn-open-research" type="button" title="Datenerhebung, CSV/JSON/Python-Export & Sitzungsprotokoll" class="px-2 py-1 rounded-lg bg-indigo-50/70 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 text-[11.5px] font-semibold transition inline-flex items-center gap-1 whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span class="hidden lg:inline">Daten</span>
+          <span id="research-id-pill" class="hidden text-[10.5px] font-mono text-indigo-800 font-bold bg-white/90 px-1.5 py-0.5 rounded"></span>
         </button>
       </div>
     </div>
@@ -1212,9 +1219,12 @@
 
         <!-- Python-Ansicht (Stufe 3) -->
         <div id="python-view" class="hidden absolute inset-0 bg-slate-950 text-emerald-300 p-4 overflow-auto font-mono text-xs z-20">
-          <div class="flex items-center justify-between mb-2 pb-2 border-b border-slate-800">
+          <div class="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-slate-800">
             <span class="font-bold text-amber-400">Generierter LEGO SPIKE App 3 MicroPython-Code (async / runloop)</span>
-            <button id="btn-copy-python" type="button" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-white text-xs font-sans font-semibold">Code kopieren</button>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-download-python" type="button" class="px-2.5 py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-sans font-semibold">↓ .py herunterladen</button>
+              <button id="btn-copy-python" type="button" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-white text-xs font-sans font-semibold">Code kopieren</button>
+            </div>
           </div>
           <pre id="python-code-pre" class="whitespace-pre-wrap leading-relaxed"></pre>
         </div>
@@ -1664,8 +1674,13 @@
       </label>
       <div id="research-stats-grid" class="grid grid-cols-3 gap-2 text-center text-xs"></div>
       <div class="flex flex-wrap gap-2 pt-1">
-        <button id="btn-research-export-json" type="button" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow">💾 Datensatz (JSON)</button>
+        <button id="btn-research-export-json" type="button" class="flex-1 py-2 px-3 rounded-xl bg-[#006DB7] hover:bg-[#005996] text-white font-bold text-xs shadow">💾 Projekt & Log (JSON)</button>
         <button id="btn-research-export-csv" type="button" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow">📑 Prozessdaten (CSV)</button>
+        <button id="btn-research-export-py" type="button" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs shadow">🐍 Python (.py)</button>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="btn-research-export-all" type="button" class="flex-1 py-1.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-xs">📦 Alle Projekte sichern (JSON)</button>
+        <button id="btn-research-import-json" type="button" class="flex-1 py-1.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-xs">📂 Projekt / Backup laden</button>
       </div>
       <div class="flex items-center justify-between pt-2 border-t border-slate-100">
         <span class="text-[11px] text-slate-500">Sauberen Startzustand für nächste Erhebung herstellen:</span>
@@ -3543,8 +3558,8 @@
     "fällt": "motion_sensor.FALLING"
   };
 
-  function generatePythonCode() {
-    const proj = currentProject();
+  function generatePythonCode(projOverride = null) {
+    const proj = projOverride || currentProject();
     const blocks = proj.blocks || [];
     const varSet = new Set(Object.keys(proj.variables || {}));
     blocks.forEach(b => {
@@ -3553,7 +3568,7 @@
       }
     });
     const vars = Array.from(varSet);
-    if (typeof state !== "undefined") state.lastCompiledVarNames = vars;
+    if (!projOverride && typeof state !== "undefined") state.lastCompiledVarNames = vars;
     const hats = blocks.filter(b => BLOCK_DEFS[b.type]?.shape === "hat");
 
     const PERSISTENT_TYPES = new Set([
@@ -6353,21 +6368,53 @@
       r.onload = () => {
         try {
           const parsed = JSON.parse(r.result);
+          // 1) Multi-Projekt-Backup (Alle Projekte sichern)
+          if (Array.isArray(parsed.projects) && parsed.projects.length) {
+            if (Array.isArray(parsed.tmClasses) && parsed.tmClasses.length) state.tmClasses = parsed.tmClasses;
+            let importedCount = 0;
+            parsed.projects.forEach(entry => {
+              const rawProj = entry.project || entry;
+              if (!Array.isArray(rawProj?.blocks)) return;
+              const norm = normalizeProject(rawProj);
+              norm.id = "proj-" + Date.now() + "-" + Math.floor(Math.random() * 100000);
+              state.projects.push(norm);
+              if (Array.isArray(entry.chatHistory) && entry.chatHistory.length) {
+                AICoach.chatHistoryByProj[norm.id] = entry.chatHistory;
+              }
+              importedCount++;
+            });
+            if (!importedCount) throw new Error("Keine gültigen Projekte enthalten.");
+            saveToStorageNow();
+            HomeManager.openProject(state.projects.length - 1, true);
+            if (HomeManager.isOpen) HomeManager.render();
+            showToast(`${importedCount} ${importedCount === 1 ? "Projekt" : "Projekte"} aus Backup geladen!`, "ok");
+            return;
+          }
+          // 2) Einzelnes Projekt / Datensatz-JSON
           const proj = parsed.project || parsed;
           if (Array.isArray(proj.blocks)) {
             const norm = normalizeProject(proj);
             if (Array.isArray(parsed.tmClasses) && parsed.tmClasses.length) state.tmClasses = parsed.tmClasses;
+            const importedChat = Array.isArray(parsed.chatHistory) ? parsed.chatHistory : null;
             if (HomeManager.isOpen || !hasActiveProject()) {
               norm.id = "proj-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
               norm.updatedAt = new Date().toISOString();
               state.projects.push(norm);
+              if (importedChat) AICoach.chatHistoryByProj[norm.id] = importedChat;
               HomeManager.openProject(state.projects.length - 1, true);
             } else {
               pushUndo();
-              currentProject().blocks = norm.blocks;
-              currentProject().variables = norm.variables || {};
-              if (norm.participantId) currentProject().participantId = norm.participantId;
-              if (norm.taskId) currentProject().taskId = norm.taskId;
+              const cur = currentProject();
+              cur.blocks = norm.blocks;
+              cur.variables = norm.variables || {};
+              if (Array.isArray(norm.sessionLog) && norm.sessionLog.length) cur.sessionLog = norm.sessionLog;
+              if (norm.participantId) cur.participantId = norm.participantId;
+              if (norm.taskId) {
+                cur.taskId = norm.taskId;
+                AICoach.setActiveTask(norm.taskId, false);
+              }
+              if (importedChat) AICoach.chatHistoryByProj[cur.id] = importedChat;
+              state.liveVars = null;
               renderTabs();
               renderPalette();
               renderCanvas();
@@ -6375,7 +6422,9 @@
               centerOnStartBlock();
               saveToStorageNow();
             }
-            showToast("Projekt erfolgreich geladen!", "ok");
+            showToast(`Projekt „${norm.name}“ erfolgreich geladen!`, "ok");
+          } else {
+            showToast("Ungültige Projektdatei (keine Blöcke gefunden).", "warn");
           }
         } catch {
           showToast("Fehler beim Lesen der JSON-Datei.", "warn");
@@ -7875,21 +7924,24 @@
     };
   }
 
-  function buildExportFilename(ext) {
-    const pid = (currentProject().participantId || currentProject().name || "projekt")
+  function buildExportFilename(ext, targetProj = null) {
+    const p = targetProj || currentProject();
+    const pid = (p?.participantId || p?.name || "projekt")
       .trim().replace(/[^a-zA-Z0-9_-]+/g, "_");
     const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
     return `spike_ki_${pid}_${stamp}.${ext}`;
   }
 
-  function exportProjectJSON() {
-    const p = currentProject();
-    const activeTask = AICoach.getActiveTask();
-    const payload = {
+  function buildSingleProjectExportPayload(targetProj = null) {
+    const p = targetProj || currentProject();
+    const taskObj = p.taskId
+      ? (AICoach.tasks.find(t => t.id === p.taskId) || null)
+      : (!targetProj ? AICoach.getActiveTask() : null);
+    return {
       exportedAt: new Date().toISOString(),
-      schemaVersion: 4,
+      schemaVersion: 5,
       participantId: p.participantId || "",
-      activeTask: activeTask ? { id: activeTask.id, title: activeTask.title, studentBrief: activeTask.studentBrief || "" } : null,
+      activeTask: taskObj ? { id: taskObj.id, title: taskObj.title, studentBrief: taskObj.studentBrief || "" } : null,
       aiCoachMeta: {
         provider: AICoach.config.provider,
         model: AICoach.config.model,
@@ -7898,16 +7950,65 @@
         kiBauerUnlocked: typeof AIProgramBuilder !== "undefined" ? AIProgramBuilder.isUnlocked() : false
       },
       tmClasses: state.tmClasses,
-      stats: getProjectStats(),
-      generatedPython: generatePythonCode(),
+      stats: targetProj ? { totalBlocks: (p.blocks || []).length, events: (p.sessionLog || []).length } : getProjectStats(),
+      chatHistory: AICoach.chatHistoryByProj[p.id] ? [...AICoach.chatHistoryByProj[p.id]] : [],
+      generatedPython: generatePythonCode(p),
       project: p
     };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  }
+
+  function triggerBlobDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = buildExportFilename("json");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
     a.click();
-    showToast("Projekt & Forschungsdaten als JSON gespeichert 💾", "ok");
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  function exportProjectJSON(targetProj = null) {
+    const p = targetProj || currentProject();
+    if (!p || p.id === "none") {
+      showToast("Kein aktives Projekt zum Speichern ausgewählt.", "warn");
+      return;
+    }
+    const payload = buildSingleProjectExportPayload(p);
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    triggerBlobDownload(blob, buildExportFilename("json", p));
+    showToast(`Projekt „${p.name}“ als JSON heruntergeladen 💾`, "ok");
+  }
+
+  function exportPythonFile(targetProj = null) {
+    const p = targetProj || currentProject();
+    if (!p || p.id === "none") {
+      showToast("Kein aktives Projekt zum Exportieren ausgewählt.", "warn");
+      return;
+    }
+    const code = generatePythonCode(p);
+    const blob = new Blob([code], { type: "text/x-python;charset=utf-8;" });
+    triggerBlobDownload(blob, buildExportFilename("py", p));
+    showToast(`Python-Programm (.py) heruntergeladen 🐍`, "ok");
+  }
+
+  function exportAllProjectsJSON() {
+    if (!state.projects.length) {
+      showToast("Es sind noch keine Projekte zum Sichern vorhanden.", "warn");
+      return;
+    }
+    const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      schemaType: "spike_ki_backup_all",
+      schemaVersion: 5,
+      tmClasses: state.tmClasses,
+      projectCount: state.projects.length,
+      projects: state.projects.map(p => buildSingleProjectExportPayload(p))
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    triggerBlobDownload(blob, `spike_ki_alle_projekte_${stamp}.json`);
+    showToast(`${state.projects.length} ${state.projects.length === 1 ? "Projekt" : "Projekte"} als JSON-Backup gesichert 📦`, "ok");
   }
 
   function exportResearchCSV() {
@@ -7924,10 +8025,7 @@
     });
     const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = buildExportFilename("csv");
-    a.click();
+    triggerBlobDownload(blob, buildExportFilename("csv", p));
     showToast("Prozessdaten als CSV exportiert 📑", "ok");
   }
 
@@ -8061,6 +8159,7 @@
       navigator.clipboard?.writeText(document.getElementById("python-code-pre").textContent).catch(() => {});
       showToast("Python-Code kopiert 🐍", "ok");
     });
+    document.getElementById("btn-download-python")?.addEventListener("click", () => exportPythonFile());
 
     // Forschungs-Modal
     const resModal = document.getElementById("research-modal");
@@ -8078,8 +8177,15 @@
       renderTabs();
       scheduleSave();
     });
-    document.getElementById("btn-research-export-json").addEventListener("click", exportProjectJSON);
+    document.getElementById("btn-research-export-json").addEventListener("click", () => exportProjectJSON());
     document.getElementById("btn-research-export-csv").addEventListener("click", exportResearchCSV);
+    document.getElementById("btn-research-export-py")?.addEventListener("click", () => exportPythonFile());
+    document.getElementById("btn-research-export-all")?.addEventListener("click", () => exportAllProjectsJSON());
+    document.getElementById("btn-research-import-json")?.addEventListener("click", () => {
+      resModal.classList.add("hidden");
+      resModal.classList.remove("flex");
+      document.getElementById("file-import-json").click();
+    });
     document.getElementById("btn-research-new-session").addEventListener("click", () => {
       stopProgram(false);
       if (hasActiveProject()) {
@@ -11379,6 +11485,9 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
             <button type="button" data-home-open="${idx}" title="Projekt „${esc(proj.name)}“ öffnen" class="w-32 h-32 rounded-2xl border ${isCurrent ? "border-[#3B8EEA] ring-2 ring-[#3B8EEA]/20" : "border-slate-200"} group-hover:border-[#006DB7] bg-white p-1.5 shadow-sm group-hover:shadow-md transition overflow-hidden flex items-center justify-center focus:outline-none">
               ${renderProjectPreviewSVG(proj)}
             </button>
+            <button type="button" data-home-export="${idx}" title="Projekt „${esc(proj.name)}“ als JSON herunterladen" aria-label="Projekt ${esc(proj.name)} herunterladen" class="absolute -top-2 -left-2 w-6 h-6 rounded-full bg-white border border-slate-200 shadow-sm text-slate-500 hover:bg-[#006DB7] hover:border-[#006DB7] hover:text-white flex items-center justify-center transition z-10">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
             <button type="button" data-home-del="${idx}" title="Projekt löschen" aria-label="Projekt ${esc(proj.name)} löschen" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-white border border-slate-200 shadow-sm text-slate-400 hover:bg-rose-500 hover:border-rose-500 hover:text-white flex items-center justify-center text-sm font-bold leading-none transition z-10">×</button>
             ${taskTag ? `<span class="pointer-events-none absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-slate-900/75 text-white text-[9px] font-bold tracking-wide">${esc(taskTag)}</span>` : ""}
           </div>
@@ -11484,6 +11593,8 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
       const triggerImport = () => document.getElementById("file-import-json").click();
       document.getElementById("btn-home-import-json").addEventListener("click", triggerImport);
       document.getElementById("btn-home-projects-import").addEventListener("click", triggerImport);
+      document.getElementById("btn-home-export-all")?.addEventListener("click", () => exportAllProjectsJSON());
+      document.getElementById("btn-home-projects-export-all")?.addEventListener("click", () => exportAllProjectsJSON());
 
       document.getElementById("btn-home-ai").addEventListener("click", () => AICoach.openConfigModal("connection"));
       document.getElementById("btn-home-edit-tasks").addEventListener("click", () => AICoach.openConfigModal("tasks"));
@@ -11517,8 +11628,15 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
         });
       });
 
-      // Delegierte Klicks auf Projekt-Karten (Öffnen, x-Löschen, Umbenennen) & Aufgaben-Karten
+      // Delegierte Klicks auf Projekt-Karten (Herunterladen, Öffnen, x-Löschen, Umbenennen) & Aufgaben-Karten
       document.getElementById("home-screen").addEventListener("click", (e) => {
+        const expBtn = e.target.closest("[data-home-export]");
+        if (expBtn) {
+          e.stopPropagation();
+          const pIdx = Number(expBtn.dataset.homeExport);
+          if (state.projects[pIdx]) exportProjectJSON(state.projects[pIdx]);
+          return;
+        }
         const delBtn = e.target.closest("[data-home-del]");
         if (delBtn) {
           e.stopPropagation();
