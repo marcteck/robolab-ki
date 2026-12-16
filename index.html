@@ -447,28 +447,195 @@
       box-shadow: 0 0 0 2px #fde047;
     }
 
-    /* Original SPIKE Dropdowns (ohne grauen Standard-Browser-Rahmen!) */
+    /* Original SPIKE In-App Dropdown-Pille (ohne losgelöstes OS-Systemmenü!) */
     .block-select {
-      appearance: none;
-      -webkit-appearance: none;
-      background-color: rgba(0, 0, 0, 0.12);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23ffffff' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 8px center;
-      background-size: 9px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(0, 0, 0, 0.14);
       color: #ffffff;
       border: 1px solid rgba(0, 0, 0, 0.18);
-      border-radius: 5px;
-      padding: 0 24px 0 9px;
+      border-radius: 6px;
+      padding: 0 8px 0 9px;
       height: 26px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       outline: none;
       line-height: 24px;
+      white-space: nowrap;
+      transition: background-color 0.1s ease, box-shadow 0.1s ease;
     }
-    .block-select:hover { background-color: rgba(0, 0, 0, 0.20); }
-    .block-select option { color: #0f172a; background: #ffffff; }
+    .block-select:hover { background-color: rgba(0, 0, 0, 0.22); }
+    .block-select.select-open {
+      background-color: rgba(0, 0, 0, 0.28);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55);
+    }
+    .block-select-caret {
+      width: 0; height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid #ffffff;
+      display: inline-block;
+      transition: transform 0.12s ease;
+      flex-shrink: 0;
+    }
+    .block-select.select-open .block-select-caret {
+      transform: rotate(180deg);
+    }
+    .select-color-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      display: inline-block;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+    }
+
+    @keyframes spikePopIn {
+      from { opacity: 0; transform: translateY(-3px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes spikePopInUp {
+      from { opacity: 0; transform: translateY(3px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Angedocktes In-App Block-Dropdown im Original SPIKE-Farbdesign */
+    #block-select-popover {
+      background: var(--pop-bg, #3B8EEA);
+      border: 1.5px solid var(--pop-border, rgba(0, 0, 0, 0.24));
+      border-radius: 12px;
+      padding: 5px;
+      min-width: 116px;
+      max-width: 260px;
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.26), 0 2px 6px rgba(15, 23, 42, 0.14);
+      animation: spikePopIn 0.09s ease-out;
+    }
+    #block-select-popover.pop-above {
+      animation: spikePopInUp 0.09s ease-out;
+    }
+    #block-select-popover::before {
+      content: "";
+      position: absolute;
+      left: var(--caret-x, 20px);
+      top: -6px;
+      width: 10px;
+      height: 10px;
+      background: var(--pop-bg, #3B8EEA);
+      border-left: 1.5px solid var(--pop-border, rgba(0, 0, 0, 0.24));
+      border-top: 1.5px solid var(--pop-border, rgba(0, 0, 0, 0.24));
+      transform: translateX(-50%) rotate(45deg);
+      pointer-events: none;
+    }
+    #block-select-popover.pop-above::before {
+      top: auto;
+      bottom: -6px;
+      border-left: none;
+      border-top: none;
+      border-right: 1.5px solid var(--pop-border, rgba(0, 0, 0, 0.24));
+      border-bottom: 1.5px solid var(--pop-border, rgba(0, 0, 0, 0.24));
+    }
+    #block-select-list {
+      max-height: 256px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      position: relative;
+      z-index: 1;
+    }
+    #block-select-list.grid-icons {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+    }
+    #block-select-list.row-arrows {
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+    }
+    .block-select-opt {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.08s ease;
+    }
+    .block-select-opt:hover {
+      background: rgba(0, 0, 0, 0.18);
+    }
+    .block-select-opt.opt-active {
+      background: rgba(0, 0, 0, 0.26);
+      font-weight: 700;
+    }
+    #block-select-list.grid-icons .block-select-opt,
+    #block-select-list.row-arrows .block-select-opt {
+      justify-content: center;
+      padding: 7px 10px;
+      min-width: 38px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    /* Angedocktes In-App UI-Dropdown für App-Menüs (Aufgabe, Slot, Modus, Einstellungen) */
+    #ui-select-popover {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 4px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.08);
+      animation: spikePopIn 0.09s ease-out;
+    }
+    #ui-select-popover.pop-above {
+      animation: spikePopInUp 0.09s ease-out;
+    }
+    #ui-select-list {
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ui-select-opt {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1e293b;
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.08s ease, color 0.08s ease;
+    }
+    .ui-select-opt:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .ui-select-opt.opt-active {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+    }
 
     /* Original SPIKE abgerundete Anschluss-Pille (A ▾, A+B ▾) */
     .port-trigger {
@@ -1286,6 +1453,16 @@
       <button id="btn-port-multi" type="button" class="spike-port-action">MEHRERE</button>
       <button id="btn-port-all" type="button" class="spike-port-action">ALLE</button>
     </div>
+  </div>
+
+  <!-- ANGEDOCKTES IN-APP BLOCK-DROPDOWN (IM ORIGINAL LEGO SPIKE DESIGN) -->
+  <div id="block-select-popover" class="hidden fixed z-[999]" style="--pop-bg:#3B8EEA; --pop-border:#2672C7;">
+    <div id="block-select-list"></div>
+  </div>
+
+  <!-- ANGEDOCKTES IN-APP UI-DROPDOWN FÜR APP-STEUERELEMENTE -->
+  <div id="ui-select-popover" class="hidden fixed z-[1005]">
+    <div id="ui-select-list"></div>
   </div>
 
   <!-- MODAL 1: GOOGLE TEACHABLE MACHINE MODELL-LINK -->
@@ -2559,9 +2736,27 @@
     return `<button type="button" class="port-trigger" data-bid="${b.id}" data-key="${key}"><span>${esc(b.params[key])}</span><span class="port-caret"></span></button>`;
   }
 
+  const SELECT_COLOR_SWATCHES = {
+    Rot: "#ef4444",
+    Blau: "#3b82f6",
+    Grün: "#22c55e",
+    Gelb: "#facc15",
+    Violett: "#a855f7",
+    Schwarz: "#0f172a",
+    Weiß: "#ffffff"
+  };
+
+  function formatSelectOptionInner(val) {
+    const sw = SELECT_COLOR_SWATCHES[String(val)];
+    if (sw) {
+      return `<span class="inline-flex items-center gap-1.5"><span class="select-color-dot" style="background:${sw};"></span><span>${esc(val)}</span></span>`;
+    }
+    return `<span>${esc(val)}</span>`;
+  }
+
   function sel(b, key, opts) {
     const cur = b.params[key];
-    return `<select class="block-select param-input" data-bid="${b.id}" data-key="${key}">${opts.map(o => `<option value="${esc(o)}" ${String(o) === String(cur) ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+    return `<button type="button" class="block-select param-input" data-bid="${b.id}" data-key="${key}" data-value="${esc(cur)}" data-opts="${esc(JSON.stringify(opts))}"><span class="block-select-label">${formatSelectOptionInner(cur)}</span><span class="block-select-caret"></span></button>`;
   }
 
   function varSel(b, key) {
@@ -3252,8 +3447,9 @@
     if (needsAnySound) {
       lines.push("try: sound.volume(100)", "except Exception: pass");
     }
-    if (needsMotors) lines.push("motor_speeds = {'A': 780, 'B': 780, 'C': 780, 'D': 780, 'E': 780, 'F': 780}", "_motor_dirs = {}");
-    if (needsMove) lines.push("move_speed = 525", "_move_speed_explicit = False", "wheel_cm = 17.5", "_pair_ports = (port.A, port.B)", "_pair_explicit = False", "_paired_active = None", "_last_move = (0, 1)");
+    if (needsMotors) lines.push("motor_speeds = {'A': 780, 'B': 780, 'C': 780, 'D': 780, 'E': 780, 'F': 780}", "_motor_speed_explicit = set()", "_motor_dirs = {}");
+    if (needsMove || needsMotors) lines.push("move_speed = 525", "move_speed_pct = 50", "_move_speed_explicit = False");
+    if (needsMove) lines.push("wheel_cm = 17.5", "_pair_ports = (port.A, port.B)", "_pair_explicit = False", "_paired_active = None", "_last_move = (0, 1)");
     if (needsMatrixCtrl) lines.push("_matrix_base = [0] * 25");
     if (needsTimer) lines.push("timer_start = time.ticks_ms()");
     if (needsBroadcast) lines.push("_msg_counts = {}", "_msg_running = {}");
@@ -3319,10 +3515,12 @@
     }
     if (needsMotors || needsMove) {
       lines.push(
-        "def clamp_vel(v):",
-        "    return max(-1050, min(1050, int(v)))",
-        "def pct_to_vel(pct):",
-        "    return clamp_vel(float(pct) * 10.5)"
+        "def clamp_vel(v, p=None):",
+        "    lim = 660 if (p is not None and dev_id(p) == 65) else 1050",
+        "    return max(-lim, min(lim, int(v)))",
+        "def pct_to_vel(pct, p=None):",
+        "    lim = 660 if (p is not None and dev_id(p) == 65) else 1050",
+        "    return clamp_vel(float(pct) * (lim / 100.0), p)"
       );
     }
     if (needsDiv) {
@@ -3371,25 +3569,49 @@
         "    global _pair_ports, _pair_explicit, _paired_active",
         "    _pair_ports = (p1, p2); _pair_explicit = True; _paired_active = None; ensure_pair()",
         "def set_move_speed(pct):",
-        "    global move_speed, _move_speed_explicit",
-        "    move_speed = pct_to_vel(pct); _move_speed_explicit = True",
+        "    global move_speed, move_speed_pct, _move_speed_explicit",
+        "    move_speed_pct = float(pct)",
+        "    p0 = _pair_ports[0] if is_motor(_pair_ports[0]) else None",
+        "    move_speed = pct_to_vel(pct, p0); _move_speed_explicit = True",
+        "    print('Tempo Bewegung:', int(pct), '% ->', move_speed, 'deg/s')",
         "    if 'move' in _active_outputs and ensure_pair():",
-        "        motor_pair.move(motor_pair.PAIR_1, _last_move[0], velocity=_last_move[1] * move_speed, acceleration=6000)",
+        "        try: motor_pair.move(motor_pair.PAIR_1, _last_move[0], velocity=_last_move[1] * move_speed, acceleration=6000)",
+        "        except TypeError: motor_pair.move(motor_pair.PAIR_1, _last_move[0], velocity=_last_move[1] * move_speed)",
+        ...(needsMotors ? [
+        "    for pn, pt in _ALL_PORTS:",
+        "        if pn not in _motor_speed_explicit:",
+        "            mv = pct_to_vel(pct, pt if is_motor(pt) else None)",
+        "            motor_speeds[pn] = mv",
+        "            if ('motor_' + pn) in _active_outputs and is_motor(pt):",
+        "                try: motor.run(pt, _motor_dirs.get(pn, 1) * mv, acceleration=6000)",
+        "                except TypeError: motor.run(pt, _motor_dirs.get(pn, 1) * mv)"
+        ] : []),
         "async def move_pair_for(steer, dir_sign, val, unit):",
         "    if not ensure_pair(): return",
-        "    spd = clamp_vel(move_speed); st = max(-100, min(100, int(steer)))",
+        "    spd = pct_to_vel(move_speed_pct, _pair_ports[0]) if _move_speed_explicit else clamp_vel(move_speed, _pair_ports[0])",
+        "    st = max(-100, min(100, int(steer)))",
         "    if spd == 0: return",
         "    if unit == 'Sekunden':",
-        "        await motor_pair.move_for_time(motor_pair.PAIR_1, max(10, int(abs(val) * 1000)), st, velocity=(dir_sign * spd if val >= 0 else -dir_sign * spd), acceleration=6000, deceleration=6000)",
+        "        ms = max(10, int(abs(val) * 1000)); vel = (dir_sign * spd if val >= 0 else -dir_sign * spd)",
+        "        try: await motor_pair.move_for_time(motor_pair.PAIR_1, ms, st, velocity=vel, acceleration=6000, deceleration=6000)",
+        "        except TypeError:",
+        "            try: await motor_pair.move_for_time(motor_pair.PAIR_1, ms, st, velocity=vel, acceleration=6000)",
+        "            except TypeError: await motor_pair.move_for_time(motor_pair.PAIR_1, ms, st, velocity=vel)",
         "    else:",
         "        deg = int(dir_sign * (val / max(0.1, wheel_cm)) * 360) if unit == 'cm' else (int(dir_sign * val * 360) if unit == 'Umdrehungen' else int(dir_sign * val))",
         "        if spd < 0: deg = -deg; spd = -spd",
-        "        if deg != 0: await motor_pair.move_for_degrees(motor_pair.PAIR_1, deg, st, velocity=spd, acceleration=6000, deceleration=6000)",
+        "        if deg != 0:",
+        "            try: await motor_pair.move_for_degrees(motor_pair.PAIR_1, deg, st, velocity=spd, acceleration=6000, deceleration=6000)",
+        "            except TypeError:",
+        "                try: await motor_pair.move_for_degrees(motor_pair.PAIR_1, deg, st, velocity=spd, acceleration=6000)",
+        "                except TypeError: await motor_pair.move_for_degrees(motor_pair.PAIR_1, deg, st, velocity=spd)",
         "def move_pair_start(steer, dir_sign):",
         "    global _last_move",
         "    if not ensure_pair(): return",
+        "    spd = pct_to_vel(move_speed_pct, _pair_ports[0]) if _move_speed_explicit else clamp_vel(move_speed, _pair_ports[0])",
         "    st = max(-100, min(100, int(steer))); _last_move = (st, dir_sign)",
-        "    motor_pair.move(motor_pair.PAIR_1, st, velocity=dir_sign * clamp_vel(move_speed), acceleration=6000)",
+        "    try: motor_pair.move(motor_pair.PAIR_1, st, velocity=dir_sign * spd, acceleration=6000)",
+        "    except TypeError: motor_pair.move(motor_pair.PAIR_1, st, velocity=dir_sign * spd)",
         "    _active_outputs.add('move')",
         "def move_pair_stop():",
         "    _active_outputs.discard('move')",
@@ -3407,29 +3629,41 @@
         "        return found[0][0], found[0][1]",
         "    hint = ', '.join(n for n, _ in found) if found else 'keine'",
         "    warn_once('nm_' + pn, 'Hinweis: Kein Motor an Port ' + pn + ' (erkannt: ' + hint + ')')",
-        "    return None, None"
+        "    return None, None",
+        "def get_motor_vel(pn, rpn, rpt):",
+        "    if rpn in _motor_speed_explicit: return clamp_vel(motor_speeds[rpn], rpt)",
+        "    if pn in _motor_speed_explicit: return clamp_vel(motor_speeds[pn], rpt)",
+        "    if _move_speed_explicit: return pct_to_vel(move_speed_pct, rpt)",
+        "    return clamp_vel(motor_speeds.get(rpn, 780), rpt)"
       );
     }
     if (usedTypes.has("motor_speed")) {
       lines.push(
         "def set_motor_speeds(ports_list, pct):",
-        "    global move_speed, _pair_ports",
-        "    v = pct_to_vel(pct)",
+        "    global move_speed, move_speed_pct, _pair_ports",
+        "    v_def = pct_to_vel(pct)",
         "    for pn, pt in ports_list:",
-        "        motor_speeds[pn] = v",
+        "        motor_speeds[pn] = pct_to_vel(pct, pt if is_motor(pt) else None)",
+        "        _motor_speed_explicit.add(pn)",
         "        rpn, rpt = (pn, pt) if is_motor(pt) else resolve_motor(pn, pt)",
         "        if rpt is not None:",
-        "            motor_speeds[rpn] = v",
+        "            vr = pct_to_vel(pct, rpt)",
+        "            motor_speeds[rpn] = vr",
+        "            _motor_speed_explicit.add(rpn)",
         "            if ('motor_' + rpn) in _active_outputs:",
-        "                motor.run(rpt, _motor_dirs.get(rpn, 1) * v, acceleration=6000)",
+        "                try: motor.run(rpt, _motor_dirs.get(rpn, 1) * vr, acceleration=6000)",
+        "                except TypeError: motor.run(rpt, _motor_dirs.get(rpn, 1) * vr)",
+        "    print('Tempo Motor:', int(pct), '% ->', v_def, 'deg/s')",
         "    if not _move_speed_explicit:",
         "        if not _pair_explicit and not (is_motor(_pair_ports[0]) and is_motor(_pair_ports[1])):",
         "            for _, q1, _, q2 in (('A',port.A,'B',port.B),('C',port.C,'D',port.D),('E',port.E,'F',port.F)):",
         "                if is_motor(q1) and is_motor(q2): _pair_ports = (q1, q2); break",
         "        if len(ports_list) >= 2 or any(pt in _pair_ports or not is_motor(pt) for _, pt in ports_list):",
-        "            move_speed = v",
+        "            move_speed_pct = float(pct)",
+        "            move_speed = pct_to_vel(pct, _pair_ports[0] if is_motor(_pair_ports[0]) else None)",
         "            if 'move' in _active_outputs and ensure_pair():",
-        "                motor_pair.move(motor_pair.PAIR_1, _last_move[0], velocity=_last_move[1] * move_speed, acceleration=6000)"
+        "                try: motor_pair.move(motor_pair.PAIR_1, _last_move[0], velocity=_last_move[1] * move_speed, acceleration=6000)",
+        "                except TypeError: motor_pair.move(motor_pair.PAIR_1, _last_move[0], velocity=_last_move[1] * move_speed)"
       );
     }
     if (usedTypes.has("motor_run_for")) {
@@ -3439,18 +3673,28 @@
         "    for pn, pt in ports_list:",
         "        rpn, rpt = resolve_motor(pn, pt)",
         "        if rpt is None: continue",
-        "        spd = clamp_vel(motor_speeds.get(pn, motor_speeds.get(rpn, 780)))",
+        "        spd = get_motor_vel(pn, rpn, rpt)",
         "        if spd == 0: continue",
         "        if unit == 'Sekunden':",
         "            ms = max(10, int(abs(val) * 1000)); v = sign * spd if val >= 0 else -sign * spd",
-        "            if len(ports_list) == 1: await motor.run_for_time(rpt, ms, v, acceleration=6000, deceleration=6000); return",
-        "            motor.run_for_time(rpt, ms, v, acceleration=6000, deceleration=6000); started.append(rpt)",
+        "            if len(ports_list) == 1:",
+        "                try: await motor.run_for_time(rpt, ms, v, acceleration=6000, deceleration=6000)",
+        "                except TypeError: await motor.run_for_time(rpt, ms, v)",
+        "                return",
+        "            try: motor.run_for_time(rpt, ms, v, acceleration=6000, deceleration=6000)",
+        "            except TypeError: motor.run_for_time(rpt, ms, v)",
+        "            started.append(rpt)",
         "        else:",
         "            deg = int(sign * val * (360 if unit == 'Umdrehungen' else 1))",
         "            if spd < 0: deg = -deg; spd = -spd",
         "            if deg == 0: continue",
-        "            if len(ports_list) == 1: await motor.run_for_degrees(rpt, deg, spd, acceleration=6000, deceleration=6000); return",
-        "            motor.run_for_degrees(rpt, deg, spd, acceleration=6000, deceleration=6000); started.append(rpt)",
+        "            if len(ports_list) == 1:",
+        "                try: await motor.run_for_degrees(rpt, deg, spd, acceleration=6000, deceleration=6000)",
+        "                except TypeError: await motor.run_for_degrees(rpt, deg, spd)",
+        "                return",
+        "            try: motor.run_for_degrees(rpt, deg, spd, acceleration=6000, deceleration=6000)",
+        "            except TypeError: motor.run_for_degrees(rpt, deg, spd)",
+        "            started.append(rpt)",
         "    if started:",
         "        await runloop.sleep_ms(30)",
         "        while any(motor.status(pt) == motor.RUNNING for pt in started): await runloop.sleep_ms(20)"
@@ -3463,9 +3707,14 @@
         "    for pn, pt in ports_list:",
         "        rpn, rpt = resolve_motor(pn, pt)",
         "        if rpt is None: continue",
-        "        spd = abs(clamp_vel(motor_speeds.get(pn, motor_speeds.get(rpn, 780)))) or 360",
-        "        if len(ports_list) == 1: await motor.run_to_absolute_position(rpt, int(pos), spd, direction=direction, acceleration=6000, deceleration=6000); return",
-        "        motor.run_to_absolute_position(rpt, int(pos), spd, direction=direction, acceleration=6000, deceleration=6000); started.append(rpt)",
+        "        spd = abs(get_motor_vel(pn, rpn, rpt)) or 360",
+        "        if len(ports_list) == 1:",
+        "            try: await motor.run_to_absolute_position(rpt, int(pos), spd, direction=direction, acceleration=6000, deceleration=6000)",
+        "            except TypeError: await motor.run_to_absolute_position(rpt, int(pos), spd, direction=direction)",
+        "            return",
+        "        try: motor.run_to_absolute_position(rpt, int(pos), spd, direction=direction, acceleration=6000, deceleration=6000)",
+        "        except TypeError: motor.run_to_absolute_position(rpt, int(pos), spd, direction=direction)",
+        "        started.append(rpt)",
         "    if started:",
         "        await runloop.sleep_ms(30)",
         "        while any(motor.status(pt) == motor.RUNNING for pt in started): await runloop.sleep_ms(20)"
@@ -3478,7 +3727,9 @@
         "        rpn, rpt = resolve_motor(pn, pt)",
         "        if rpt is None: continue",
         "        _motor_dirs[rpn] = sign",
-        "        motor.run(rpt, sign * clamp_vel(motor_speeds.get(pn, motor_speeds.get(rpn, 780))), acceleration=6000)",
+        "        v = sign * get_motor_vel(pn, rpn, rpt)",
+        "        try: motor.run(rpt, v, acceleration=6000)",
+        "        except TypeError: motor.run(rpt, v)",
         "        _active_outputs.add('motor_' + rpn)"
       );
     }
@@ -5215,10 +5466,115 @@
     };
   }
 
+  let activeBlockSelectTarget = null;
+  let activeUiSelectEl = null;
+
   function closePopovers() {
     document.getElementById("block-context-menu").classList.add("hidden");
     document.getElementById("bool-quick-popover").classList.add("hidden");
     document.getElementById("port-popover").classList.add("hidden");
+    const bsp = document.getElementById("block-select-popover");
+    if (bsp) bsp.classList.add("hidden");
+    const usp = document.getElementById("ui-select-popover");
+    if (usp) usp.classList.add("hidden");
+    document.querySelectorAll(".block-select.select-open").forEach(el => el.classList.remove("select-open"));
+    activeBlockSelectTarget = null;
+    activeUiSelectEl = null;
+  }
+
+  function openBlockSelectPopover(btn) {
+    const wasSame = activeBlockSelectTarget && activeBlockSelectTarget.btn === btn;
+    closePopovers();
+    if (wasSame) return;
+
+    let opts = [];
+    try { opts = JSON.parse(btn.dataset.opts || "[]"); } catch { opts = []; }
+    if (!opts.length) return;
+
+    const bid = btn.dataset.bid;
+    const key = btn.dataset.key;
+    const curVal = btn.dataset.value ?? "";
+    const blk = bid !== "tpl" ? currentProject().blocks.find(x => x.id === bid) : null;
+    const catId = blk?.cat || btn.closest("[data-cat]")?.dataset.cat || state.activeCategory;
+    const cat = CATEGORIES.find(c => c.id === catId) || CATEGORIES[0];
+
+    const pop = document.getElementById("block-select-popover");
+    const list = document.getElementById("block-select-list");
+    pop.style.setProperty("--pop-bg", cat.color);
+    pop.style.setProperty("--pop-border", cat.border);
+
+    const isArrows = opts.length <= 4 && opts.every(o => ["↑","↓","←","→","↻","↺"].includes(String(o)));
+    const isIcons = opts.length <= 6 && opts.every(o => ["♥","😊","★","↑","✔","✕"].includes(String(o)));
+    list.className = isArrows ? "row-arrows" : (isIcons ? "grid-icons" : "");
+
+    list.innerHTML = opts.map((o, idx) => {
+      const isAct = String(o) === String(curVal);
+      const inner = (isArrows || isIcons)
+        ? `<span>${esc(o)}</span>`
+        : `${formatSelectOptionInner(o)}<span class="text-[11px] opacity-90 ml-2">${isAct ? "✓" : ""}</span>`;
+      return `<button type="button" class="block-select-opt ${isAct ? "opt-active" : ""}" data-opt-idx="${idx}">${inner}</button>`;
+    }).join("");
+
+    activeBlockSelectTarget = { btn, bid, key, opts };
+    btn.classList.add("select-open");
+
+    pop.classList.remove("hidden", "pop-above");
+    pop.style.left = "-9999px";
+    pop.style.top = "-9999px";
+
+    const rect = btn.getBoundingClientRect();
+    const popRect = pop.getBoundingClientRect();
+    const margin = 8;
+    const spaceBelow = window.innerHeight - rect.bottom - margin;
+    const openAbove = spaceBelow < popRect.height + 10 && rect.top > popRect.height + 16;
+
+    let left = rect.left + (rect.width / 2) - (popRect.width / 2);
+    left = Math.max(margin, Math.min(window.innerWidth - popRect.width - margin, left));
+    const top = openAbove ? Math.max(margin, rect.top - popRect.height - 8) : Math.min(window.innerHeight - popRect.height - margin, rect.bottom + 8);
+    const caretX = Math.max(14, Math.min(popRect.width - 14, (rect.left + rect.width / 2) - left));
+
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+    pop.style.setProperty("--caret-x", `${Math.round(caretX)}px`);
+    pop.classList.toggle("pop-above", openAbove);
+  }
+
+  function openUiSelectPopover(selectEl) {
+    const wasSame = activeUiSelectEl === selectEl;
+    closePopovers();
+    if (wasSame) return;
+
+    const opts = Array.from(selectEl.options || []);
+    if (!opts.length) return;
+
+    const pop = document.getElementById("ui-select-popover");
+    const list = document.getElementById("ui-select-list");
+    const curVal = selectEl.value;
+
+    list.innerHTML = opts.map((o, idx) => {
+      const isAct = o.value === curVal;
+      return `<button type="button" class="ui-select-opt ${isAct ? "opt-active" : ""}" data-ui-idx="${idx}" ${o.disabled ? "disabled" : ""}><span class="truncate">${esc(o.textContent)}</span><span class="text-[11px] shrink-0">${isAct ? "✓" : ""}</span></button>`;
+    }).join("");
+
+    activeUiSelectEl = selectEl;
+    const rect = selectEl.getBoundingClientRect();
+    pop.style.minWidth = `${Math.max(Math.round(rect.width), 164)}px`;
+    pop.style.maxWidth = `${Math.min(window.innerWidth - 16, Math.max(Math.round(rect.width) + 60, 290))}px`;
+    pop.classList.remove("hidden", "pop-above");
+    pop.style.left = "-9999px";
+    pop.style.top = "-9999px";
+
+    const popRect = pop.getBoundingClientRect();
+    const margin = 8;
+    const spaceBelow = window.innerHeight - rect.bottom - margin;
+    const openAbove = spaceBelow < popRect.height + 6 && rect.top > popRect.height + 10;
+
+    let left = Math.max(margin, Math.min(window.innerWidth - popRect.width - margin, rect.left));
+    const top = openAbove ? Math.max(margin, rect.top - popRect.height - 5) : Math.min(window.innerHeight - popRect.height - margin, rect.bottom + 5);
+
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+    pop.classList.toggle("pop-above", openAbove);
   }
 
   function openBoolQuickPopover(slotEl) {
@@ -5556,6 +5912,12 @@
       const tag = document.activeElement?.tagName;
       const inInput = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
       if (e.key === "Escape") {
+        const anyPopOpen = ["block-select-popover", "ui-select-popover", "port-popover", "bool-quick-popover", "block-context-menu"]
+          .some(id => !document.getElementById(id)?.classList.contains("hidden"));
+        if (anyPopOpen) {
+          closePopovers();
+          return;
+        }
         HomeManager.closeNewProjectModal();
         HomeManager.closeDeleteModal();
         HomeManager.closeRenameModal();
@@ -5659,8 +6021,84 @@
       document.getElementById("python-code-pre").textContent = generatePythonCode();
     });
 
-    // Klick-Handler für Port-Wähler, leere Wahrheits-Slots & Popovers schließen
+    // In-App Block-Dropdown Auswahl anwenden
+    document.getElementById("block-select-popover").addEventListener("click", (e) => {
+      const optBtn = e.target.closest(".block-select-opt");
+      if (!optBtn || !activeBlockSelectTarget) return;
+      e.stopPropagation();
+      const idx = Number(optBtn.dataset.optIdx);
+      const val = activeBlockSelectTarget.opts[idx];
+      if (val === undefined) return;
+      const { btn, bid, key } = activeBlockSelectTarget;
+      if (bid === "tpl") {
+        btn.dataset.value = String(val);
+        const lbl = btn.querySelector(".block-select-label");
+        if (lbl) lbl.innerHTML = formatSelectOptionInner(val);
+        closePopovers();
+        return;
+      }
+      const b = currentProject().blocks.find(x => x.id === bid);
+      if (b) {
+        pushUndo();
+        b.params[key] = val;
+        logResearch("block_param_change", { block: b.type, key, val });
+        document.getElementById("python-code-pre").textContent = generatePythonCode();
+        closePopovers();
+        renderCanvas();
+      } else {
+        closePopovers();
+      }
+    });
+
+    // In-App UI-Dropdown Auswahl anwenden
+    document.getElementById("ui-select-popover").addEventListener("click", (e) => {
+      const optBtn = e.target.closest(".ui-select-opt");
+      if (!optBtn || !activeUiSelectEl) return;
+      e.stopPropagation();
+      const idx = Number(optBtn.dataset.uiIdx);
+      const opt = activeUiSelectEl.options[idx];
+      if (!opt || opt.disabled) return;
+      const targetSel = activeUiSelectEl;
+      closePopovers();
+      if (targetSel.value !== opt.value) {
+        targetSel.value = opt.value;
+        targetSel.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    });
+
+    // Alle App-UI <select>-Elemente (Aufgabe, Slot, Modus, Einstellungen) auf In-App Popover umleiten
+    document.body.addEventListener("mousedown", (e) => {
+      const selEl = e.target.closest("select");
+      if (!selEl) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openUiSelectPopover(selEl);
+    });
+    document.body.addEventListener("keydown", (e) => {
+      const selEl = e.target.closest("select");
+      if (!selEl) return;
+      if ([" ", "Enter", "ArrowDown", "ArrowUp"].includes(e.key)) {
+        e.preventDefault();
+        openUiSelectPopover(selEl);
+      }
+    });
+    window.addEventListener("resize", closePopovers);
+    document.getElementById("palette-list")?.addEventListener("scroll", closePopovers, { passive: true });
+
+    // Klick-Handler für Block-Dropdowns, Port-Wähler, leere Wahrheits-Slots & Popovers schließen
     document.body.addEventListener("click", (e) => {
+      const blkSel = e.target.closest(".block-select");
+      if (blkSel) {
+        e.stopPropagation();
+        openBlockSelectPopover(blkSel);
+        return;
+      }
+
+      if (e.target.closest("select")) {
+        e.stopPropagation();
+        return;
+      }
+
       const trig = e.target.closest(".port-trigger");
       const pop = document.getElementById("port-popover");
       if (trig) {
@@ -5690,7 +6128,7 @@
         return;
       }
 
-      if (!e.target.closest("#port-popover, #bool-quick-popover, #block-context-menu")) {
+      if (!e.target.closest("#port-popover, #bool-quick-popover, #block-context-menu, #block-select-popover, #ui-select-popover")) {
         closePopovers();
       }
     });
@@ -5821,6 +6259,17 @@
       const itemRect = item.getBoundingClientRect();
 
       const params = { ...def.defaults };
+      item.querySelectorAll(".param-input").forEach(inp => {
+        const k = inp.dataset.key;
+        if (!k) return;
+        if (inp.classList.contains("block-select")) {
+          if (inp.dataset.value !== undefined) params[k] = inp.dataset.value;
+        } else {
+          params[k] = inp.type === "number"
+            ? (inp.value === "" ? Number(def.defaults?.[k] ?? 0) : Number(inp.value))
+            : inp.value;
+        }
+      });
       if (type === "var_get" && item.dataset.varname) {
         params.name = item.dataset.varname;
       }
@@ -5878,6 +6327,7 @@
     document.getElementById("canvas-viewport").addEventListener("wheel", (e) => {
       if (state.level === "python") return;
       if (e.target.closest("#tm-stage-card")) return;
+      closePopovers();
       e.preventDefault();
       if (e.ctrlKey || e.metaKey) {
         const delta = e.deltaY < 0 ? 0.08 : -0.08;
@@ -6526,7 +6976,7 @@
       appendSimLog(`🛞 Paar = ${p.pair}`);
     } else if (b.type === "move_speed") {
       state.sim.moveSpeed = Math.max(-100, Math.min(100, evalInputVal(b, "speed")));
-      String(state.sim.movePair || "A+B").split("+").forEach(pt => { state.sim.motorSpeeds[pt] = state.sim.moveSpeed; });
+      ["A", "B", "C", "D", "E", "F"].forEach(pt => { state.sim.motorSpeeds[pt] = state.sim.moveSpeed; });
       appendSimLog(`🛞 Fahrtempo = ${state.sim.moveSpeed}%`);
     } else if (b.type === "move_scale") {
       const factor = p.unit === "Zoll" ? 2.54 : 1;
