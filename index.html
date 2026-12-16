@@ -1219,6 +1219,38 @@
           <pre id="python-code-pre" class="whitespace-pre-wrap leading-relaxed"></pre>
         </div>
 
+        <!-- AUFKLAPPBARES VARIABLEN-MENÜ (ORIGINAL LEGO SPIKE OPTIK + LIVE-HUB-WERTE) -->
+        <div id="var-monitor-drawer" class="absolute top-3 right-0 z-[18] flex items-start pointer-events-none select-none">
+          <!-- Einklapp-/Ausklapp-Griff (im eingeklappten Zustand als Tab, im aufgeklappten Zustand als SPIKE-Griff "||") -->
+          <button id="btn-toggle-var-drawer" type="button" title="Variablen-Übersicht auf-/zuklappen" class="pointer-events-auto flex items-center gap-1.5 bg-white/95 hover:bg-slate-50 border border-r-0 border-slate-200/90 rounded-l-2xl shadow-md px-2.5 py-2 text-slate-700 font-bold text-xs transition mt-2">
+            <svg id="var-drawer-tab-icon" class="w-4 h-4 text-slate-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg>
+            <span id="var-drawer-tab-label" class="whitespace-nowrap">Variablen</span>
+            <span id="var-drawer-count" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF8C1A] text-white text-[10px] font-extrabold inline-flex items-center justify-center">0</span>
+            <span id="var-drawer-grip" class="hidden items-center justify-center gap-[3px] py-2 px-0.5 text-slate-400">
+              <span class="w-[2px] h-4 rounded-full bg-slate-300"></span>
+              <span class="w-[2px] h-4 rounded-full bg-slate-300"></span>
+            </span>
+          </button>
+
+          <!-- Aufgeklapptes Variablen-Panel -->
+          <div id="var-monitor-panel" class="hidden pointer-events-auto w-[276px] max-h-[calc(100vh-205px)] bg-white/98 backdrop-blur-sm border border-r-0 border-slate-200/90 rounded-l-2xl shadow-[0_8px_28px_rgba(15,23,42,0.12)] flex flex-col overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-200/80 flex items-center justify-between gap-2 bg-white shrink-0">
+              <div class="flex items-center gap-2 min-w-0">
+                <svg class="w-4 h-4 text-slate-800 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg>
+                <span class="text-[13px] font-extrabold text-slate-800 tracking-tight">Variablen</span>
+                <span id="var-drawer-live-badge" class="hidden items-center gap-1 px-1.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>Live
+                </span>
+              </div>
+              <button id="btn-close-var-drawer" type="button" title="Variablen einklappen" class="w-6 h-6 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 inline-flex items-center justify-center transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+            <div id="variables-list" class="p-3.5 flex flex-col gap-2 overflow-y-auto min-h-[64px]"></div>
+            <div id="var-monitor-sensors" class="hidden px-3.5 py-2 border-t border-slate-100 bg-slate-50/90 text-[11px] text-slate-600 flex flex-wrap items-center gap-1.5 shrink-0"></div>
+          </div>
+        </div>
+
         <!-- SCRATCH-ÄHNLICHES TEACHABLE-MACHINE KAMERA-BÜHNENFENSTER -->
         <div id="tm-stage-card" class="hidden absolute top-3 right-3 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden z-20">
           <div class="px-3 py-1.5 flex items-center justify-between text-xs font-extrabold text-slate-950" style="background:#C996FF;">
@@ -1292,13 +1324,16 @@
         </div>
 
         <div class="flex items-center gap-1 shrink-0">
-          <button id="btn-open-ai-config" type="button" title="KI-Status & Verbindung" class="h-7 px-2 rounded-lg hover:bg-slate-100 text-[11px] font-semibold text-slate-600 flex items-center gap-1.5 transition">
+          <button id="btn-open-ai-config" type="button" title="KI-Status & Verbindung" class="hidden h-7 px-2 rounded-lg hover:bg-slate-100 text-[11px] font-semibold text-slate-600 flex items-center gap-1.5 transition">
             <span id="ai-status-dot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
             <span id="ai-status-label" class="sr-only">Offline-Coach</span>
             <svg id="btn-ai-settings-icon" class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
-          <button id="btn-clear-chat" type="button" title="Chatverlauf leeren" class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-700 flex items-center justify-center transition">
+          <button id="btn-clear-chat" type="button" title="Chatverlauf leeren" class="hidden w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-700 flex items-center justify-center transition">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </button>
+          <button id="btn-lock-chat" type="button" title="KI-Coach wieder mit Passwort sperren" class="hidden w-7 h-7 rounded-lg hover:bg-rose-50 text-slate-500 hover:text-rose-600 flex items-center justify-center transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </button>
           <button id="btn-collapse-right" type="button" title="Seitenleiste einklappen" class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center transition">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
@@ -1308,6 +1343,38 @@
 
       <!-- Tab 1: Integrierter KI-Lern- & Debugging-Chat -->
       <div id="rtab-chat" class="flex-1 flex flex-col min-h-0">
+        <!-- Passwortschutz für den KI-Chat (verhindert unbefugten Token-Verbrauch) -->
+        <div id="chat-lock-gate" class="flex-1 flex flex-col items-center justify-center p-5 text-center">
+          <div class="w-full max-w-[280px] bg-white border border-slate-200/90 rounded-2xl p-5 shadow-[0_2px_10px_rgba(15,23,42,0.04)] flex flex-col items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-[#006DB7]/10 text-[#006DB7] flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div>
+              <div class="text-sm font-extrabold text-slate-900">KI-Coach geschützt</div>
+              <p class="text-[11.5px] text-slate-500 mt-1 leading-relaxed">
+                Bitte den Studien-Zugangscode eingeben, um den KI-Chat freizuschalten.
+              </p>
+            </div>
+            <form id="chat-unlock-form" class="w-full flex flex-col gap-2 text-left">
+              <div class="relative">
+                <input id="chat-unlock-input" type="password" autocomplete="off" placeholder="Zugangscode eingeben…" class="w-full bg-[#F8FAFC] focus:bg-white border border-slate-200 focus:border-[#006DB7] focus:ring-2 focus:ring-[#006DB7]/15 rounded-xl pl-3 pr-9 py-2 text-xs font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none transition" />
+                <button id="btn-toggle-chat-pw-vis" type="button" title="Eingabe ein-/ausblenden" class="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md text-slate-400 hover:text-slate-700 flex items-center justify-center transition">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div id="chat-unlock-error" class="hidden text-[11px] font-semibold text-rose-600 px-1"></div>
+              <button type="submit" class="w-full py-2 rounded-xl bg-[#006DB7] hover:bg-[#005996] text-white font-bold text-xs shadow-xs transition">
+                KI-Coach freischalten
+              </button>
+            </form>
+            <p class="text-[10.5px] text-slate-400 leading-snug">
+              Blockprogrammierung, Hub-Steuerung und Aufgaben funktionieren jederzeit ohne Code.
+            </p>
+          </div>
+        </div>
+
+        <!-- Freigeschalteter KI-Chat-Bereich -->
+        <div id="chat-unlocked-body" class="hidden flex-1 flex flex-col min-h-0">
         <!-- Eine einzige integrierte Aufgaben-Karte (Auswahl + Auftrag ohne doppelten Titel) -->
         <div class="px-3 pt-2.5 pb-1 shrink-0">
           <div class="bg-white border border-slate-200/90 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.03)] overflow-hidden">
@@ -1360,6 +1427,7 @@
               <span>Senden</span>
             </button>
           </form>
+        </div>
         </div>
       </div>
 
@@ -2103,6 +2171,10 @@
     activeCategory: "motors",
     leftOpen: true,
     rightOpen: true,
+    varDrawerOpen: false,
+    liveVars: null,
+    lastCompiledVarNames: [],
+    lastUploadedVarNames: [],
     zoom: 1,
     panX: 0,
     panY: 0,
@@ -2905,10 +2977,13 @@
   const SPIKE_COLOR_ID_MAP = {
     0: "Schwarz",
     1: "Violett",
+    2: "Violett",
     3: "Blau",
     4: "Blau",
+    5: "Grün",
     6: "Grün",
     7: "Gelb",
+    8: "Orange",
     9: "Rot",
     10: "Weiß"
   };
@@ -3113,12 +3188,33 @@
             }
           } else if (id === 0x21) {
             const text = new TextDecoder().decode(msg.slice(1)).replace(/\0/g, "");
-            const clean = text.trim();
+            const rawLines = text.split(/\r?\n/);
+            const visibleLines = [];
+            let varsUpdated = false;
+            for (const rawLine of rawLines) {
+              const ln = rawLine.trim();
+              if (!ln) continue;
+              if (ln.startsWith("@V:")) {
+                const vals = ln.slice(3).split("|");
+                const names = state.lastUploadedVarNames.length ? state.lastUploadedVarNames : state.lastCompiledVarNames;
+                if (names.length) {
+                  if (!state.liveVars) state.liveVars = {};
+                  names.forEach((vn, idx) => {
+                    if (vals[idx] !== undefined) state.liveVars[vn] = vals[idx];
+                  });
+                  varsUpdated = true;
+                }
+              } else {
+                visibleLines.push(ln);
+              }
+            }
+            if (varsUpdated) updateVariablesUI();
+            const clean = visibleLines.join("\n").trim();
             if (clean) {
               this.log(`[Hub-Konsole] ${clean}`);
               appendSimLog(`🤖 Hub: ${clean}`);
               if (/traceback|error|exception|fehler|hinweis:/i.test(clean)) {
-                const firstLine = clean.split(/\r?\n/).find(l => l.trim()) || clean;
+                const firstLine = visibleLines[0] || clean;
                 showToast(`🤖 Hub: ${firstLine.slice(0, 120)}`, "warn");
               }
             }
@@ -3457,6 +3553,7 @@
       }
     });
     const vars = Array.from(varSet);
+    if (typeof state !== "undefined") state.lastCompiledVarNames = vars;
     const hats = blocks.filter(b => BLOCK_DEFS[b.type]?.shape === "hat");
 
     const PERSISTENT_TYPES = new Set([
@@ -3541,7 +3638,7 @@
     if (needsMove || needsMotors) lines.push("move_speed = 525", "move_speed_pct = 50", "_move_speed_explicit = False");
     if (needsMove) lines.push("wheel_cm = 17.5", "_pair_ports = (port.A, port.B)", "_pair_explicit = False", "_paired_active = None", "_last_move = (0, 1)");
     if (needsMatrixCtrl) lines.push("_matrix_base = [0] * 25");
-    if (needsTimer) lines.push("timer_start = time.ticks_ms()");
+    if (needsTimer) lines.push("timer_start = 0");
     if (needsBroadcast) lines.push("_msg_counts = {}", "_msg_running = {}");
 
     lines.push(
@@ -3560,7 +3657,7 @@
         "def resolve_sensor(p, target_id, label):",
         "    if dev_id(p) == target_id: return p",
         "    matches = [(n, q) for n, q in _ALL_PORTS if dev_id(q) == target_id]",
-        "    if len(matches) == 1:",
+        "    if matches:",
         "        warn_once('as_' + str(target_id), 'Auto-Sensor: ' + label + ' an Port ' + matches[0][0])",
         "        return matches[0][1]",
         "    warn_once('ms_' + str(target_id) + '_' + str(p), 'Hinweis: Kein ' + label + ' an Port ' + _PORT_NAMES.get(p, '?'))",
@@ -3572,6 +3669,24 @@
         "def read_color(p):",
         "    sp = resolve_sensor(p, 61, 'Farbsensor')",
         "    return color_sensor.color(sp) if sp is not None else -1",
+        "def is_green_sensor(q):",
+        "    c = color_sensor.color(q)",
+        "    if c in (color.GREEN, color.TURQUOISE): return True",
+        "    if c in (-1, 0):",
+        "        try:",
+        "            r, g, b, _ = color_sensor.rgbi(q)",
+        "            return g > 60 and g * 100 > r * 125 and g * 100 > b * 120",
+        "        except Exception: pass",
+        "    return False",
+        "def match_color(p, targets):",
+        "    chk = is_green_sensor if (color.GREEN in targets) else (lambda q: color_sensor.color(q) in targets)",
+        "    if dev_id(p) == 61: return chk(p)",
+        "    matches = [(n, q) for n, q in _ALL_PORTS if dev_id(q) == 61]",
+        "    if matches:",
+        "        warn_once('as_61', 'Auto-Sensor: Farbsensor an Port ' + ', '.join(n for n, _ in matches))",
+        "        return any(chk(q) for _, q in matches)",
+        "    warn_once('ms_61_' + str(p), 'Hinweis: Kein Farbsensor an Port ' + _PORT_NAMES.get(p, '?'))",
+        "    return False",
         "def read_refl(p):",
         "    sp = resolve_sensor(p, 61, 'Farbsensor')",
         "    return color_sensor.reflection(sp) if sp is not None else 0"
@@ -3624,7 +3739,14 @@
       );
     }
     if (needsTimer) {
-      lines.push("def elapsed_sec():", "    return time.ticks_diff(time.ticks_ms(), timer_start) / 1000.0");
+      lines.push(
+        "def now_ms():",
+        "    return time.ticks_ms() if hasattr(time, 'ticks_ms') else int(time.time() * 1000)",
+        "timer_start = now_ms()",
+        "def elapsed_sec():",
+        "    n = now_ms()",
+        "    return (time.ticks_diff(n, timer_start) if hasattr(time, 'ticks_diff') else (n - timer_start)) / 1000.0"
+      );
     }
     if (needsNote) {
       lines.push("def note_to_hz(note):", "    return max(80, min(4000, int(440 * (2 ** (((float(note) + sound_pitch / 10.0) - 69.0) / 12.0)))))");
@@ -4036,9 +4158,10 @@
     }
 
     function pyReadColorMatchExpr(portExpr, colorName) {
-      if (colorName === "Blau") return `(read_color(${portExpr}) in (color.BLUE, color.AZURE))`;
-      if (colorName === "Violett") return `(read_color(${portExpr}) in (color.MAGENTA, color.PURPLE))`;
-      return `(read_color(${portExpr}) == ${PY_COLOR_MAP[colorName] || "color.RED"})`;
+      if (colorName === "Grün") return `match_color(${portExpr}, (color.GREEN, color.TURQUOISE))`;
+      if (colorName === "Blau") return `match_color(${portExpr}, (color.BLUE, color.AZURE))`;
+      if (colorName === "Violett") return `match_color(${portExpr}, (color.MAGENTA, color.PURPLE))`;
+      return `match_color(${portExpr}, (${PY_COLOR_MAP[colorName] || "color.RED"},))`;
     }
 
     function compileBool(b) {
@@ -4255,7 +4378,7 @@
         } else if (b.type === "var_change") {
           out.push(`${indent}${safePyVar(p.name)} += ${compileExpr(b, "val")}`);
         } else if (b.type === "sensor_timer_reset") {
-          out.push(`${indent}timer_start = time.ticks_ms()`);
+          out.push(`${indent}timer_start = now_ms()`);
         } else if (b.type === "sensor_yaw_reset") {
           out.push(`${indent}motion_sensor.reset_yaw(0)`);
         } else if (b.type === "stop_other") {
@@ -4415,7 +4538,28 @@
       lines.push(`        print('FEHLER ${fn}:', _e)`);
     });
 
-    if (hasPersistentBlock && startHats.length && !eventHats.length) {
+    const emitVarMonitor = Boolean(vars.length && (startHats.length || eventHats.length));
+    if (emitVarMonitor) {
+      const pyVarList = "[" + vars.map(safePyVar).join(", ") + "]";
+      fnNames.push("_var_monitor");
+      lines.push(
+        "",
+        "async def _var_monitor():",
+        "    _last = None",
+        "    while not _stop_all:",
+        `        _cur = ${pyVarList}`,
+        "        if _cur != _last:",
+        "            _last = _cur",
+        "            print('@V:' + '|'.join(str(x).replace('|', '/').replace('\\n', ' ') for x in _cur))",
+        ...(!eventHats.length ? [
+        hasPersistentBlock
+          ? "        if _done_mains >= _total_mains and not _active_outputs:"
+          : "        if _done_mains >= _total_mains:",
+        "            break"
+        ] : []),
+        "        await runloop.sleep_ms(250)"
+      );
+    } else if (hasPersistentBlock && startHats.length && !eventHats.length) {
       fnNames.push("_keep_alive_guard");
       lines.push(
         "",
@@ -4724,6 +4868,7 @@
     if (emptyHint) {
       emptyHint.classList.toggle("hidden", blocks.length > 0 || state.level === "python");
     }
+    updateVariablesUI();
   }
 
   function applyWorldTransform() {
@@ -4781,20 +4926,98 @@
       }
       return `<span title="Port ${p}: ${dev.type} (${dev.info})" class="px-1.5 h-5 rounded inline-flex items-center justify-center bg-[#3B8EEA] text-white font-bold text-[10px]">${p}·${dev.type.slice(0, 3)}</span>`;
     }).join("");
+    updateVariablesUI();
+  }
+
+  function setVarDrawerOpen(open) {
+    state.varDrawerOpen = Boolean(open);
+    const panel = document.getElementById("var-monitor-panel");
+    const toggleBtn = document.getElementById("btn-toggle-var-drawer");
+    const tabIcon = document.getElementById("var-drawer-tab-icon");
+    const tabLabel = document.getElementById("var-drawer-tab-label");
+    const countBadge = document.getElementById("var-drawer-count");
+    const grip = document.getElementById("var-drawer-grip");
+    if (!panel || !toggleBtn) return;
+
+    panel.classList.toggle("hidden", !state.varDrawerOpen);
+    if (tabIcon) tabIcon.classList.toggle("hidden", state.varDrawerOpen);
+    if (tabLabel) tabLabel.classList.toggle("hidden", state.varDrawerOpen);
+    if (grip) {
+      grip.classList.toggle("hidden", !state.varDrawerOpen);
+      grip.classList.toggle("inline-flex", state.varDrawerOpen);
+    }
+    if (state.varDrawerOpen) {
+      toggleBtn.className = "pointer-events-auto flex items-center justify-center bg-white/98 hover:bg-slate-50 border border-r-0 border-slate-200/90 rounded-l-xl shadow-md px-1.5 py-1 text-slate-400 transition mt-14";
+      if (countBadge) countBadge.classList.add("hidden");
+    } else {
+      toggleBtn.className = "pointer-events-auto flex items-center gap-1.5 bg-white/95 hover:bg-slate-50 border border-r-0 border-slate-200/90 rounded-l-2xl shadow-md px-2.5 py-2 text-slate-700 font-bold text-xs transition mt-2";
+    }
+    updateVariablesUI();
   }
 
   function updateVariablesUI() {
-    const vars = currentProject().variables;
-    const keys = Object.keys(vars);
-    const card = document.getElementById("variables-card");
-    const list = document.getElementById("variables-list");
-    if (!card || !list) return;
-    if (!keys.length) {
-      card.classList.add("hidden");
-      return;
+    const proj = currentProject();
+    const savedVars = proj?.variables || {};
+    const nameSet = new Set(Object.keys(savedVars));
+    (proj?.blocks || []).forEach(b => {
+      if ((b.type === "var_get" || b.type === "var_set" || b.type === "var_change") && b.params?.name) {
+        nameSet.add(b.params.name);
+      }
+    });
+    const keys = Array.from(nameSet).sort((a, b) => a.localeCompare(b, "de", { sensitivity: "base" }));
+
+    const countBadge = document.getElementById("var-drawer-count");
+    if (countBadge) {
+      countBadge.textContent = String(keys.length);
+      countBadge.classList.toggle("hidden", state.varDrawerOpen || keys.length === 0);
     }
-    card.classList.remove("hidden");
-    list.innerHTML = keys.map(k => `<div class="flex justify-between bg-white px-2 py-1 rounded border border-orange-200"><span>${esc(k)}</span><strong>${esc(vars[k])}</strong></div>`).join("");
+
+    const liveBadge = document.getElementById("var-drawer-live-badge");
+    const isHubLive = Boolean(SpikeBLE.connected && SpikeBLE.slotProgramRunning);
+    if (liveBadge) {
+      liveBadge.classList.toggle("hidden", !isHubLive);
+      liveBadge.classList.toggle("inline-flex", isHubLive);
+    }
+
+    const list = document.getElementById("variables-list");
+    if (list) {
+      if (!keys.length) {
+        list.innerHTML = `
+          <div class="text-center py-3 px-2">
+            <div class="text-xs font-semibold text-slate-500">Noch keine Variablen im Projekt</div>
+            <button id="btn-quick-add-var" type="button" class="mt-2 px-3 py-1.5 rounded-lg bg-[#FF8C1A] hover:brightness-105 text-white font-bold text-[11.5px] shadow-sm transition">+ Variable erstellen</button>
+          </div>
+        `;
+      } else {
+        const liveMap = state.liveVars;
+        list.innerHTML = keys.map(k => {
+          const rawVal = (liveMap && k in liveMap) ? liveMap[k] : (savedVars[k] ?? 0);
+          return `
+            <div class="flex items-center justify-between gap-2 rounded-full pl-3.5 pr-1.5 py-1.5 shadow-sm" style="background:#FF8C1A;">
+              <span class="text-[12.5px] font-bold text-white truncate" title="${esc(k)}">${esc(k)}</span>
+              <span class="bg-white text-slate-800 font-extrabold text-[12.5px] tabular-nums rounded-full px-3 py-0.5 min-w-[70px] text-center shadow-inner shrink-0">${esc(rawVal)}</span>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    const sensorStrip = document.getElementById("var-monitor-sensors");
+    if (sensorStrip) {
+      const activePorts = SpikeBLE.connected
+        ? ["A", "B", "C", "D", "E", "F"].filter(p => SpikeBLE.ports[p])
+        : [];
+      if (activePorts.length) {
+        sensorStrip.classList.remove("hidden");
+        sensorStrip.innerHTML = activePorts.map(p => {
+          const d = SpikeBLE.ports[p];
+          return `<span class="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[10.5px] font-semibold text-slate-700"><strong class="text-[#006DB7]">${p}</strong> ${esc(d.type)}: ${esc(d.info)}</span>`;
+        }).join("");
+      } else {
+        sensorStrip.classList.add("hidden");
+        sensorStrip.innerHTML = "";
+      }
+    }
   }
 
   function updateRunStatusUI(text, mode = "idle") {
@@ -6445,8 +6668,11 @@
         params.name = item.dataset.varname;
       }
       if ((type === "var_set" || type === "var_change")) {
-        const firstVar = Object.keys(currentProject().variables)[0];
-        if (firstVar) params.name = firstVar;
+        const curVars = currentProject().variables || {};
+        if (!params.name || !(params.name in curVars)) {
+          const firstVar = Object.keys(curVars)[0];
+          if (firstVar) params.name = firstVar;
+        }
       }
 
       const newBlock = {
@@ -6468,7 +6694,7 @@
     // --- 2) BLOCK AUF DER ARBEITSFLÄCHE ZIEHEN (mit 5px-Schwelle gegen versehentliches Lösen) ---
     document.getElementById("canvas-viewport").addEventListener("pointerdown", (e) => {
       if (e.button !== 0) return;
-      if (e.target.closest(".param-input, .port-trigger, .bool-slot.empty, button, select, input, #tm-stage-card, #python-view")) return;
+      if (e.target.closest(".param-input, .port-trigger, .bool-slot.empty, button, select, input, #tm-stage-card, #var-monitor-drawer, #python-view")) return;
       closePopovers();
 
       const blkEl = e.target.closest("#canvas-world .spike-block");
@@ -6939,9 +7165,12 @@
           : `📤 Sende Programm an SPIKE Hub (Slot ${state.slot})…`);
         try {
           const code = generatePythonCode();
+          state.lastUploadedVarNames = [...(state.lastCompiledVarNames || [])];
+          state.liveVars = {};
           const preEl = document.getElementById("python-code-pre");
           if (preEl) preEl.textContent = code;
           await SpikeBLE.uploadAndRunPython(code, state.slot, true);
+          updateVariablesUI();
           if (token === state.runToken) {
             updateRunStatusUI("● Läuft auf Hub", "running");
             appendSimLog(`▶ Programm (${activeStartHats.length} Startblöcke) läuft parallel auf dem SPIKE Hub (Slot ${state.slot})`);
@@ -7728,6 +7957,27 @@
     document.getElementById("btn-play").addEventListener("click", () => runProgram());
     document.getElementById("btn-stop").addEventListener("click", () => stopProgram(true));
 
+    // Aufklappbares Variablen-Menü auf der Arbeitsfläche
+    document.getElementById("btn-toggle-var-drawer")?.addEventListener("click", () => {
+      setVarDrawerOpen(!state.varDrawerOpen);
+    });
+    document.getElementById("btn-close-var-drawer")?.addEventListener("click", () => {
+      setVarDrawerOpen(false);
+    });
+    document.getElementById("variables-list")?.addEventListener("click", (e) => {
+      if (e.target.closest("#btn-quick-add-var")) {
+        if (!state.leftOpen) {
+          state.leftOpen = true;
+          document.getElementById("left-sidebar").classList.remove("hidden");
+          document.getElementById("btn-expand-left-pill").classList.add("hidden");
+        }
+        state.activeCategory = "variables";
+        renderCategoryRail();
+        renderPalette();
+        setTimeout(() => document.getElementById("inp-new-var")?.focus(), 40);
+      }
+    });
+
     // Teachable Machine Schwellenwert-Slider
     const threshSlider = document.getElementById("tm-thresh-slider");
     threshSlider.value = Math.round(state.tmThreshold * 100);
@@ -7841,6 +8091,7 @@
       state.undoStack = [];
       state.redoStack = [];
       state.selectedBlockId = null;
+      state.liveVars = null;
       AICoach.setActiveTask("", false);
       AICoach.clearChat();
       if (typeof AIProgramBuilder !== "undefined") AIProgramBuilder.lock(true);
@@ -8062,6 +8313,110 @@ Regeln:
 - Antworte immer auf Deutsch, neugierig, wertschätzend und kurz (max. 5–7 Sätze).
 - Greife das aktuelle Blockprogramm konkret auf, lobe funktionierende Ideen und schlage 1–2 spannende Erweiterungen oder Experimente mit Sensoren, Schleifen, Licht/Klang oder KI-Gesten vor.
 - Stelle eine offene Designfrage, die zum eigenen Ausprobieren anregt.`
+  };
+
+  const AI_CHAT_UNLOCK_KEY = "spike_ki_chat_unlocked_v1";
+  const AI_CHAT_CODE_HASH = "a07a13a3-dd9f8f6e";
+
+  const AIChatGate = {
+    hashCode(raw) {
+      let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+      const salted = "spike-ki-diss-2026::" + String(raw || "").trim() + "::v1";
+      for (let i = 0; i < salted.length; i++) {
+        const c = salted.charCodeAt(i);
+        h1 ^= c;
+        h1 = Math.imul(h1, 0x01000193) >>> 0;
+        h2 = (Math.imul(h2 ^ c, 0x85ebca6b) + (i * 0xc2b2ae35)) >>> 0;
+      }
+      return h1.toString(16).padStart(8, "0") + "-" + h2.toString(16).padStart(8, "0");
+    },
+
+    isUnlocked() {
+      try {
+        return sessionStorage.getItem(AI_CHAT_UNLOCK_KEY) === "1";
+      } catch {
+        return false;
+      }
+    },
+
+    isApiAuthorized() {
+      return this.isUnlocked() || (typeof AIProgramBuilder !== "undefined" && AIProgramBuilder.isUnlocked());
+    },
+
+    syncUI() {
+      const unlocked = this.isUnlocked();
+      const gate = document.getElementById("chat-lock-gate");
+      const body = document.getElementById("chat-unlocked-body");
+      const cfgBtn = document.getElementById("btn-open-ai-config");
+      const clearBtn = document.getElementById("btn-clear-chat");
+      const lockBtn = document.getElementById("btn-lock-chat");
+      const errEl = document.getElementById("chat-unlock-error");
+      if (gate) gate.classList.toggle("hidden", unlocked);
+      if (body) body.classList.toggle("hidden", !unlocked);
+      if (cfgBtn) cfgBtn.classList.toggle("hidden", !unlocked);
+      if (clearBtn) clearBtn.classList.toggle("hidden", !unlocked);
+      if (lockBtn) lockBtn.classList.toggle("hidden", !unlocked);
+      if (errEl && unlocked) {
+        errEl.textContent = "";
+        errEl.classList.add("hidden");
+      }
+    },
+
+    unlock(rawCode) {
+      if (this.hashCode(rawCode) !== AI_CHAT_CODE_HASH) return false;
+      try { sessionStorage.setItem(AI_CHAT_UNLOCK_KEY, "1"); } catch {}
+      logResearch("ai_chat_unlocked");
+      this.syncUI();
+      showToast("KI-Coach für diese Sitzung freigeschaltet ✨", "ok");
+      setTimeout(() => document.getElementById("chat-input")?.focus(), 40);
+      return true;
+    },
+
+    lock(silent = false) {
+      const wasUnlocked = this.isUnlocked();
+      try { sessionStorage.removeItem(AI_CHAT_UNLOCK_KEY); } catch {}
+      const inp = document.getElementById("chat-unlock-input");
+      if (inp) {
+        inp.value = "";
+        inp.type = "password";
+      }
+      this.syncUI();
+      if (wasUnlocked) {
+        logResearch("ai_chat_locked");
+        if (!silent) showToast("KI-Coach wieder gesperrt 🔒", "info");
+      }
+    },
+
+    init() {
+      const form = document.getElementById("chat-unlock-form");
+      const inp = document.getElementById("chat-unlock-input");
+      const errEl = document.getElementById("chat-unlock-error");
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const ok = this.unlock(inp?.value || "");
+        if (!ok) {
+          if (errEl) {
+            errEl.textContent = "Falscher Zugangscode – bitte erneut versuchen.";
+            errEl.classList.remove("hidden");
+          }
+          if (inp) {
+            inp.focus();
+            inp.select();
+          }
+        } else if (inp) {
+          inp.value = "";
+        }
+      });
+      document.getElementById("btn-toggle-chat-pw-vis")?.addEventListener("click", () => {
+        if (!inp) return;
+        inp.type = inp.type === "password" ? "text" : "password";
+        inp.focus();
+      });
+      document.getElementById("btn-lock-chat")?.addEventListener("click", () => {
+        this.lock(false);
+      });
+      this.syncUI();
+    }
   };
 
   const AICoach = {
@@ -8644,6 +8999,9 @@ Regeln:
     },
 
     async callProvider(cfg, messages, systemPrompt, timeoutMs = 28000, opts = {}) {
+      if (typeof AIChatGate !== "undefined" && !AIChatGate.isApiAuthorized()) {
+        throw new Error("KI-Zugang ist passwortgeschützt. Bitte zuerst den Zugangscode im KI-Coach eingeben.");
+      }
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       const temperature = opts.temperature ?? 0.65;
@@ -8856,6 +9214,11 @@ Regeln:
     },
 
     async handleUserQuestion(question) {
+      if (typeof AIChatGate !== "undefined" && !AIChatGate.isUnlocked()) {
+        AIChatGate.syncUI();
+        showToast("Bitte zuerst den Zugangscode für den KI-Coach eingeben.", "warn");
+        return;
+      }
       if (this.busy) return;
       const q = String(question || "").trim();
       if (!q) return;
@@ -8955,6 +9318,10 @@ Regeln:
     },
 
     openConfigModal(initialTab = "connection") {
+      if (initialTab === "connection" && typeof AIChatGate !== "undefined" && !AIChatGate.isApiAuthorized()) {
+        showToast("KI-Einstellungen sind geschützt – gib zuerst den Zugangscode im KI-Coach ein.", "warn");
+        return;
+      }
       const modal = document.getElementById("ai-config-modal");
       document.getElementById("ai-provider-select").value = this.config.provider || "offline";
       document.getElementById("ai-style-select").value = this.config.style || "socratic";
@@ -9182,6 +9549,11 @@ Regeln:
     async testConnection() {
       const cfg = this.readModalConfig();
       const fb = document.getElementById("ai-test-feedback");
+      if (typeof AIChatGate !== "undefined" && !AIChatGate.isApiAuthorized()) {
+        fb.className = "text-xs font-semibold text-rose-600";
+        fb.textContent = "🔒 Bitte zuerst den Zugangscode im KI-Coach eingeben.";
+        return;
+      }
       if (cfg.provider === "offline") {
         fb.className = "text-xs font-semibold text-emerald-700";
         fb.textContent = "✅ Lokaler Offline-Coach ist jederzeit sofort einsatzbereit.";
@@ -10853,6 +11225,7 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
       state.undoStack = [];
       state.redoStack = [];
       state.selectedBlockId = null;
+      state.liveVars = null;
 
       const proj = state.projects[idx];
       if (proj.taskId && AICoach.tasks.some(t => t.id === proj.taskId)) {
@@ -11210,12 +11583,14 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
   window.addEventListener("load", () => {
     restoreFromStorage();
     AICoach.init();
+    AIChatGate.init();
     AIProgramBuilder.init();
     renderTabs();
     renderPalette();
     renderCanvas();
     applyWorldTransform();
     updateHubDashboard();
+    setVarDrawerOpen(false);
     updateVariablesUI();
     setupInteractions();
     setupModalsAndControls();
