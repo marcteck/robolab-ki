@@ -809,6 +809,102 @@
       pointer-events: none;
     }
 
+    /* KI-Chat Seitenleisten-Größenregler (Slider-Griff an der linken Kante) */
+    #right-resize-handle {
+      position: absolute;
+      left: -6px;
+      top: 0;
+      bottom: 0;
+      width: 12px;
+      z-index: 35;
+      cursor: col-resize;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      outline: none;
+    }
+    #right-resize-handle::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: transparent;
+      transition: background-color 0.14s ease;
+    }
+    #right-resize-handle:hover::before,
+    #right-resize-handle:focus-visible::before,
+    #right-resize-handle.is-resizing::before {
+      background: #006DB7;
+    }
+    #right-resize-grip {
+      position: relative;
+      z-index: 1;
+      width: 10px;
+      height: 54px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
+    }
+    #right-resize-grip .grip-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 9999px;
+      background: #94a3b8;
+      transition: background-color 0.14s ease;
+    }
+    #right-resize-handle:hover #right-resize-grip,
+    #right-resize-handle:focus-visible #right-resize-grip,
+    #right-resize-handle.is-resizing #right-resize-grip {
+      background: #EFF6FF;
+      border-color: #006DB7;
+      box-shadow: 0 2px 8px rgba(0, 109, 183, 0.25);
+      transform: scaleX(1.1);
+    }
+    #right-resize-handle:hover #right-resize-grip .grip-dot,
+    #right-resize-handle:focus-visible #right-resize-grip .grip-dot,
+    #right-resize-handle.is-resizing #right-resize-grip .grip-dot {
+      background: #006DB7;
+    }
+    #right-resize-badge {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.24);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+    #right-resize-handle.is-resizing #right-resize-badge {
+      opacity: 1;
+    }
+    body.is-resizing-right,
+    body.is-resizing-right * {
+      cursor: col-resize !important;
+      user-select: none !important;
+      -webkit-user-select: none !important;
+    }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
   </style>
@@ -1319,10 +1415,21 @@
     </main>
 
     <!-- ZONE 3: EINKLAPPBARE RECHTE SEITENLEISTE (IM INTEGRIERTEN LEGO SPIKE DESIGN) -->
-    <aside id="right-sidebar" class="w-[336px] bg-[#F7F9FC] border-l border-slate-200/90 shadow-[-2px_0_12px_rgba(15,23,42,0.03)] flex flex-col shrink-0 z-20 transition-all duration-150">
+    <aside id="right-sidebar" class="relative bg-[#F7F9FC] border-l border-slate-200/90 shadow-[-2px_0_12px_rgba(15,23,42,0.03)] flex flex-col shrink-0 z-20" style="width: 336px;">
+      <!-- Zieh-Slider zum stufenlosen Anpassen der KI-Chat-Breite (Doppelklick: Standardbreite) -->
+      <div id="right-resize-handle" role="separator" aria-orientation="vertical" aria-label="Breite des KI-Chats anpassen" aria-valuemin="260" aria-valuemax="720" aria-valuenow="336" tabindex="0" title="Ziehen zum Anpassen der Breite • Doppelklick für Standardbreite">
+        <div id="right-resize-grip" aria-hidden="true">
+          <span class="grip-dot"></span>
+          <span class="grip-dot"></span>
+          <span class="grip-dot"></span>
+          <span class="grip-dot"></span>
+        </div>
+        <span id="right-resize-badge" aria-hidden="true">336 px</span>
+      </div>
+
       <!-- Einheitliche 44px Panel-Kopfzeile (passend zur linken Block-Palette) -->
-      <div class="h-11 px-3 border-b border-slate-200/90 flex items-center justify-between bg-white shrink-0 gap-2">
-        <div id="rtab-switcher" class="flex items-center p-0 rounded-lg text-[11.5px] font-semibold transition">
+      <div class="h-11 px-2.5 border-b border-slate-200/90 flex items-center justify-between bg-white shrink-0 gap-1.5">
+        <div id="rtab-switcher" class="flex items-center min-w-0 p-0 rounded-lg text-[11.5px] font-semibold transition">
           <button id="btn-rtab-chat" type="button" data-rtab="chat" class="rtab-btn inline-flex items-center gap-1.5 px-1.5 py-1 rounded-md text-[#006DB7] font-bold whitespace-nowrap transition select-none">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             <span>KI-Coach</span>
@@ -1354,8 +1461,8 @@
       <!-- Tab 1: Integrierter KI-Lern- & Debugging-Chat -->
       <div id="rtab-chat" class="flex-1 flex flex-col min-h-0">
         <!-- Passwortschutz für den KI-Chat (verhindert unbefugten Token-Verbrauch) -->
-        <div id="chat-lock-gate" class="flex-1 flex flex-col items-center justify-center p-5 text-center">
-          <div class="w-full max-w-[280px] bg-white border border-slate-200/90 rounded-2xl p-5 shadow-[0_2px_10px_rgba(15,23,42,0.04)] flex flex-col items-center gap-3">
+        <div id="chat-lock-gate" class="flex-1 flex flex-col items-center justify-center p-4 text-center">
+          <div class="w-full max-w-[320px] bg-white border border-slate-200/90 rounded-2xl p-5 shadow-[0_2px_10px_rgba(15,23,42,0.04)] flex flex-col items-center gap-3">
             <div class="w-11 h-11 rounded-2xl bg-[#006DB7]/10 text-[#006DB7] flex items-center justify-center">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </div>
@@ -2186,6 +2293,7 @@
     activeCategory: "motors",
     leftOpen: true,
     rightOpen: true,
+    rightWidth: 336,
     varDrawerOpen: false,
     liveVars: null,
     lastCompiledVarNames: [],
@@ -6233,6 +6341,7 @@
     document.getElementById("btn-expand-left-pill").addEventListener("click", () => toggleLeftSidebar(true));
     document.getElementById("btn-collapse-right").addEventListener("click", () => toggleRightSidebar(false));
     document.getElementById("btn-expand-right").addEventListener("click", () => toggleRightSidebar(true));
+    setupRightSidebarResize();
 
     document.querySelectorAll(".level-btn").forEach(btn => {
       btn.addEventListener("click", () => setEditorLevel(btn.dataset.level, true));
@@ -6936,6 +7045,152 @@
     });
   }
 
+  const RIGHT_WIDTH_KEY = "spike_ki_right_width_v1";
+  const RIGHT_WIDTH_DEFAULT = 336;
+  const RIGHT_WIDTH_MIN = 260;
+  const RIGHT_WIDTH_MAX = 720;
+
+  function getRightSidebarMaxWidth() {
+    const vw = Math.max(0, window.innerWidth || 1280);
+    const leftW = state.leftOpen ? 396 : 82;
+    const avail = vw - leftW - 280;
+    return Math.max(RIGHT_WIDTH_MIN, Math.min(RIGHT_WIDTH_MAX, avail));
+  }
+
+  function applyRightSidebarWidth(px, persist = false) {
+    const maxW = getRightSidebarMaxWidth();
+    const numeric = Number(px);
+    const base = Number.isFinite(numeric) ? numeric : RIGHT_WIDTH_DEFAULT;
+    const clamped = Math.round(Math.max(RIGHT_WIDTH_MIN, Math.min(maxW, base)));
+    const side = document.getElementById("right-sidebar");
+    if (side) side.style.width = `${clamped}px`;
+    const handle = document.getElementById("right-resize-handle");
+    if (handle) {
+      handle.setAttribute("aria-valuemin", String(RIGHT_WIDTH_MIN));
+      handle.setAttribute("aria-valuemax", String(maxW));
+      handle.setAttribute("aria-valuenow", String(clamped));
+    }
+    const badge = document.getElementById("right-resize-badge");
+    if (badge) badge.textContent = `${clamped} px`;
+    if (persist) {
+      state.rightWidth = clamped;
+      try { localStorage.setItem(RIGHT_WIDTH_KEY, String(clamped)); } catch (_) {}
+    }
+    return clamped;
+  }
+
+  function restoreRightSidebarWidth() {
+    let saved = RIGHT_WIDTH_DEFAULT;
+    try {
+      const raw = localStorage.getItem(RIGHT_WIDTH_KEY);
+      if (raw !== null) {
+        const parsed = Number(raw);
+        if (Number.isFinite(parsed) && parsed >= RIGHT_WIDTH_MIN) {
+          saved = Math.min(RIGHT_WIDTH_MAX, Math.round(parsed));
+        }
+      }
+    } catch (_) {}
+    state.rightWidth = saved;
+    return applyRightSidebarWidth(saved, false);
+  }
+
+  function setupRightSidebarResize() {
+    const handle = document.getElementById("right-resize-handle");
+    const side = document.getElementById("right-sidebar");
+    if (!handle || !side) return;
+
+    let dragging = false;
+    let moved = false;
+    let activePointerId = null;
+    let startX = 0;
+    let startWidth = RIGHT_WIDTH_DEFAULT;
+    let lastApplied = RIGHT_WIDTH_DEFAULT;
+
+    const finishDrag = (persist) => {
+      if (!dragging) return;
+      dragging = false;
+      handle.classList.remove("is-resizing");
+      document.body.classList.remove("is-resizing-right");
+      if (activePointerId !== null) {
+        try { handle.releasePointerCapture?.(activePointerId); } catch (_) {}
+        activePointerId = null;
+      }
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerCancel);
+      if (persist && moved) {
+        applyRightSidebarWidth(lastApplied, true);
+      }
+      moved = false;
+    };
+
+    const onPointerMove = (e) => {
+      if (!dragging) return;
+      if (activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+      const dx = startX - e.clientX;
+      if (Math.abs(dx) >= 1) moved = true;
+      lastApplied = applyRightSidebarWidth(startWidth + dx, false);
+    };
+
+    const onPointerUp = (e) => {
+      if (activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+      finishDrag(true);
+    };
+
+    const onPointerCancel = (e) => {
+      if (activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+      finishDrag(true);
+    };
+
+    handle.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const rectW = side.getBoundingClientRect ? side.getBoundingClientRect().width : 0;
+      startWidth = rectW > 0 ? rectW : (parseFloat(side.style.width) || state.rightWidth || RIGHT_WIDTH_DEFAULT);
+      startX = e.clientX;
+      lastApplied = Math.round(startWidth);
+      dragging = true;
+      moved = false;
+      activePointerId = e.pointerId !== undefined ? e.pointerId : null;
+      handle.classList.add("is-resizing");
+      document.body.classList.add("is-resizing-right");
+      const badge = document.getElementById("right-resize-badge");
+      if (badge) badge.textContent = `${lastApplied} px`;
+      if (activePointerId !== null) {
+        try { handle.setPointerCapture?.(activePointerId); } catch (_) {}
+      }
+      window.addEventListener("pointermove", onPointerMove);
+      window.addEventListener("pointerup", onPointerUp);
+      window.addEventListener("pointercancel", onPointerCancel);
+    });
+
+    handle.addEventListener("dblclick", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      applyRightSidebarWidth(RIGHT_WIDTH_DEFAULT, true);
+    });
+
+    handle.addEventListener("keydown", (e) => {
+      const step = e.shiftKey ? 48 : 24;
+      const cur = parseFloat(side.style.width) || state.rightWidth || RIGHT_WIDTH_DEFAULT;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        applyRightSidebarWidth(cur + step, true);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        applyRightSidebarWidth(cur - step, true);
+      } else if (e.key === "Home" || e.key === "0") {
+        e.preventDefault();
+        applyRightSidebarWidth(RIGHT_WIDTH_DEFAULT, true);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (state.rightOpen) applyRightSidebarWidth(state.rightWidth || RIGHT_WIDTH_DEFAULT, false);
+    });
+  }
+
   function toggleLeftSidebar(open) {
     state.leftOpen = open;
     const side = document.getElementById("left-sidebar");
@@ -6944,6 +7199,7 @@
     side.style.width = open ? "396px" : "82px";
     pane.classList.toggle("hidden", !open);
     pill.classList.toggle("hidden", open);
+    if (state.rightOpen) applyRightSidebarWidth(state.rightWidth || RIGHT_WIDTH_DEFAULT, false);
   }
 
   function toggleRightSidebar(open) {
@@ -6952,6 +7208,7 @@
     const expBtn = document.getElementById("btn-expand-right");
     expBtn.classList.toggle("hidden", open);
     expBtn.classList.toggle("inline-flex", !open);
+    if (open) applyRightSidebarWidth(state.rightWidth || RIGHT_WIDTH_DEFAULT, false);
   }
 
   function setZoom(z) {
@@ -11700,6 +11957,7 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
   // =========================================================================
   window.addEventListener("load", () => {
     restoreFromStorage();
+    restoreRightSidebarWidth();
     AICoach.init();
     AIChatGate.init();
     AIProgramBuilder.init();
