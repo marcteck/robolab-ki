@@ -47,37 +47,73 @@
       background-size: 22px 22px;
     }
 
-    /* Startseiten-Bauplan-Hero (Graphit-Schiefer + CAD-Draufsicht-Roboter, ohne Blau/LEGO) */
+    /* Startseiten-Bauplan-Hero (Klassisch Blaupause + Eis-Blau + CAD-Draufsicht-Roboter) */
     .robolab-bp-hero {
-      background: linear-gradient(135deg, #181C24 0%, #232936 56%, #1B202B 100%);
-      border-color: #333C4D;
+      background: linear-gradient(135deg, #102E5C 0%, #174485 52%, #11356B 100%);
+      border-color: #2E62AD;
     }
     .robolab-bp-grid {
       background-image:
-        linear-gradient(to right, rgba(226, 232, 240, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(226, 232, 240, 0.06) 1px, transparent 1px),
-        linear-gradient(to right, rgba(226, 232, 240, 0.14) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(226, 232, 240, 0.14) 1px, transparent 1px);
+        linear-gradient(to right, rgba(226, 238, 252, 0.075) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 238, 252, 0.075) 1px, transparent 1px),
+        linear-gradient(to right, rgba(226, 238, 252, 0.17) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 238, 252, 0.17) 1px, transparent 1px);
       background-size: 14px 14px, 14px 14px, 70px 70px, 70px 70px;
     }
-    .robolab-cad-main { stroke: #F1F5F9; fill: none; }
-    .robolab-cad-mid { stroke: rgba(226, 232, 240, 0.68); fill: none; }
-    .robolab-cad-dim { stroke: rgba(148, 163, 184, 0.42); fill: none; }
-    .robolab-cad-accent { stroke: #E8A87C; fill: none; }
-    .robolab-cad-soft { fill: rgba(255, 255, 255, 0.05); stroke: #F1F5F9; }
-    .robolab-cad-accent-fill { fill: rgba(232, 168, 124, 0.12); stroke: #E8A87C; }
+    .robolab-cad-main { stroke: #F8FAFC; fill: none; }
+    .robolab-cad-mid { stroke: rgba(241, 245, 249, 0.72); fill: none; }
+    .robolab-cad-dim { stroke: rgba(226, 238, 252, 0.40); fill: none; }
+    .robolab-cad-accent { stroke: #93C5FD; fill: none; }
+    .robolab-cad-soft { fill: rgba(255, 255, 255, 0.065); stroke: #F8FAFC; }
+    .robolab-cad-accent-fill { fill: rgba(147, 197, 253, 0.14); stroke: #93C5FD; }
     .robolab-cad-txt {
-      fill: rgba(226, 232, 240, 0.72);
+      fill: rgba(241, 245, 249, 0.74);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 8.2px;
       letter-spacing: 0.03em;
     }
     .robolab-cad-txt-accent {
-      fill: #E8A87C;
+      fill: #93C5FD;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 8.2px;
       font-weight: 600;
       letter-spacing: 0.03em;
+    }
+
+    /* Bearbeitungshistorie / Zeitreise-Modus (Diff-Hervorhebung & Nur-Ansicht-Schutz) */
+    .history-replay-readonly #canvas-world .param-input,
+    .history-replay-readonly #canvas-world .port-trigger,
+    .history-replay-readonly #canvas-world .bool-slot {
+      pointer-events: none !important;
+    }
+    .history-diff-added {
+      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.85)) !important;
+      outline: 2.5px solid #10B981 !important;
+      outline-offset: 2px;
+    }
+    .history-diff-changed {
+      filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.8)) !important;
+      outline: 2.5px solid #F59E0B !important;
+      outline-offset: 2px;
+    }
+    .history-scrubber-input {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(147, 197, 253, 0.25);
+      outline: none;
+    }
+    .history-scrubber-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: #93C5FD;
+      border: 2px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
     }
 
     /* =====================================================================
@@ -1023,22 +1059,22 @@
         <!-- ANSICHT 1: ÜBERSICHT (LIEBEVOLLE WILLKOMMENSKARTE + MISSIONEN + WERKBANK) -->
         <section id="home-view-start" class="flex flex-col gap-7">
 
-          <!-- 1) Eigenständige Bauplan-Willkommenskarte (Graphit-Schiefer + CAD-Draufsicht-Roboter) -->
-          <div class="robolab-bp-hero relative rounded-3xl border shadow-lg shadow-slate-950/10 overflow-hidden">
+          <!-- 1) Eigenständige Bauplan-Willkommenskarte (Klassisch Blaupause + Eis-Blau + CAD-Draufsicht-Roboter) -->
+          <div class="robolab-bp-hero relative rounded-3xl border shadow-lg shadow-blue-950/15 overflow-hidden">
             <div class="robolab-bp-grid relative z-10 flex flex-col md:flex-row items-center justify-between gap-4 px-6 py-7 sm:px-9 sm:py-8">
               <!-- Technische Ecken-Passermarken -->
-              <span class="pointer-events-none absolute top-3 left-3 w-3.5 h-3.5 border-t border-l border-slate-400/40"></span>
-              <span class="pointer-events-none absolute top-3 right-3 w-3.5 h-3.5 border-t border-r border-slate-400/40"></span>
-              <span class="pointer-events-none absolute bottom-3 left-3 w-3.5 h-3.5 border-b border-l border-slate-400/40"></span>
-              <span class="pointer-events-none absolute bottom-3 right-3 w-3.5 h-3.5 border-b border-r border-slate-400/40"></span>
+              <span class="pointer-events-none absolute top-3 left-3 w-3.5 h-3.5 border-t border-l border-blue-200/40"></span>
+              <span class="pointer-events-none absolute top-3 right-3 w-3.5 h-3.5 border-t border-r border-blue-200/40"></span>
+              <span class="pointer-events-none absolute bottom-3 left-3 w-3.5 h-3.5 border-b border-l border-blue-200/40"></span>
+              <span class="pointer-events-none absolute bottom-3 right-3 w-3.5 h-3.5 border-b border-r border-blue-200/40"></span>
 
               <div class="w-full md:w-[45%] flex flex-col items-start gap-4 z-10">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.08] border border-slate-200/25 text-slate-100 text-[11px] font-bold">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#E8A87C]"></span>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/25 text-slate-50 text-[11px] font-bold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#93C5FD]"></span>
                     Forschungsprototyp
                   </span>
-                  <span class="font-mono text-[10.5px] text-slate-300/80">
+                  <span class="font-mono text-[10.5px] text-blue-100/80">
                     BLE · SPIKE Prime / Essential kompatibel
                   </span>
                 </div>
@@ -1046,19 +1082,19 @@
                 <div>
                   <h1 class="text-3xl sm:text-4xl tracking-tight leading-[1.12] text-white">
                     <span class="font-semibold text-white/90">Willkommen im</span><br/>
-                    <span class="font-black text-[#E8A87C]">RoboLab KI</span>
+                    <span class="font-black text-[#93C5FD]">RoboLab KI</span>
                   </h1>
-                  <p class="text-sm sm:text-[15px] text-slate-300 mt-2.5 leading-relaxed max-w-md">
+                  <p class="text-sm sm:text-[15px] text-blue-100/85 mt-2.5 leading-relaxed max-w-md">
                     Plane Abläufe mit Programmierblöcken, steuere deinen Roboter per Bluetooth und löse Forschungsaufgaben Schritt für Schritt.
                   </p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3 pt-1">
-                  <button id="btn-home-hero-new" type="button" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-[#181C24] font-extrabold text-xs tracking-wide shadow-sm inline-flex items-center gap-2 transition">
+                  <button id="btn-home-hero-new" type="button" class="px-5 py-2.5 rounded-xl bg-white hover:bg-blue-50 text-[#102E5C] font-extrabold text-xs tracking-wide shadow-sm inline-flex items-center gap-2 transition">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                     <span>Neues Projekt starten</span>
                   </button>
-                  <button id="btn-home-hero-tasks" type="button" class="px-5 py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] border border-slate-200/30 text-slate-100 font-bold text-xs tracking-wide inline-flex items-center gap-1.5 transition">
+                  <button id="btn-home-hero-tasks" type="button" class="px-5 py-2.5 rounded-xl bg-white/[0.09] hover:bg-white/[0.16] border border-white/30 text-white font-bold text-xs tracking-wide inline-flex items-center gap-1.5 transition">
                     <span>Alle Aufgaben entdecken</span>
                     <span aria-hidden="true">→</span>
                   </button>
@@ -1070,7 +1106,7 @@
                 <svg id="home-hero-artwork" viewBox="0 0 540 280" class="w-full max-w-[540px] h-auto max-h-[280px] select-none pointer-events-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RoboLab KI – Technischer Bauplan eines Forschungs-Fahrroboters in Draufsicht">
                   <defs>
                     <pattern id="robolab-cad-hatch-rover" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                      <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(203, 213, 225, 0.42)" stroke-width="1.1" />
+                      <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(241, 245, 249, 0.44)" stroke-width="1.1" />
                     </pattern>
                   </defs>
 
@@ -1160,7 +1196,7 @@
                     <rect x="219" y="131" width="56" height="30" rx="3" class="robolab-cad-dim" stroke-width="0.85" />
                     <g fill="none" stroke="rgba(226, 232, 240, 0.68)" stroke-width="0.85">
                       <circle cx="231" cy="139" r="1.8" /><circle cx="241" cy="139" r="1.8" /><circle cx="251" cy="139" r="1.8" /><circle cx="261" cy="139" r="1.8" />
-                      <circle cx="231" cy="146" r="1.8" /><circle cx="241" cy="146" r="1.8" stroke="#E8A87C" /><circle cx="251" cy="146" r="1.8" stroke="#E8A87C" /><circle cx="261" cy="146" r="1.8" />
+                      <circle cx="231" cy="146" r="1.8" /><circle cx="241" cy="146" r="1.8" stroke="#93C5FD" /><circle cx="251" cy="146" r="1.8" stroke="#93C5FD" /><circle cx="261" cy="146" r="1.8" />
                       <circle cx="231" cy="153" r="1.8" /><circle cx="241" cy="153" r="1.8" /><circle cx="251" cy="153" r="1.8" /><circle cx="261" cy="153" r="1.8" />
                     </g>
                     <circle cx="179" cy="146" r="5" class="robolab-cad-mid" stroke-width="1" />
@@ -1401,6 +1437,11 @@
         <button id="btn-redo" type="button" title="Wiederherstellen (⇧⌘Z)" class="p-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
         </button>
+        <button id="btn-open-history" type="button" title="Bearbeitungshistorie & Zeitreise öffnen (alle Projektschritte rekonstruieren)" class="px-2 py-1 rounded-lg bg-slate-50 hover:bg-blue-50 hover:text-[#102E5C] border border-slate-200/80 text-[11.5px] font-semibold transition inline-flex items-center gap-1 whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+          <span class="hidden lg:inline">Verlauf</span>
+          <span id="history-count-pill" class="min-w-[18px] px-1 py-0.2 rounded-full bg-slate-200/90 text-slate-700 text-[10px] font-extrabold text-center tabular-nums">1</span>
+        </button>
         <span class="w-px h-4 bg-slate-200 mx-0.5"></span>
         <button id="btn-export-json" type="button" title="Aktuelles Projekt, Blöcke & Protokoll als JSON herunterladen" class="px-2 py-1 rounded-lg bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200/80 text-[11.5px] font-semibold transition inline-flex items-center gap-1 whitespace-nowrap">
           <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1508,10 +1549,82 @@
         </div>
       </div>
 
+      <!-- BEARBEITUNGSHISTORIE / ZEITREISE-STEUERLEISTE (NICHT-DESTRUKTIVE REKONSTRUKTION) -->
+      <div id="history-replay-bar" class="hidden shrink-0 bg-[#102E5C] text-white border-b border-[#2E62AD] px-3.5 py-2 flex flex-col gap-2 z-20 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/12 border border-[#93C5FD]/40 text-[#93C5FD] text-[11px] font-extrabold shrink-0">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+              <span>Zeitreise</span>
+            </span>
+            <span id="history-step-badge" class="text-xs font-extrabold text-white tabular-nums shrink-0">Schritt 1 / 1</span>
+            <span id="history-step-time" class="font-mono text-[11px] text-blue-200/90 shrink-0">00:00:00 · +00:00</span>
+            <span id="history-step-label" class="text-xs font-semibold text-blue-50 truncate max-w-[320px]">Projekt gestartet</span>
+            <span id="history-step-diff" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-white/10 text-[10.5px] font-bold text-[#93C5FD] shrink-0"></span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btn-history-toggle-list" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] font-bold text-white transition">
+              📋 Schrittliste
+            </button>
+            <button id="btn-history-restore" type="button" title="Diesen historischen Stand als neuen aktuellen Stand übernehmen (Verlauf bleibt vollständig erhalten)" class="px-2.5 py-1 rounded-lg bg-[#93C5FD] hover:bg-blue-200 text-[#102E5C] text-[11px] font-extrabold shadow-xs disabled:opacity-40 disabled:cursor-not-allowed transition">
+              ↺ Stand wiederherstellen
+            </button>
+            <button id="btn-history-close" type="button" title="Zeitreise beenden und zum aktuellen Stand zurückkehren (Esc)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-rose-500/80 border border-white/20 text-[11px] font-bold text-white transition">
+              ✕ Beenden
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1 bg-white/10 rounded-lg p-0.5 border border-white/15 shrink-0">
+            <button id="btn-history-first" type="button" title="Zum ersten Schritt (Pos1)" class="w-7 h-6 rounded-md hover:bg-white/15 text-xs font-bold flex items-center justify-center transition">⏮</button>
+            <button id="btn-history-prev" type="button" title="1 Schritt zurück (←)" class="w-7 h-6 rounded-md hover:bg-white/15 text-xs font-bold flex items-center justify-center transition">◀</button>
+            <button id="btn-history-play" type="button" title="Verlauf automatisch abspielen / pausieren (Leertaste)" class="px-2.5 h-6 rounded-md bg-white text-[#102E5C] hover:bg-blue-50 text-[11px] font-extrabold flex items-center gap-1 transition">▶ Abspielen</button>
+            <button id="btn-history-next" type="button" title="1 Schritt vor (→)" class="w-7 h-6 rounded-md hover:bg-white/15 text-xs font-bold flex items-center justify-center transition">▶</button>
+            <button id="btn-history-last" type="button" title="Zum aktuellsten Schritt (Ende)" class="w-7 h-6 rounded-md hover:bg-white/15 text-xs font-bold flex items-center justify-center transition">⏭</button>
+          </div>
+
+          <select id="history-speed-select" title="Abspielgeschwindigkeit" class="bg-white/10 border border-white/20 text-white rounded-lg px-2 py-1 text-[11px] font-bold focus:outline-none">
+            <option value="1400" class="text-slate-900">1× Normal</option>
+            <option value="750" selected class="text-slate-900">2× Zügig</option>
+            <option value="350" class="text-slate-900">4× Zeitraffer</option>
+          </select>
+
+          <input id="history-scrubber" type="range" min="0" max="0" value="0" aria-label="Zeitreise-Schieberegler durch Bearbeitungsschritte" class="history-scrubber-input flex-1 min-w-[140px]" />
+
+          <span id="history-step-metrics" class="font-mono text-[11px] text-blue-100/90 whitespace-nowrap shrink-0">1 Block · 1 am Start</span>
+        </div>
+      </div>
+
       <!-- Arbeitsfläche (Canvas mit Pan & Zoom) -->
       <div id="canvas-viewport" class="flex-1 relative overflow-hidden canvas-grid cursor-grab">
         <!-- Welt-Container mit exakter Pan+Zoom-Transformation -->
         <div id="canvas-world" class="absolute left-0 top-0 w-0 h-0 overflow-visible origin-top-left" style="transform: translate(0px, 0px) scale(1);"></div>
+
+        <!-- CHRONOLOGISCHE SCHRITTLISTE (SCHWEBEND LINKS ÜBER ARBEITSFLÄCHE IM ZEITREISE-MODUS) -->
+        <div id="history-timeline-panel" class="hidden absolute top-3 left-3 bottom-16 w-[310px] max-w-[calc(100%-24px)] bg-white/98 backdrop-blur-sm border border-slate-200/90 rounded-2xl shadow-[0_12px_32px_rgba(15,23,42,0.16)] flex flex-col overflow-hidden z-[26]">
+          <div class="px-3.5 py-2.5 border-b border-slate-200/80 bg-slate-50/90 flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-[#174485] shrink-0"></span>
+              <span class="text-xs font-extrabold text-slate-800 truncate">Bearbeitungshistorie</span>
+            </div>
+            <button id="btn-close-history-list" type="button" title="Schrittliste einklappen" class="w-6 h-6 rounded-lg hover:bg-slate-200/70 text-slate-500 hover:text-slate-900 text-xs font-bold flex items-center justify-center transition">✕</button>
+          </div>
+          <!-- Filter-Leiste für schnelle Auswertung -->
+          <div class="px-2.5 py-1.5 border-b border-slate-100 bg-white flex items-center gap-1 shrink-0 text-[10.5px]">
+            <button type="button" data-hfilter="all" class="hfilter-btn px-2 py-0.5 rounded-md font-bold bg-[#102E5C] text-white transition">Alle</button>
+            <button type="button" data-hfilter="edit" class="hfilter-btn px-2 py-0.5 rounded-md font-semibold text-slate-600 hover:bg-slate-100 transition">Blöcke</button>
+            <button type="button" data-hfilter="run" class="hfilter-btn px-2 py-0.5 rounded-md font-semibold text-slate-600 hover:bg-slate-100 transition">▶ Starts</button>
+            <button type="button" data-hfilter="chat" class="hfilter-btn px-2 py-0.5 rounded-md font-semibold text-slate-600 hover:bg-slate-100 transition">💬 KI</button>
+          </div>
+          <!-- Scrollbare Revisionsliste -->
+          <div id="history-timeline-list" class="flex-1 overflow-y-auto p-2 flex flex-col gap-1.5"></div>
+          <!-- Direkter Forschungs-Export -->
+          <div class="p-2.5 border-t border-slate-200/80 bg-slate-50/90 flex items-center gap-1.5 shrink-0">
+            <button id="btn-history-export-csv" type="button" class="flex-1 py-1.5 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] shadow-2xs transition">📑 Verlauf (CSV)</button>
+            <button id="btn-history-export-json" type="button" class="flex-1 py-1.5 px-2.5 rounded-lg bg-[#102E5C] hover:bg-[#174485] text-white font-bold text-[11px] shadow-2xs transition">💾 Projekt (JSON)</button>
+          </div>
+        </div>
 
         <!-- Dezenter Hinweis bei komplett leerer Programmierfläche -->
         <div id="empty-canvas-hint" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center p-6 z-10">
@@ -1999,7 +2112,11 @@
         <input id="research-participant-input" type="text" placeholder="z. B. VP_01_GruppeA" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-indigo-500" />
       </label>
       <div id="research-stats-grid" class="grid grid-cols-3 gap-2 text-center text-xs"></div>
-      <div class="flex flex-wrap gap-2 pt-1">
+      <button id="btn-research-open-history" type="button" class="w-full py-2 px-3 rounded-xl bg-[#102E5C] hover:bg-[#174485] text-white font-extrabold text-xs shadow-sm inline-flex items-center justify-center gap-2 transition">
+        <svg class="w-4 h-4 text-[#93C5FD]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+        <span>Bearbeitungshistorie &amp; Zeitreise-Rekonstruktion öffnen</span>
+      </button>
+      <div class="flex flex-wrap gap-2 pt-0.5">
         <button id="btn-research-export-json" type="button" class="flex-1 py-2 px-3 rounded-xl bg-[#4338CA] hover:bg-[#3730A3] text-white font-bold text-xs shadow">💾 Projekt & Log (JSON)</button>
         <button id="btn-research-export-csv" type="button" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow">📑 Prozessdaten (CSV)</button>
         <button id="btn-research-export-py" type="button" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs shadow">🐍 Python (.py)</button>
@@ -2623,6 +2740,24 @@
         }
       ];
     }
+    const initBlocksClone = JSON.parse(JSON.stringify(blocks));
+    const initVarsClone = { ...variables };
+    const initEntry = {
+      id: uid("rev_"),
+      ts: now,
+      action: "session_start",
+      kind: "init",
+      label: taskId === "task_akku" ? "Projekt gestartet (Akku-Vorlage)" : "Projekt gestartet (Ausgangsstand)",
+      detail: { name, taskId: taskId || "" },
+      stats: {
+        blocks: initBlocksClone.length,
+        connected: initBlocksClone.length,
+        loose: 0,
+        vars: Object.keys(initVarsClone).length
+      },
+      blocks: initBlocksClone,
+      variables: initVarsClone
+    };
     return {
       id: "proj-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
       name,
@@ -2632,6 +2767,7 @@
       updatedAt: now,
       blocks,
       variables,
+      editHistory: [initEntry],
       sessionLog: [
         { ts: now, action: "session_start", detail: { name, taskId: taskId || "" } }
       ]
@@ -2645,6 +2781,9 @@
     const tpl = createAkkuStarterTemplate();
     p.blocks = tpl.blocks;
     p.variables = tpl.variables;
+    if (typeof HistoryManager !== "undefined") {
+      HistoryManager.record("template_loaded", { taskId: "task_akku", title: "Akku-Problem Vorlage" }, { forceMilestone: true });
+    }
     saveToStorageNow();
     updateVariablesUI();
     renderPalette();
@@ -2676,6 +2815,7 @@
     updatedAt: "",
     blocks: [],
     variables: {},
+    editHistory: [],
     sessionLog: []
   };
 
@@ -2750,6 +2890,14 @@
     return EMPTY_PROJECT_FALLBACK;
   }
 
+  function getRenderProject() {
+    if (typeof HistoryManager !== "undefined" && HistoryManager.active) {
+      const preview = HistoryManager.getActivePreviewProject();
+      if (preview) return preview;
+    }
+    return currentProject();
+  }
+
   function touchCurrentProject() {
     if (hasActiveProject()) {
       state.projects[state.activeProjectIdx].updatedAt = new Date().toISOString();
@@ -2772,7 +2920,7 @@
   let saveTimer = null;
   function saveToStorageNow() {
     clearTimeout(saveTimer);
-    try {
+    const write = () => {
       const payload = {
         projects: state.projects,
         activeProjectIdx: state.activeProjectIdx,
@@ -2780,7 +2928,18 @@
         tmThreshold: state.tmThreshold
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-    } catch {}
+    };
+    try {
+      write();
+    } catch (err) {
+      // Speicherplatz-Schutz bei sehr langen Sitzungen: älteste redundante Verschiebungen straffen
+      try {
+        if (typeof HistoryManager !== "undefined") {
+          HistoryManager.compactForStorageQuota();
+          write();
+        }
+      } catch {}
+    }
   }
 
   function scheduleSave(touch = true) {
@@ -2833,6 +2992,37 @@
         if (!idSet.has(b.inputs[k])) delete b.inputs[k];
       });
     });
+
+    // Bearbeitungshistorie (editHistory) normalisieren & für Altprojekte Ausgangsstand anlegen
+    if (!Array.isArray(p.editHistory)) p.editHistory = [];
+    p.editHistory = p.editHistory
+      .filter(e => e && typeof e === "object" && Array.isArray(e.blocks))
+      .map(e => ({
+        id: typeof e.id === "string" && e.id ? e.id : uid("rev_"),
+        ts: e.ts || p.createdAt || fallbackTs,
+        action: e.action || "edit",
+        kind: e.kind || "edit",
+        label: e.label || "Bearbeitungsschritt",
+        detail: (e.detail && typeof e.detail === "object") ? e.detail : {},
+        stats: (e.stats && typeof e.stats === "object")
+          ? e.stats
+          : { blocks: e.blocks.length, connected: e.blocks.length, loose: 0, vars: Object.keys(e.variables || {}).length },
+        blocks: e.blocks,
+        variables: (e.variables && typeof e.variables === "object") ? e.variables : {}
+      }));
+    if (!p.editHistory.length) {
+      p.editHistory.push({
+        id: uid("rev_"),
+        ts: p.createdAt || fallbackTs,
+        action: "session_start",
+        kind: "init",
+        label: "Ausgangsstand",
+        detail: { name: p.name },
+        stats: { blocks: p.blocks.length, connected: p.blocks.length, loose: 0, vars: Object.keys(p.variables || {}).length },
+        blocks: JSON.parse(JSON.stringify(p.blocks)),
+        variables: { ...(p.variables || {}) }
+      });
+    }
     return p;
   }
 
@@ -3434,7 +3624,7 @@
   }
 
   function varSel(b, key) {
-    const existing = Object.keys(currentProject().variables);
+    const existing = Object.keys((b.id === "tpl" ? currentProject() : getRenderProject()).variables || {});
     let cur = b.params[key];
     if (b.id === "tpl") {
       cur = existing[0] || "Zähler";
@@ -3455,7 +3645,7 @@
   function num(b, key) {
     const isTpl = b.id === "tpl";
     const childId = !isTpl && b.inputs ? b.inputs[key] : null;
-    const child = childId ? currentProject().blocks.find(x => x.id === childId) : null;
+    const child = childId ? getRenderProject().blocks.find(x => x.id === childId) : null;
     const slotAttrs = isTpl ? "" : `data-drop-slot="1" data-slot-kind="reporter" data-parent-id="${b.id}" data-input-key="${key}"`;
     if (child) {
       return `<span class="slot-wrapper reporter-slot filled" ${slotAttrs}>${renderInlineBlockHTML(child)}</span>`;
@@ -3466,7 +3656,7 @@
   function txt(b, key) {
     const isTpl = b.id === "tpl";
     const childId = !isTpl && b.inputs ? b.inputs[key] : null;
-    const child = childId ? currentProject().blocks.find(x => x.id === childId) : null;
+    const child = childId ? getRenderProject().blocks.find(x => x.id === childId) : null;
     const slotAttrs = isTpl ? "" : `data-drop-slot="1" data-slot-kind="reporter" data-parent-id="${b.id}" data-input-key="${key}"`;
     if (child) {
       return `<span class="slot-wrapper reporter-slot filled" ${slotAttrs}>${renderInlineBlockHTML(child)}</span>`;
@@ -3477,7 +3667,7 @@
   function boolSlot(b, key) {
     const isTpl = b.id === "tpl";
     const childId = !isTpl && b.inputs ? b.inputs[key] : null;
-    const child = childId ? currentProject().blocks.find(x => x.id === childId) : null;
+    const child = childId ? getRenderProject().blocks.find(x => x.id === childId) : null;
     const slotAttrs = isTpl ? "" : `data-drop-slot="1" data-slot-kind="bool" data-parent-id="${b.id}" data-input-key="${key}"`;
     if (child) {
       return `<span class="slot-wrapper bool-slot filled" ${slotAttrs}>${renderInlineBlockHTML(child)}</span>`;
@@ -4069,7 +4259,7 @@
   };
 
   function generatePythonCode(projOverride = null) {
-    const proj = projOverride || currentProject();
+    const proj = projOverride || (typeof getRenderProject === "function" ? getRenderProject() : currentProject());
     const blocks = proj.blocks || [];
     const varSet = new Set(Object.keys(proj.variables || {}));
     blocks.forEach(b => {
@@ -4078,7 +4268,8 @@
       }
     });
     const vars = Array.from(varSet);
-    if (!projOverride && typeof state !== "undefined") state.lastCompiledVarNames = vars;
+    const inReplay = typeof HistoryManager !== "undefined" && HistoryManager.active;
+    if (!projOverride && !inReplay && typeof state !== "undefined") state.lastCompiledVarNames = vars;
     const hats = blocks.filter(b => BLOCK_DEFS[b.type]?.shape === "hat");
 
     const PERSISTENT_TYPES = new Set([
@@ -5165,8 +5356,13 @@
           showToast(`Variable „${raw}“ existiert bereits.`, "warn");
           return;
         }
+        if (typeof HistoryManager !== "undefined" && HistoryManager.active) {
+          showToast("Beende zuerst die Zeitreise, um Variablen zu bearbeiten.", "info");
+          return;
+        }
         currentProject().variables[raw] = 0;
         logResearch("var_create", { name: raw });
+        if (typeof HistoryManager !== "undefined") HistoryManager.record("var_create", { name: raw });
         saveToStorageNow();
         inp.value = "";
         updateVariablesUI();
@@ -5398,17 +5594,19 @@
     const label = renderLabelForBlock(b, def);
     const iconHtml = renderBlockIconHTML(b.type, b.cat);
     const selCls = state.selectedBlockId === b.id ? "selected" : "";
+    const diffCls = (typeof HistoryManager !== "undefined" && HistoryManager.active) ? HistoryManager.getBlockDiffClass(b.id) : "";
     const varsStyle = `--blk-bg:${cat.color}; --blk-border:${cat.border}; color:${cat.text}; z-index:${zIdx};`;
+    const renderBlocks = getRenderProject().blocks;
 
     if (def.shape === "c-block" || def.shape === "c-else-block") {
-      const firstChild = b.childId ? currentProject().blocks.find(x => x.id === b.childId) : null;
+      const firstChild = b.childId ? renderBlocks.find(x => x.id === b.childId) : null;
       const childHTML = firstChild
         ? renderChainInnerHTML(firstChild)
         : `<span class="text-[11px] text-slate-400 italic font-semibold pointer-events-none">+ Block hier reinziehen</span>`;
 
       let elseSection = "";
       if (def.shape === "c-else-block") {
-        const firstElse = b.elseId ? currentProject().blocks.find(x => x.id === b.elseId) : null;
+        const firstElse = b.elseId ? renderBlocks.find(x => x.id === b.elseId) : null;
         const elseHTML = firstElse
           ? renderChainInnerHTML(firstElse)
           : `<span class="text-[11px] text-slate-400 italic font-semibold pointer-events-none">+ Sonst-Block hier reinziehen</span>`;
@@ -5422,7 +5620,7 @@
       }
 
       return `
-        <div id="blk-${b.id}" data-id="${b.id}" class="spike-block c-block ${selCls}" style="${varsStyle}">
+        <div id="blk-${b.id}" data-id="${b.id}" class="spike-block c-block ${selCls} ${diffCls}" style="${varsStyle}">
           <div class="c-header"><span class="c-seam-cover"></span><div class="blk-row">${iconHtml}${label}</div></div>
           <div class="c-middle">
             <div class="c-spine"></div>
@@ -5436,7 +5634,7 @@
 
     if (def.shape === "bool") {
       return `
-        <div id="blk-${b.id}" data-id="${b.id}" class="spike-block bool-shape ${selCls}" style="${varsStyle}">
+        <div id="blk-${b.id}" data-id="${b.id}" class="spike-block bool-shape ${selCls} ${diffCls}" style="${varsStyle}">
           <div class="bool-inner">${iconHtml}${label}</div>
         </div>
       `;
@@ -5444,14 +5642,14 @@
 
     const startCls = b.type === "when_start" ? "is-start-hat" : "";
     return `
-      <div id="blk-${b.id}" data-id="${b.id}" class="spike-block ${shapeClass(def)} ${startCls} ${selCls}" style="${varsStyle}">
+      <div id="blk-${b.id}" data-id="${b.id}" class="spike-block ${shapeClass(def)} ${startCls} ${selCls} ${diffCls}" style="${varsStyle}">
         <div class="blk-row">${iconHtml}${label}</div>
       </div>
     `;
   }
 
   function renderChainInnerHTML(startBlock) {
-    const blocks = currentProject().blocks;
+    const blocks = getRenderProject().blocks;
     const chain = [];
     let cur = startBlock;
     const visited = new Set();
@@ -5479,7 +5677,7 @@
 
   function renderCanvas(excludeRootId = null) {
     const world = document.getElementById("canvas-world");
-    const blocks = currentProject().blocks;
+    const blocks = getRenderProject().blocks;
     const childSet = getNonRootSet(blocks);
     const excluded = excludeRootId ? collectSubtreeIds(excludeRootId, blocks) : new Set();
 
@@ -5583,7 +5781,8 @@
   }
 
   function updateVariablesUI() {
-    const proj = currentProject();
+    const inReplay = typeof HistoryManager !== "undefined" && HistoryManager.active;
+    const proj = getRenderProject();
     const savedVars = proj?.variables || {};
     const nameSet = new Set(Object.keys(savedVars));
     (proj?.blocks || []).forEach(b => {
@@ -5616,7 +5815,7 @@
           </div>
         `;
       } else {
-        const liveMap = state.liveVars;
+        const liveMap = inReplay ? null : state.liveVars;
         list.innerHTML = keys.map(k => {
           const rawVal = (liveMap && k in liveMap) ? liveMap[k] : (savedVars[k] ?? 0);
           return `
@@ -7121,6 +7320,7 @@
         }
         playSnapClick();
         logResearch("bool_quick_insert", { label: preset.label });
+        if (typeof HistoryManager !== "undefined") HistoryManager.record("bool_quick_insert", { label: preset.label });
         pop.classList.add("hidden");
         renderCanvas();
       });
@@ -7147,6 +7347,7 @@
   }
 
   function tidyBlocks() {
+    if (typeof HistoryManager !== "undefined" && HistoryManager.active) return;
     const blocks = currentProject().blocks;
     const childSet = getNonRootSet(blocks);
     const roots = blocks.filter(b => !childSet.has(b.id));
@@ -7172,6 +7373,7 @@
     state.panX = 0;
     state.panY = 0;
     state.zoom = 1;
+    if (typeof HistoryManager !== "undefined") HistoryManager.record("tidy_blocks", { stacks: roots.length });
     applyWorldTransform();
     renderCanvas();
     showToast("Blöcke sauber angeordnet ✨", "ok");
@@ -7248,6 +7450,7 @@
     affected.forEach(b => { b.params.name = newName; });
 
     logResearch("var_rename", { from: oldName, to: newName, updatedBlocks: affected.length });
+    if (typeof HistoryManager !== "undefined") HistoryManager.record("var_rename", { from: oldName, to: newName });
     saveToStorageNow();
     updateVariablesUI();
     renderPalette();
@@ -7279,6 +7482,7 @@
     });
 
     logResearch("var_delete", { name: varName, affectedBlocks: used.length });
+    if (typeof HistoryManager !== "undefined") HistoryManager.record("var_delete", { name: varName });
     saveToStorageNow();
     updateVariablesUI();
     renderPalette();
@@ -7399,16 +7603,22 @@
     });
 
     function performUndo() {
+      if (typeof HistoryManager !== "undefined" && HistoryManager.active) return;
       if (!hasActiveProject() || !state.undoStack.length) return;
       state.redoStack.push(JSON.stringify(currentProject().blocks));
       currentProject().blocks = JSON.parse(state.undoStack.pop());
+      logResearch("undo");
+      if (typeof HistoryManager !== "undefined") HistoryManager.record("undo", {});
       renderCanvas();
       scheduleSave();
     }
     function performRedo() {
+      if (typeof HistoryManager !== "undefined" && HistoryManager.active) return;
       if (!hasActiveProject() || !state.redoStack.length) return;
       state.undoStack.push(JSON.stringify(currentProject().blocks));
       currentProject().blocks = JSON.parse(state.redoStack.pop());
+      logResearch("redo");
+      if (typeof HistoryManager !== "undefined") HistoryManager.record("redo", {});
       renderCanvas();
       scheduleSave();
     }
@@ -7438,6 +7648,10 @@
           closePopovers();
           return;
         }
+        if (typeof HistoryManager !== "undefined" && HistoryManager.active) {
+          HistoryManager.close();
+          return;
+        }
         if (typeof AIProgramBuilder !== "undefined") AIProgramBuilder.closeUnlockModal();
         HomeManager.closeNewProjectModal();
         HomeManager.closeDeleteModal();
@@ -7448,6 +7662,13 @@
         return;
       }
       if (HomeManager.isOpen) return;
+      if (typeof HistoryManager !== "undefined" && HistoryManager.active && !inInput) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); HistoryManager.stepBy(-1); return; }
+        if (e.key === "ArrowRight") { e.preventDefault(); HistoryManager.stepBy(1); return; }
+        if (e.key === "Home") { e.preventDefault(); HistoryManager.goTo(0); return; }
+        if (e.key === "End") { e.preventDefault(); HistoryManager.goToLast(); return; }
+        if (e.code === "Space") { e.preventDefault(); HistoryManager.togglePlay(); return; }
+      }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
         if (inInput) return;
         e.preventDefault();
@@ -7462,11 +7683,14 @@
         return;
       }
       if ((e.key === "Delete" || e.key === "Backspace") && !inInput && state.selectedBlockId) {
+        if (typeof HistoryManager !== "undefined" && HistoryManager.active) return;
         e.preventDefault();
         pushUndo();
         const blk = currentProject().blocks.find(x => x.id === state.selectedBlockId);
-        logResearch("block_delete_key", { type: blk?.type });
+        const delType = blk?.type;
+        logResearch("block_delete_key", { type: delType });
         deleteSubtree(state.selectedBlockId);
+        if (typeof HistoryManager !== "undefined") HistoryManager.record("block_delete_key", { type: delType });
         renderCanvas();
       }
     });
@@ -7521,11 +7745,17 @@
               if (importedChat) AICoach.chatHistoryByProj[norm.id] = importedChat;
               HomeManager.openProject(state.projects.length - 1, true);
             } else {
+              if (typeof HistoryManager !== "undefined" && HistoryManager.active) HistoryManager.close(false);
               pushUndo();
               const cur = currentProject();
               cur.blocks = norm.blocks;
               cur.variables = norm.variables || {};
               if (Array.isArray(norm.sessionLog) && norm.sessionLog.length) cur.sessionLog = norm.sessionLog;
+              if (Array.isArray(proj.editHistory) && proj.editHistory.length) {
+                cur.editHistory = norm.editHistory;
+              } else if (typeof HistoryManager !== "undefined") {
+                HistoryManager.record("import_project", { name: norm.name }, { forceMilestone: true });
+              }
               if (norm.participantId) cur.participantId = norm.participantId;
               if (norm.taskId) {
                 cur.taskId = norm.taskId;
@@ -7537,6 +7767,7 @@
               renderPalette();
               renderCanvas();
               updateVariablesUI();
+              if (typeof HistoryManager !== "undefined") HistoryManager.updateBadge();
               centerOnStartBlock();
               saveToStorageNow();
             }
@@ -7565,20 +7796,29 @@
     document.body.addEventListener("input", (e) => {
       const inp = e.target.closest(".param-input");
       if (!inp) return;
+      if (typeof HistoryManager !== "undefined" && HistoryManager.active) return;
       const b = currentProject().blocks.find(x => x.id === inp.dataset.bid);
       if (!b) return;
       b.params[inp.dataset.key] = inp.type === "number" ? (inp.value === "" ? 0 : Number(inp.value)) : inp.value;
       document.getElementById("python-code-pre").textContent = generatePythonCode();
+      if (typeof HistoryManager !== "undefined") {
+        HistoryManager.scheduleParamRecord(b.id, b.type, inp.dataset.key, b.params[inp.dataset.key]);
+      }
       scheduleSave();
     });
     document.body.addEventListener("change", (e) => {
       const inp = e.target.closest(".param-input");
       if (!inp) return;
+      if (typeof HistoryManager !== "undefined" && HistoryManager.active) return;
       const b = currentProject().blocks.find(x => x.id === inp.dataset.bid);
       if (!b) return;
       pushUndo(inp.dataset.preSnap || null);
       b.params[inp.dataset.key] = inp.type === "number" ? Number(inp.value) : inp.value;
       logResearch("block_param_change", { block: b.type, key: inp.dataset.key, val: b.params[inp.dataset.key] });
+      if (typeof HistoryManager !== "undefined") {
+        HistoryManager.clearPendingParam();
+        HistoryManager.record("block_param_change", { bid: b.id, block: b.type, key: inp.dataset.key, val: b.params[inp.dataset.key] });
+      }
       document.getElementById("python-code-pre").textContent = generatePythonCode();
     });
 
@@ -7600,9 +7840,11 @@
       }
       const b = currentProject().blocks.find(x => x.id === bid);
       if (b) {
+        if (typeof HistoryManager !== "undefined" && HistoryManager.active) { closePopovers(); return; }
         pushUndo();
         b.params[key] = val;
         logResearch("block_param_change", { block: b.type, key, val });
+        if (typeof HistoryManager !== "undefined") HistoryManager.record("block_param_change", { bid: b.id, block: b.type, key, val });
         document.getElementById("python-code-pre").textContent = generatePythonCode();
         closePopovers();
         renderCanvas();
@@ -7715,14 +7957,17 @@
       const id = activeContextBlockId;
       document.getElementById("block-context-menu").classList.add("hidden");
 
+      if (typeof HistoryManager !== "undefined" && HistoryManager.active) return;
       if (act === "run") {
         const blk = currentProject().blocks.find(x => x.id === id);
         if (blk) runSingleStackFrom(blk);
       } else if (act === "duplicate") {
+        const origBlk = currentProject().blocks.find(x => x.id === id);
         pushUndo();
         const newId = duplicateSubtree(id);
         state.selectedBlockId = newId;
         logResearch("block_duplicate", { id });
+        if (typeof HistoryManager !== "undefined") HistoryManager.record("block_duplicate", { type: origBlk?.type });
         renderCanvas();
       } else if (act === "detach_single") {
         const blkEl = document.getElementById("blk-" + id);
@@ -7735,17 +7980,22 @@
           blk.y = (r.top - worldRect.top) / state.zoom + 18;
           detachSingleBlock(id);
           logResearch("block_detach_single", { type: blk.type });
+          if (typeof HistoryManager !== "undefined") HistoryManager.record("block_detach_single", { type: blk.type });
           renderCanvas();
         }
       } else if (act === "delete_single") {
+        const origBlk = currentProject().blocks.find(x => x.id === id);
         pushUndo();
         deleteSingleBlock(id);
         logResearch("block_delete_single", { id });
+        if (typeof HistoryManager !== "undefined") HistoryManager.record("block_delete_single", { type: origBlk?.type });
         renderCanvas();
       } else if (act === "delete_stack") {
+        const origBlk = currentProject().blocks.find(x => x.id === id);
         pushUndo();
         deleteSubtree(id);
         logResearch("block_delete_stack", { id });
+        if (typeof HistoryManager !== "undefined") HistoryManager.record("block_delete_stack", { type: origBlk?.type });
         renderCanvas();
       }
     });
@@ -7782,6 +8032,7 @@
           document.getElementById("port-popover").classList.add("hidden");
         }
         logResearch("port_change", { block: b.type, port: b.params[activePortTarget.key] });
+        if (typeof HistoryManager !== "undefined") HistoryManager.record("port_change", { bid: b.id, block: b.type, port: b.params[activePortTarget.key] });
         highlightSelectedPorts();
         renderCanvas();
       });
@@ -7798,6 +8049,8 @@
       if (b) {
         pushUndo();
         b.params[activePortTarget.key] = "A+B+C+D+E+F";
+        logResearch("port_change", { block: b.type, port: "A+B+C+D+E+F" });
+        if (typeof HistoryManager !== "undefined") HistoryManager.record("port_change", { bid: b.id, block: b.type, port: "A+B+C+D+E+F" });
         document.getElementById("port-popover").classList.add("hidden");
         renderCanvas();
       }
@@ -7806,6 +8059,10 @@
     // --- 1) BLOCK AUS DER PALETTE ZIEHEN ---
     document.getElementById("palette-list").addEventListener("pointerdown", (e) => {
       if (e.button !== 0) return;
+      if (typeof HistoryManager !== "undefined" && HistoryManager.active) {
+        if (e.target.closest(".palette-item")) showToast("Beende zuerst die Zeitreise, um neue Blöcke hinzuzufügen.", "info");
+        return;
+      }
       if (e.target.closest(".param-input, .port-trigger, .var-action-btn")) return;
       const item = e.target.closest(".palette-item");
       if (!item) return;
@@ -7860,11 +8117,11 @@
     // --- 2) BLOCK AUF DER ARBEITSFLÄCHE ZIEHEN (mit 5px-Schwelle gegen versehentliches Lösen) ---
     document.getElementById("canvas-viewport").addEventListener("pointerdown", (e) => {
       if (e.button !== 0) return;
-      if (e.target.closest(".param-input, .port-trigger, .bool-slot.empty, button, select, input, #tm-stage-card, #var-monitor-drawer, #python-view")) return;
+      if (e.target.closest(".param-input, .port-trigger, .bool-slot.empty, button, select, input, #tm-stage-card, #var-monitor-drawer, #python-view, #history-timeline-panel")) return;
       closePopovers();
 
       const blkEl = e.target.closest("#canvas-world .spike-block");
-      if (blkEl) {
+      if (blkEl && !(typeof HistoryManager !== "undefined" && HistoryManager.active)) {
         e.preventDefault();
         e.stopPropagation();
         pendingDrag = {
@@ -7889,7 +8146,7 @@
     // Mausrad / Trackpad: Scrollen zum Verschieben, Strg/Cmd+Rad zum Zoomen
     document.getElementById("canvas-viewport").addEventListener("wheel", (e) => {
       if (state.level === "python") return;
-      if (e.target.closest("#tm-stage-card")) return;
+      if (e.target.closest("#tm-stage-card, #history-timeline-panel, #var-monitor-panel")) return;
       closePopovers();
       e.preventDefault();
       if (e.ctrlKey || e.metaKey) {
@@ -7989,10 +8246,12 @@
       if (overTrash) {
         activeSnapCandidate = null;
         const blk = currentProject().blocks.find(x => x.id === ds.id);
+        const delType = blk?.type;
         deleteSubtree(ds.id);
         if (!ds.isNew) {
           pushUndo(ds.preSnap);
-          logResearch("block_delete_trash", { type: blk?.type });
+          logResearch("block_delete_trash", { type: delType });
+          if (typeof HistoryManager !== "undefined") HistoryManager.record("block_delete_trash", { type: delType });
         } else if (movedDist < 6) {
           showToast("Ziehe den Block nach rechts auf die Arbeitsfläche und hänge ihn unter den Startblock!", "info");
         }
@@ -8012,16 +8271,32 @@
       }
 
       if (activeSnapCandidate) {
+        const snapMeta = {
+          type: moving?.type,
+          bid: moving?.id,
+          slot: activeSnapCandidate.slot || activeSnapCandidate.inputKey || ""
+        };
         applySnapCandidate(ds.id, activeSnapCandidate, ds.dragH);
         activeSnapCandidate = null;
+        if (typeof HistoryManager !== "undefined") {
+          HistoryManager.record(ds.isNew ? "block_add_snap" : "block_snap", snapMeta);
+        }
+      } else if (ds.isNew && moving) {
+        if (typeof HistoryManager !== "undefined") {
+          HistoryManager.record("block_add", { type: moving.type, bid: moving.id });
+        }
       } else if (!ds.isNew && moving) {
         logResearch("block_move", { type: moving.type, x: moving.x, y: moving.y });
+        if (typeof HistoryManager !== "undefined") {
+          HistoryManager.record("block_move", { type: moving.type, bid: moving.id, x: moving.x, y: moving.y });
+        }
       }
       renderCanvas();
     });
 
     // Doppelklick auf einen Block-Stapel -> direkt testen!
     document.getElementById("canvas-world").addEventListener("dblclick", (e) => {
+      if (typeof HistoryManager !== "undefined" && HistoryManager.active) return;
       if (e.target.closest(".param-input, .port-trigger, .bool-slot.empty, input, select")) return;
       const blkEl = e.target.closest(".spike-block");
       if (!blkEl) return;
@@ -8598,8 +8873,12 @@
   }
 
   async function runProgram(triggerHats = null) {
-    const blocks = currentProject().blocks;
     const isManualPlay = triggerHats === null;
+    if (isManualPlay && typeof HistoryManager !== "undefined") {
+      HistoryManager.flushPendingParam();
+      if (HistoryManager.active) HistoryManager.close(false);
+    }
+    const blocks = currentProject().blocks;
 
     if (isManualPlay) {
       stopProgram(false);
@@ -8607,6 +8886,9 @@
       state.sim.timerStart = Date.now();
       const token = state.runToken;
       logResearch("program_run", { totalBlocks: blocks.length, mode: state.execMode, hubConnected: SpikeBLE.connected });
+      if (typeof HistoryManager !== "undefined") {
+        HistoryManager.record("program_run", { totalBlocks: blocks.length, mode: state.execMode, hubConnected: SpikeBLE.connected }, { forceMilestone: true });
+      }
 
       const startHats = blocks.filter(b => b.type === "when_start");
       const eventHats = blocks.filter(b => BLOCK_DEFS[b.type]?.shape === "hat" && b.type !== "when_start");
@@ -9374,7 +9656,7 @@
       : (!targetProj ? AICoach.getActiveTask() : null);
     return {
       exportedAt: new Date().toISOString(),
-      schemaVersion: 5,
+      schemaVersion: 6,
       participantId: p.participantId || "",
       activeTask: taskObj ? { id: taskObj.id, title: taskObj.title, studentBrief: taskObj.studentBrief || "" } : null,
       aiCoachMeta: {
@@ -9385,7 +9667,7 @@
         kiBauerUnlocked: typeof AIProgramBuilder !== "undefined" ? AIProgramBuilder.isUnlocked() : false
       },
       tmClasses: state.tmClasses,
-      stats: targetProj ? { totalBlocks: (p.blocks || []).length, events: (p.sessionLog || []).length } : getProjectStats(),
+      stats: targetProj ? { totalBlocks: (p.blocks || []).length, events: (p.sessionLog || []).length, revisions: (p.editHistory || []).length } : { ...getProjectStats(), revisions: (p.editHistory || []).length },
       chatHistory: AICoach.chatHistoryByProj[p.id] ? [...AICoach.chatHistoryByProj[p.id]] : [],
       customSounds: SoundFX.exportCustomSoundsForProject(p),
       generatedPython: generatePythonCode(p),
@@ -9437,7 +9719,7 @@
     const payload = {
       exportedAt: new Date().toISOString(),
       schemaType: "spike_ki_backup_all",
-      schemaVersion: 5,
+      schemaVersion: 6,
       tmClasses: state.tmClasses,
       projectCount: state.projects.length,
       projects: state.projects.map(p => buildSingleProjectExportPayload(p))
@@ -9472,7 +9754,7 @@
     document.getElementById("research-stats-grid").innerHTML = `
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-2"><div class="text-lg font-black text-slate-800">${st.totalBlocks}</div><div class="text-[10px] text-slate-500">Blöcke gesamt</div></div>
       <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2"><div class="text-lg font-black text-emerald-700">${st.connectedToStart}</div><div class="text-[10px] text-emerald-700">Am Startblock</div></div>
-      <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2"><div class="text-lg font-black text-indigo-700">${st.events}</div><div class="text-[10px] text-indigo-700">Log-Ereignisse</div></div>
+      <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2"><div class="text-lg font-black text-indigo-700">${(currentProject().editHistory || []).length}</div><div class="text-[10px] text-indigo-700">Verlaufsschritte</div></div>
       <div class="bg-amber-50 border border-amber-200 rounded-xl p-2"><div class="text-lg font-black text-amber-700">${st.runs}</div><div class="text-[10px] text-amber-700">Play-Starts</div></div>
       <div class="bg-purple-50 border border-purple-200 rounded-xl p-2"><div class="text-lg font-black text-purple-700">${st.chats}</div><div class="text-[10px] text-purple-700">KI-Fragen</div></div>
       <div class="bg-rose-50 border border-rose-200 rounded-xl p-2"><div class="text-lg font-black text-rose-700">${st.looseStacks}</div><div class="text-[10px] text-rose-700">Lose Stapel</div></div>
@@ -9618,7 +9900,14 @@
       resModal.classList.remove("flex");
       document.getElementById("file-import-json").click();
     });
+    document.getElementById("btn-research-open-history")?.addEventListener("click", () => {
+      resModal.classList.add("hidden");
+      resModal.classList.remove("flex");
+      if (HomeManager.isOpen && hasActiveProject()) HomeManager.close();
+      if (typeof HistoryManager !== "undefined") HistoryManager.open();
+    });
     document.getElementById("btn-research-new-session").addEventListener("click", () => {
+      if (typeof HistoryManager !== "undefined" && HistoryManager.active) HistoryManager.close(false);
       stopProgram(false);
       if (hasActiveProject()) {
         state.projects[state.activeProjectIdx] = createStarterProject(currentProject().name || nextProjectName(), "");
@@ -9638,6 +9927,7 @@
       renderCanvas();
       updateVariablesUI();
       centerOnStartBlock();
+      if (typeof HistoryManager !== "undefined") HistoryManager.updateBadge();
       refreshResearchModal();
       saveToStorageNow();
       if (HomeManager.isOpen) HomeManager.render();
@@ -10336,6 +10626,7 @@ Regeln:
         this.saveTasks();
         if (logChange) {
           logResearch("task_switched", { taskId: "", title: "Keine Aufgabe ausgewählt" });
+          if (typeof HistoryManager !== "undefined") HistoryManager.record("task_switched", { taskId: "", title: "Keine Aufgabe ausgewählt" }, { forceMilestone: true });
         }
         return;
       }
@@ -10351,6 +10642,7 @@ Regeln:
       this.saveTasks();
       if (logChange) {
         logResearch("task_switched", { taskId: found.id, title: found.title });
+        if (typeof HistoryManager !== "undefined") HistoryManager.record("task_switched", { taskId: found.id, title: found.title }, { forceMilestone: true });
         showToast(`Aktive Aufgabe: ${found.title}`, "info");
         applyTaskTemplateIfUntouched(found.id);
       }
@@ -11082,6 +11374,9 @@ Regeln:
         style: this.config.style,
         blockCount: currentProject().blocks.length
       });
+      if (typeof HistoryManager !== "undefined") {
+        HistoryManager.record("chat_ask", { question: q.slice(0, 140), taskTitle: activeTask?.title || "" }, { forceMilestone: true });
+      }
 
       const startedAt = Date.now();
       let replyText = "";
@@ -12475,6 +12770,10 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
         proj.blocks = [...mat.blocks];
       }
 
+      if (typeof HistoryManager !== "undefined") {
+        if (HistoryManager.active) HistoryManager.close(false);
+        HistoryManager.record("ai_program_build", { mode, addedBlocks: mat.blocks.length }, { forceMilestone: true });
+      }
       updateVariablesUI();
       renderPalette();
       renderCanvas();
@@ -12953,6 +13252,10 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
     },
 
     open(nav = "start") {
+      if (typeof HistoryManager !== "undefined") {
+        HistoryManager.flushPendingParam();
+        if (HistoryManager.active) HistoryManager.close(false);
+      }
       if (state.running) stopProgram(false);
       saveToStorageNow();
       this.isOpen = true;
@@ -13071,6 +13374,10 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
 
     openProject(idx, closeHome = true) {
       if (idx < 0 || idx >= state.projects.length) return;
+      if (typeof HistoryManager !== "undefined") {
+        HistoryManager.flushPendingParam();
+        if (HistoryManager.active) HistoryManager.close(false);
+      }
       if (state.running) stopProgram(false);
       state.activeProjectIdx = idx;
       state.undoStack = [];
@@ -13089,6 +13396,7 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
       renderPalette();
       renderCanvas();
       updateVariablesUI();
+      if (typeof HistoryManager !== "undefined") HistoryManager.updateBadge();
       centerOnStartBlock();
       saveToStorageNow();
       if (closeHome) this.close();
@@ -13235,6 +13543,10 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
             </button>
             <button type="button" data-home-del="${idx}" title="Projekt löschen" aria-label="Projekt ${esc(proj.name)} löschen" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-white border border-slate-200 shadow-sm text-slate-400 hover:bg-rose-500 hover:border-rose-500 hover:text-white flex items-center justify-center text-sm font-bold leading-none transition z-10">×</button>
             ${taskTag ? `<span class="pointer-events-none absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-slate-900/75 text-white text-[9px] font-bold tracking-wide">${esc(taskTag)}</span>` : ""}
+            <button type="button" data-home-history="${idx}" title="Bearbeitungshistorie (${(proj.editHistory || []).length} Schritte) öffnen & rekonstruieren" class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-md bg-[#102E5C]/85 hover:bg-[#174485] text-[#93C5FD] text-[9px] font-bold inline-flex items-center gap-0.5 shadow-2xs transition z-10">
+              <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+              <span>${(proj.editHistory || []).length}</span>
+            </button>
           </div>
           <div class="w-full px-0.5 flex flex-col items-center">
             <div class="flex items-center justify-center gap-1 max-w-full">
@@ -13449,6 +13761,13 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
           this.openRenameModal(Number(renBtn.dataset.homeRename));
           return;
         }
+        const histBtn = e.target.closest("[data-home-history]");
+        if (histBtn) {
+          e.stopPropagation();
+          this.openProject(Number(histBtn.dataset.homeHistory), true);
+          if (typeof HistoryManager !== "undefined") HistoryManager.open();
+          return;
+        }
         const openBtn = e.target.closest("[data-home-open]");
         if (openBtn) {
           this.openProject(Number(openBtn.dataset.homeOpen), true);
@@ -13495,6 +13814,767 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
     }
   };
 
+
+  // =========================================================================
+  // 9b. PROJEKT-BEARBEITUNGSHISTORIE & ZEITREISE-REKONSTRUKTION (DISSERTATION)
+  // =========================================================================
+  const HistoryManager = {
+    MAX_REVISIONS: 400,
+    active: false,
+    viewIndex: 0,
+    filter: "all",
+    listOpen: true,
+    playTimer: null,
+    pendingParamTimer: null,
+    pendingParamMeta: null,
+    diffMap: new Map(),
+
+    BLOCK_LABELS: {
+      when_start: "Wenn Programm startet",
+      when_color: "Wenn Farbe erkannt",
+      when_force: "Wenn Kraftsensor",
+      when_dist: "Wenn Abstandssensor",
+      when_tilted: "Wenn geneigt",
+      when_orientation: "Wenn Ausrichtung",
+      when_shaken: "Wenn geschüttelt",
+      when_button: "Wenn Hub-Taste",
+      when_timer: "Wenn Timer",
+      when_cond: "Wenn Bedingung",
+      when_broadcast: "Wenn Nachricht empfangen",
+      broadcast: "Sende Nachricht",
+      broadcast_wait: "Sende Nachricht & warte",
+      move_for: "Bewege dich",
+      move_start: "Starte Bewegung",
+      move_steer_for: "Lenk-Bewegung",
+      move_steer_start: "Starte Lenk-Bewegung",
+      move_stop: "Halte an",
+      move_speed: "Bewegungstempo",
+      move_pair: "Bewegungsmotoren",
+      move_scale: "Radumfang",
+      motor_run_for: "Motor laufen lassen",
+      motor_goto_pos: "Motor zu Position",
+      motor_start: "Starte Motor",
+      motor_stop: "Stoppe Motor",
+      motor_speed: "Motortempo",
+      motor_pos_val: "Motor-Position",
+      motor_speed_val: "Motor-Tempo",
+      wait_sec: "Warte Sekunden",
+      repeat_n: "Wiederhole N-mal",
+      forever: "Wiederhole fortlaufend",
+      if_then: "Falls … dann",
+      if_else: "Falls … dann … sonst",
+      wait_until: "Warte bis",
+      repeat_until: "Wiederhole bis",
+      stop_all: "Stoppe Programm",
+      light_show_sec: "Matrix-Bild (Sek.)",
+      light_on: "Matrix einschalten",
+      light_write: "Matrix Text schreiben",
+      light_off: "Matrix ausschalten",
+      light_brightness: "Matrix-Helligkeit",
+      light_pixel: "Matrix-Pixel",
+      light_rotate: "Matrix drehen",
+      light_orientation: "Matrix-Ausrichtung",
+      light_button: "Taste-Leuchtfarbe",
+      light_distance: "Sensor-Licht",
+      sound_play_until: "Klang abspielen (warten)",
+      sound_start: "Klang starten",
+      sound_beep_for: "Piepton (Sek.)",
+      sound_beep_start: "Piepton starten",
+      sound_stop: "Klänge stoppen",
+      sound_set_vol: "Lautstärke",
+      sound_change_vol: "Lautstärke ändern",
+      sound_set_effect: "Klangeffekt",
+      sound_clear_effects: "Klangeffekte zurücksetzen",
+      var_set: "Variable setzen",
+      var_change: "Variable ändern",
+      var_get: "Variable",
+      tm_is_class: "KI-Kamera erkennt",
+      tm_conf_gt: "KI-Sicherheit >",
+      tm_current_class: "KI-Klasse"
+    },
+
+    describeBlock(type) {
+      if (!type) return "Block";
+      return this.BLOCK_LABELS[type] || type;
+    },
+
+    classifyKind(action) {
+      if (action === "session_start" || action === "template_loaded") return "init";
+      if (action === "program_run") return "run";
+      if (action === "chat_ask") return "chat";
+      if (action === "task_switched" || action === "history_restore" || action === "import_project") return "meta";
+      return "edit";
+    },
+
+    formatActionLabel(action, detail = {}) {
+      const blk = this.describeBlock(detail.type || detail.block);
+      switch (action) {
+        case "session_start": return "Projekt gestartet (Ausgangsstand)";
+        case "template_loaded": return `Vorlage geladen (${detail.title || "Aufgabe"})`;
+        case "block_add": return `Block abgelegt: ${blk}`;
+        case "block_add_snap": return `Block angedockt: ${blk}`;
+        case "block_snap": return `Block verbunden: ${blk}`;
+        case "block_detach_single": return `Block gelöst: ${blk}`;
+        case "block_move": return `Block verschoben: ${blk}`;
+        case "block_param_change": return `Parameter (${blk}): ${detail.key || "Wert"} → ${detail.val ?? ""}`;
+        case "port_change": return `Anschluss (${blk}): Port ${detail.port || ""}`;
+        case "bool_quick_insert": return `Bedingung eingesetzt: ${detail.label || "Sensor"}`;
+        case "block_duplicate": return `Block dupliziert: ${blk}`;
+        case "block_delete_single": return `Block gelöscht: ${blk}`;
+        case "block_delete_stack": return `Stapel gelöscht: ${blk}`;
+        case "block_delete_trash": return `Block in Papierkorb: ${blk}`;
+        case "block_delete_key": return `Block entfernt (Entf): ${blk}`;
+        case "tidy_blocks": return "Blöcke automatisch angeordnet";
+        case "var_create": return `Variable angelegt: ${detail.name || ""}`;
+        case "var_rename": return `Variable umbenannt: ${detail.from || ""} → ${detail.to || ""}`;
+        case "var_delete": return `Variable gelöscht: ${detail.name || ""}`;
+        case "undo": return "Rückgängig (Undo)";
+        case "redo": return "Wiederherstellen (Redo)";
+        case "ai_program_build": return `KI-Bauer: Programm erzeugt (${detail.addedBlocks || 0} Blöcke)`;
+        case "program_run": return `Programm gestartet (${detail.totalBlocks ?? 0} Blöcke${detail.hubConnected ? " · Hub" : ""})`;
+        case "chat_ask": return `KI-Coach gefragt: „${(detail.question || "").slice(0, 64)}${(detail.question || "").length > 64 ? "…" : ""}“`;
+        case "task_switched": return `Aufgabe gewählt: ${detail.title || "Keine"}`;
+        case "import_project": return `Projekt geladen: ${detail.name || "JSON"}`;
+        case "history_restore": return `Stand #${detail.restoredStep || "?"} wiederhergestellt`;
+        default: return action || "Bearbeitungsschritt";
+      }
+    },
+
+    computeStats(blocks = [], variables = {}) {
+      const list = Array.isArray(blocks) ? blocks : [];
+      const connectedIds = new Set();
+      const visit = (id) => {
+        if (!id || connectedIds.has(id)) return;
+        const b = list.find(x => x.id === id);
+        if (!b) return;
+        connectedIds.add(id);
+        if (b.nextId) visit(b.nextId);
+        if (b.childId) visit(b.childId);
+        if (b.elseId) visit(b.elseId);
+        if (b.inputs && typeof b.inputs === "object") {
+          Object.values(b.inputs).forEach(cid => visit(cid));
+        }
+      };
+      list.forEach(b => {
+        if (BLOCK_DEFS[b.type]?.shape === "hat") visit(b.id);
+      });
+      return {
+        blocks: list.length,
+        connected: connectedIds.size,
+        loose: Math.max(0, list.length - connectedIds.size),
+        vars: Object.keys(variables || {}).length
+      };
+    },
+
+    snapshotSignature(blocks, variables) {
+      try {
+        return JSON.stringify({ b: blocks || [], v: variables || {} });
+      } catch {
+        return String(Math.random());
+      }
+    },
+
+    ensureHistory(proj = currentProject()) {
+      if (!proj || proj.id === "none") return [];
+      if (!Array.isArray(proj.editHistory)) proj.editHistory = [];
+      if (!proj.editHistory.length) {
+        const blocksClone = JSON.parse(JSON.stringify(proj.blocks || []));
+        const varsClone = { ...(proj.variables || {}) };
+        proj.editHistory.push({
+          id: uid("rev_"),
+          ts: proj.createdAt || new Date().toISOString(),
+          action: "session_start",
+          kind: "init",
+          label: "Ausgangsstand",
+          detail: { name: proj.name || "" },
+          stats: this.computeStats(blocksClone, varsClone),
+          blocks: blocksClone,
+          variables: varsClone
+        });
+      }
+      return proj.editHistory;
+    },
+
+    scheduleParamRecord(bid, blockType, key, val) {
+      this.pendingParamMeta = { bid, block: blockType, key, val };
+      clearTimeout(this.pendingParamTimer);
+      this.pendingParamTimer = setTimeout(() => {
+        this.flushPendingParam();
+      }, 850);
+    },
+
+    clearPendingParam() {
+      clearTimeout(this.pendingParamTimer);
+      this.pendingParamTimer = null;
+      this.pendingParamMeta = null;
+    },
+
+    flushPendingParam() {
+      if (!this.pendingParamMeta) return;
+      const meta = this.pendingParamMeta;
+      this.clearPendingParam();
+      this.record("block_param_change", meta);
+    },
+
+    record(action, detail = {}, opts = {}) {
+      if (!hasActiveProject() || this.active) return null;
+      const proj = currentProject();
+      const hist = this.ensureHistory(proj);
+      const now = new Date().toISOString();
+      const nowMs = Date.parse(now);
+      const blocksClone = JSON.parse(JSON.stringify(proj.blocks || []));
+      const varsClone = { ...(proj.variables || {}) };
+      const sig = this.snapshotSignature(blocksClone, varsClone);
+      const last = hist[hist.length - 1];
+      const lastMs = last ? (Date.parse(last.ts) || 0) : 0;
+
+      // Schnelle Wert-/Positionsänderungen am selben Block bündeln (kein Rauschen!)
+      if (
+        !opts.forceMilestone &&
+        last &&
+        last.action === "block_param_change" &&
+        action === "block_param_change" &&
+        detail.bid &&
+        last.detail?.bid === detail.bid &&
+        last.detail?.key === detail.key &&
+        (nowMs - lastMs) < 1800
+      ) {
+        last.ts = now;
+        last.detail = { ...detail };
+        last.label = this.formatActionLabel(action, detail);
+        last.blocks = blocksClone;
+        last.variables = varsClone;
+        last.stats = this.computeStats(blocksClone, varsClone);
+        this.updateBadge();
+        scheduleSave();
+        return last;
+      }
+
+      if (
+        !opts.forceMilestone &&
+        last &&
+        last.action === "block_move" &&
+        action === "block_move" &&
+        detail.bid &&
+        last.detail?.bid === detail.bid &&
+        (nowMs - lastMs) < 2000
+      ) {
+        last.ts = now;
+        last.detail = { ...detail };
+        last.blocks = blocksClone;
+        last.variables = varsClone;
+        last.stats = this.computeStats(blocksClone, varsClone);
+        this.updateBadge();
+        scheduleSave();
+        return last;
+      }
+
+      // Keine identischen Duplikat-Stände bei reinen Bearbeitungen
+      if (!opts.forceMilestone && last && this.snapshotSignature(last.blocks, last.variables) === sig) {
+        return last;
+      }
+
+      const entry = {
+        id: uid("rev_"),
+        ts: now,
+        action,
+        kind: this.classifyKind(action),
+        label: opts.label || this.formatActionLabel(action, detail),
+        detail: { ...(detail || {}) },
+        stats: this.computeStats(blocksClone, varsClone),
+        blocks: blocksClone,
+        variables: varsClone
+      };
+      hist.push(entry);
+      this.trimIfNeeded(hist);
+      this.updateBadge();
+      scheduleSave();
+      return entry;
+    },
+
+    trimIfNeeded(hist) {
+      while (hist.length > this.MAX_REVISIONS) {
+        // Zuerst redundante block_move-Schritte nach Schritt #1 entfernen
+        let idx = hist.findIndex((e, i) => i > 0 && e.action === "block_move");
+        if (idx < 0) idx = hist.findIndex((e, i) => i > 0 && e.kind === "edit");
+        if (idx < 0) idx = 1;
+        hist.splice(idx, 1);
+      }
+    },
+
+    compactForStorageQuota() {
+      state.projects.forEach((p, pIdx) => {
+        if (!Array.isArray(p.editHistory) || p.editHistory.length <= 20) return;
+        const limit = pIdx === state.activeProjectIdx ? 150 : 60;
+        let removed = true;
+        while (p.editHistory.length > limit && removed) {
+          removed = false;
+          const idx = p.editHistory.findIndex((e, i) => i > 0 && e.action === "block_move");
+          if (idx > 0) {
+            p.editHistory.splice(idx, 1);
+            removed = true;
+          }
+        }
+      });
+    },
+
+    updateBadge() {
+      const pill = document.getElementById("history-count-pill");
+      const btn = document.getElementById("btn-open-history");
+      const count = hasActiveProject() ? this.ensureHistory().length : 0;
+      if (pill) pill.textContent = String(count);
+      if (btn) {
+        btn.classList.toggle("bg-[#102E5C]", this.active);
+        btn.classList.toggle("text-white", this.active);
+        btn.classList.toggle("border-[#102E5C]", this.active);
+        btn.classList.toggle("bg-slate-50", !this.active);
+        btn.classList.toggle("border-slate-200/80", !this.active);
+      }
+      if (pill) {
+        pill.classList.toggle("bg-[#93C5FD]", this.active);
+        pill.classList.toggle("text-[#102E5C]", this.active);
+        pill.classList.toggle("bg-slate-200/90", !this.active);
+        pill.classList.toggle("text-slate-700", !this.active);
+      }
+    },
+
+    getActivePreviewProject() {
+      if (!this.active || !hasActiveProject()) return null;
+      const proj = currentProject();
+      const hist = this.ensureHistory(proj);
+      const entry = hist[Math.min(Math.max(0, this.viewIndex), hist.length - 1)];
+      if (!entry) return null;
+      return {
+        ...proj,
+        blocks: entry.blocks || [],
+        variables: entry.variables || {}
+      };
+    },
+
+    computeDiffForIndex(idx) {
+      const map = new Map();
+      const hist = this.ensureHistory();
+      if (idx <= 0 || idx >= hist.length) return { map, added: 0, changed: 0, removed: 0 };
+      const prev = hist[idx - 1]?.blocks || [];
+      const cur = hist[idx]?.blocks || [];
+      const prevById = new Map(prev.map(b => [b.id, b]));
+      const curIds = new Set(cur.map(b => b.id));
+      let added = 0, changed = 0, removed = 0;
+
+      cur.forEach(b => {
+        const old = prevById.get(b.id);
+        if (!old) {
+          map.set(b.id, "added");
+          added++;
+        } else if (JSON.stringify(old) !== JSON.stringify(b)) {
+          map.set(b.id, "changed");
+          changed++;
+        }
+      });
+      prev.forEach(b => {
+        if (!curIds.has(b.id)) removed++;
+      });
+      return { map, added, changed, removed };
+    },
+
+    getBlockDiffClass(blockId) {
+      const kind = this.diffMap.get(blockId);
+      if (kind === "added") return "history-diff-added";
+      if (kind === "changed") return "history-diff-changed";
+      return "";
+    },
+
+    formatClockTime(isoStr) {
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return "--:--:--";
+      return d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    },
+
+    formatElapsed(isoStr, baseIsoStr) {
+      const ms = Math.max(0, (Date.parse(isoStr) || 0) - (Date.parse(baseIsoStr) || 0));
+      const totalSec = Math.floor(ms / 1000);
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      const pad = n => String(n).padStart(2, "0");
+      return h > 0 ? `+${pad(h)}:${pad(m)}:${pad(s)}` : `+${pad(m)}:${pad(s)}`;
+    },
+
+    open(startIndex = null) {
+      if (!hasActiveProject()) {
+        showToast("Öffne zuerst ein Projekt, um die Bearbeitungshistorie anzusehen.", "info");
+        return;
+      }
+      this.flushPendingParam();
+      if (state.running) stopProgram(false);
+      closePopovers();
+
+      const hist = this.ensureHistory();
+      this.active = true;
+      this.stopPlay();
+      this.viewIndex = (startIndex !== null && startIndex >= 0 && startIndex < hist.length)
+        ? startIndex
+        : hist.length - 1;
+
+      document.getElementById("history-replay-bar")?.classList.remove("hidden");
+      document.getElementById("canvas-viewport")?.classList.add("history-replay-readonly");
+      this.setListOpen(this.listOpen);
+      this.renderReplayUI();
+      this.updateBadge();
+    },
+
+    close(showFeedback = false) {
+      if (!this.active) return;
+      this.stopPlay();
+      this.active = false;
+      this.diffMap.clear();
+      document.getElementById("history-replay-bar")?.classList.add("hidden");
+      document.getElementById("history-timeline-panel")?.classList.add("hidden");
+      document.getElementById("canvas-viewport")?.classList.remove("history-replay-readonly");
+      renderCanvas();
+      updateVariablesUI();
+      this.updateBadge();
+      if (showFeedback) showToast("Zurück im aktuellen Projektstand", "info");
+    },
+
+    toggle() {
+      if (this.active) this.close();
+      else this.open();
+    },
+
+    setListOpen(open) {
+      this.listOpen = Boolean(open);
+      const panel = document.getElementById("history-timeline-panel");
+      if (panel) panel.classList.toggle("hidden", !this.active || !this.listOpen);
+    },
+
+    goTo(idx) {
+      if (!this.active) return;
+      const hist = this.ensureHistory();
+      const clamped = Math.min(Math.max(0, Number(idx) || 0), hist.length - 1);
+      this.viewIndex = clamped;
+      this.renderReplayUI();
+    },
+
+    stepBy(delta) {
+      this.stopPlay();
+      this.goTo(this.viewIndex + delta);
+    },
+
+    goToLast() {
+      this.stopPlay();
+      const hist = this.ensureHistory();
+      this.goTo(hist.length - 1);
+    },
+
+    stopPlay() {
+      if (this.playTimer) {
+        clearInterval(this.playTimer);
+        this.playTimer = null;
+      }
+      const btn = document.getElementById("btn-history-play");
+      if (btn) btn.textContent = "▶ Abspielen";
+    },
+
+    togglePlay() {
+      if (!this.active) return;
+      if (this.playTimer) {
+        this.stopPlay();
+        return;
+      }
+      const hist = this.ensureHistory();
+      if (hist.length <= 1) return;
+      if (this.viewIndex >= hist.length - 1) {
+        this.viewIndex = 0;
+        this.renderReplayUI();
+      }
+      const speedMs = Number(document.getElementById("history-speed-select")?.value) || 750;
+      const btn = document.getElementById("btn-history-play");
+      if (btn) btn.textContent = "⏸ Pause";
+      this.playTimer = setInterval(() => {
+        const list = this.ensureHistory();
+        if (!this.active || this.viewIndex >= list.length - 1) {
+          this.stopPlay();
+          return;
+        }
+        this.viewIndex++;
+        this.renderReplayUI();
+      }, speedMs);
+    },
+
+    restoreCurrentStep() {
+      if (!this.active || !hasActiveProject()) return;
+      const proj = currentProject();
+      const hist = this.ensureHistory(proj);
+      if (this.viewIndex >= hist.length - 1) {
+        this.close();
+        return;
+      }
+      const target = hist[this.viewIndex];
+      if (!target) return;
+      const stepNum = this.viewIndex + 1;
+
+      this.stopPlay();
+      // Vorherigen Live-Stand in Undo sichern (damit auch Wiederherstellen rückgängig gemacht werden kann!)
+      state.undoStack.push(JSON.stringify(proj.blocks));
+      if (state.undoStack.length > 50) state.undoStack.shift();
+      state.redoStack = [];
+
+      proj.blocks = JSON.parse(JSON.stringify(target.blocks || []));
+      proj.variables = { ...(target.variables || {}) };
+      state.liveVars = null;
+      state.selectedBlockId = null;
+
+      // Zeitreise beenden und Wiederherstellung als neuen Schritt anhängen (Originalverlauf bleibt 100% erhalten!)
+      this.active = false;
+      this.diffMap.clear();
+      document.getElementById("history-replay-bar")?.classList.add("hidden");
+      document.getElementById("history-timeline-panel")?.classList.add("hidden");
+      document.getElementById("canvas-viewport")?.classList.remove("history-replay-readonly");
+
+      logResearch("history_restore", { restoredStep: stepNum, restoredLabel: target.label });
+      this.record("history_restore", { restoredStep: stepNum, restoredLabel: target.label }, { forceMilestone: true });
+
+      renderPalette();
+      renderCanvas();
+      updateVariablesUI();
+      saveToStorageNow();
+      this.updateBadge();
+      showToast(`Stand #${stepNum} wiederhergestellt (bisheriger Verlauf bleibt erhalten) ↺`, "ok");
+    },
+
+    renderReplayUI() {
+      const proj = currentProject();
+      const hist = this.ensureHistory(proj);
+      const idx = Math.min(Math.max(0, this.viewIndex), hist.length - 1);
+      this.viewIndex = idx;
+      const entry = hist[idx];
+      const baseTs = hist[0]?.ts || entry.ts;
+      const diff = this.computeDiffForIndex(idx);
+      this.diffMap = diff.map;
+
+      const badge = document.getElementById("history-step-badge");
+      if (badge) badge.textContent = `Schritt ${idx + 1} / ${hist.length}`;
+
+      const timeEl = document.getElementById("history-step-time");
+      if (timeEl) timeEl.textContent = `${this.formatClockTime(entry.ts)} · ${this.formatElapsed(entry.ts, baseTs)}`;
+
+      const lblEl = document.getElementById("history-step-label");
+      if (lblEl) {
+        lblEl.textContent = entry.label;
+        lblEl.title = entry.label;
+      }
+
+      const diffEl = document.getElementById("history-step-diff");
+      if (diffEl) {
+        const parts = [];
+        if (diff.added) parts.push(`+${diff.added} neu`);
+        if (diff.changed) parts.push(`${diff.changed} geändert`);
+        if (diff.removed) parts.push(`−${diff.removed} entfernt`);
+        diffEl.textContent = parts.length ? parts.join(" · ") : (idx === 0 ? "Ausgangsstand" : "Meilenstein");
+      }
+
+      const scrubber = document.getElementById("history-scrubber");
+      if (scrubber) {
+        scrubber.max = String(Math.max(0, hist.length - 1));
+        scrubber.value = String(idx);
+      }
+
+      const st = entry.stats || this.computeStats(entry.blocks, entry.variables);
+      const metEl = document.getElementById("history-step-metrics");
+      if (metEl) {
+        const blkWord = st.blocks === 1 ? "Block" : "Blöcke";
+        metEl.textContent = `${st.blocks} ${blkWord} · ${st.connected} am Start${st.vars ? ` · ${st.vars} Var` : ""}`;
+      }
+
+      const restoreBtn = document.getElementById("btn-history-restore");
+      if (restoreBtn) restoreBtn.disabled = idx >= hist.length - 1;
+
+      const prevBtn = document.getElementById("btn-history-prev");
+      const firstBtn = document.getElementById("btn-history-first");
+      const nextBtn = document.getElementById("btn-history-next");
+      const lastBtn = document.getElementById("btn-history-last");
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (firstBtn) firstBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx >= hist.length - 1;
+      if (lastBtn) lastBtn.disabled = idx >= hist.length - 1;
+
+      this.renderTimelineList(hist, idx, baseTs);
+      renderCanvas();
+    },
+
+    renderTimelineList(hist, activeIdx, baseTs) {
+      const host = document.getElementById("history-timeline-list");
+      if (!host) return;
+      const items = hist
+        .map((e, i) => ({ e, i }))
+        .filter(({ e }) => this.filter === "all" || e.kind === this.filter || (this.filter === "edit" && e.kind === "init"));
+
+      if (!items.length) {
+        host.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">Keine Schritte für diesen Filter.</div>`;
+        return;
+      }
+
+      const kindStyle = {
+        init: { dot: "bg-slate-400", badge: "bg-slate-100 text-slate-600", tag: "Start" },
+        edit: { dot: "bg-[#2563EB]", badge: "bg-blue-50 text-blue-700", tag: "Block" },
+        run:  { dot: "bg-emerald-500", badge: "bg-emerald-50 text-emerald-700", tag: "▶ Start" },
+        chat: { dot: "bg-violet-500", badge: "bg-violet-50 text-violet-700", tag: "💬 KI" },
+        meta: { dot: "bg-amber-500", badge: "bg-amber-50 text-amber-800", tag: "Stand" }
+      };
+
+      host.innerHTML = items.map(({ e, i }) => {
+        const isSel = i === activeIdx;
+        const ks = kindStyle[e.kind] || kindStyle.edit;
+        const prevCount = i > 0 ? (hist[i - 1]?.stats?.blocks ?? hist[i - 1]?.blocks?.length ?? 0) : (e.stats?.blocks ?? e.blocks.length);
+        const curCount = e.stats?.blocks ?? e.blocks.length;
+        const delta = curCount - prevCount;
+        const deltaStr = delta > 0 ? `+${delta}` : (delta < 0 ? `${delta}` : "");
+        return `
+          <button type="button" data-hstep="${i}" class="w-full text-left rounded-xl border px-2.5 py-2 transition flex flex-col gap-1 ${isSel ? "bg-[#EFF6FF] border-[#174485] ring-1 ring-[#174485]/30 shadow-2xs" : "bg-white hover:bg-slate-50 border-slate-200/80"}">
+            <div class="flex items-center justify-between gap-1.5 w-full">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2 h-2 rounded-full ${ks.dot} shrink-0"></span>
+                <span class="text-[11px] font-extrabold text-slate-800 tabular-nums">#${i + 1}</span>
+                <span class="px-1.5 py-0.2 rounded text-[9.5px] font-bold ${ks.badge}">${ks.tag}</span>
+              </div>
+              <span class="font-mono text-[10px] text-slate-400 shrink-0">${this.formatElapsed(e.ts, baseTs)} · ${this.formatClockTime(e.ts)}</span>
+            </div>
+            <div class="text-[11.5px] font-semibold text-slate-700 leading-snug line-clamp-2">${esc(e.label)}</div>
+            <div class="flex items-center justify-between text-[10px] text-slate-400">
+              <span>${curCount} ${curCount === 1 ? "Block" : "Blöcke"} (${e.stats?.connected ?? 0} am Start)</span>
+              ${deltaStr ? `<span class="font-bold ${delta > 0 ? "text-emerald-600" : "text-rose-600"}">${deltaStr}</span>` : ""}
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      const activeBtn = host.querySelector(`[data-hstep="${activeIdx}"]`);
+      if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
+        activeBtn.scrollIntoView({ block: "nearest" });
+      }
+    },
+
+    buildProgramOutline(blocks = []) {
+      const list = Array.isArray(blocks) ? blocks : [];
+      if (!list.length) return "(leer)";
+      const childSet = getNonRootSet(list);
+      const roots = list.filter(b => !childSet.has(b.id));
+      const walk = (b, seen = new Set()) => {
+        if (!b || seen.has(b.id)) return "";
+        seen.add(b.id);
+        const name = this.describeBlock(b.type);
+        const paramParts = [];
+        if (b.params) {
+          ["dir", "val", "unit", "speed", "port", "pair", "name", "sec", "times", "sound", "color"].forEach(k => {
+            if (b.params[k] !== undefined && b.params[k] !== "") paramParts.push(String(b.params[k]));
+          });
+        }
+        let s = paramParts.length ? `${name}(${paramParts.join(" ")})` : name;
+        if (b.childId) {
+          const ch = list.find(x => x.id === b.childId);
+          if (ch) s += ` { ${walk(ch, seen)} }`;
+        }
+        if (b.elseId) {
+          const el = list.find(x => x.id === b.elseId);
+          if (el) s += ` sonst { ${walk(el, seen)} }`;
+        }
+        if (b.nextId) {
+          const nx = list.find(x => x.id === b.nextId);
+          if (nx) s += ` -> ${walk(nx, seen)}`;
+        }
+        return s;
+      };
+      return roots.map(r => walk(r)).join(" | ");
+    },
+
+    exportHistoryCSV(targetProj = null) {
+      const p = targetProj || currentProject();
+      if (!p || p.id === "none") {
+        showToast("Kein aktives Projekt für den Verlaufsexport.", "warn");
+        return;
+      }
+      const hist = this.ensureHistory(p);
+      const baseMs = Date.parse(hist[0]?.ts || "") || 0;
+      const rows = [[
+        "step_nr", "timestamp", "elapsed_sec", "participant_id", "project",
+        "kind", "action", "label", "total_blocks", "connected_blocks",
+        "loose_blocks", "variables_count", "delta_blocks", "program_outline", "detail_json"
+      ]];
+      hist.forEach((e, idx) => {
+        const st = e.stats || this.computeStats(e.blocks, e.variables);
+        const prevSt = idx > 0 ? (hist[idx - 1].stats || this.computeStats(hist[idx - 1].blocks, hist[idx - 1].variables)) : st;
+        const elapsedSec = Math.max(0, Math.round(((Date.parse(e.ts) || baseMs) - baseMs) / 1000));
+        rows.push([
+          idx + 1,
+          e.ts,
+          elapsedSec,
+          p.participantId || "",
+          p.name || "",
+          e.kind || "edit",
+          e.action || "",
+          e.label || "",
+          st.blocks,
+          st.connected,
+          st.loose,
+          st.vars,
+          st.blocks - prevSt.blocks,
+          this.buildProgramOutline(e.blocks),
+          JSON.stringify(e.detail || {})
+        ]);
+      });
+      const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const baseName = buildExportFilename("csv", p).replace(/\.csv$/, "_verlauf.csv");
+      triggerBlobDownload(blob, baseName);
+      showToast(`Bearbeitungshistorie (${hist.length} Schritte) als CSV exportiert 📑`, "ok");
+    },
+
+    init() {
+      document.getElementById("btn-open-history")?.addEventListener("click", () => this.toggle());
+      document.getElementById("btn-history-close")?.addEventListener("click", () => this.close(true));
+      document.getElementById("btn-history-toggle-list")?.addEventListener("click", () => this.setListOpen(!this.listOpen));
+      document.getElementById("btn-close-history-list")?.addEventListener("click", () => this.setListOpen(false));
+      document.getElementById("btn-history-restore")?.addEventListener("click", () => this.restoreCurrentStep());
+      document.getElementById("btn-history-first")?.addEventListener("click", () => { this.stopPlay(); this.goTo(0); });
+      document.getElementById("btn-history-prev")?.addEventListener("click", () => this.stepBy(-1));
+      document.getElementById("btn-history-play")?.addEventListener("click", () => this.togglePlay());
+      document.getElementById("btn-history-next")?.addEventListener("click", () => this.stepBy(1));
+      document.getElementById("btn-history-last")?.addEventListener("click", () => this.goToLast());
+      document.getElementById("history-scrubber")?.addEventListener("input", (e) => {
+        this.stopPlay();
+        this.goTo(Number(e.target.value));
+      });
+      document.getElementById("history-speed-select")?.addEventListener("change", () => {
+        if (this.playTimer) {
+          this.stopPlay();
+          this.togglePlay();
+        }
+      });
+      document.getElementById("history-timeline-list")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-hstep]");
+        if (!btn) return;
+        this.stopPlay();
+        this.goTo(Number(btn.dataset.hstep));
+      });
+      document.querySelectorAll(".hfilter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          this.filter = btn.dataset.hfilter || "all";
+          document.querySelectorAll(".hfilter-btn").forEach(b => {
+            const act = b.dataset.hfilter === this.filter;
+            b.className = act
+              ? "hfilter-btn px-2 py-0.5 rounded-md font-bold bg-[#102E5C] text-white transition"
+              : "hfilter-btn px-2 py-0.5 rounded-md font-semibold text-slate-600 hover:bg-slate-100 transition";
+          });
+          if (this.active) this.renderReplayUI();
+        });
+      });
+      document.getElementById("btn-history-export-csv")?.addEventListener("click", () => this.exportHistoryCSV());
+      document.getElementById("btn-history-export-json")?.addEventListener("click", () => exportProjectJSON());
+      this.updateBadge();
+    }
+  };
+
   // =========================================================================
   // 10. INITIALISIERUNG
   // =========================================================================
@@ -13515,6 +14595,7 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
     updateVariablesUI();
     setupInteractions();
     setupModalsAndControls();
+    HistoryManager.init();
     drawSimulator();
     HomeManager.init();
   });
