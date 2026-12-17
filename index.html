@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SPIKE KI-Studio – Blockprogrammierung, Teachable Machine & SPIKE 3 BLE</title>
+  <title>RoboLab KI – Forschungsprototyp für visuelle Robotik & KI</title>
   <!-- Tailwind CSS für responsives Layout -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- TensorFlow.js & Google Teachable Machine Image Runtime -->
@@ -13,7 +13,7 @@
     * { box-sizing: border-box; }
     .hidden { display: none !important; }
     body {
-      font-family: "Helvetica Neue", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       user-select: none;
       -webkit-user-select: none;
     }
@@ -22,15 +22,15 @@
       -webkit-user-select: text;
     }
 
-    /* Original LEGO SPIKE Arbeitsflächen-Punktraster (weiß + feine graue Quadratpunkte) */
+    /* Eigenständiges Forschungs-Lab Arbeitsflächen-Raster (kühles Schiefer-Weiß + dezente Rasterpunkte) */
     .canvas-grid {
-      background-color: #ffffff;
-      background-image: radial-gradient(#d1d5db 1.4px, transparent 1.4px);
-      background-size: 24px 24px;
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
     }
 
     /* =====================================================================
-       AUTHENTISCHE LEGO SPIKE PRIME WORTBLÖCKE (FLAT + CRISP BORDER + 1-ZEILIG)
+       ROBOLAB KI – VISUELLE PROGRAMMIERBLÖCKE (FLAT + CRISP BORDER)
        ===================================================================== */
     .block-stack {
       position: absolute;
@@ -503,9 +503,9 @@
       to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Angedocktes In-App Block-Dropdown im Original SPIKE-Farbdesign */
+    /* Angedocktes In-App Block-Dropdown */
     #block-select-popover {
-      background: var(--pop-bg, #3B8EEA);
+      background: var(--pop-bg, #4338CA);
       border: 1.5px solid var(--pop-border, rgba(0, 0, 0, 0.24));
       border-radius: 12px;
       padding: 5px;
@@ -525,7 +525,7 @@
       top: -6px;
       width: 10px;
       height: 10px;
-      background: var(--pop-bg, #3B8EEA);
+      background: var(--pop-bg, #4338CA);
       border-left: 1.5px solid var(--pop-border, rgba(0, 0, 0, 0.24));
       border-top: 1.5px solid var(--pop-border, rgba(0, 0, 0, 0.24));
       transform: translateX(-50%) rotate(45deg);
@@ -664,95 +664,78 @@
       display: inline-block;
     }
 
-    /* Original LEGO SPIKE Hub Port-Wähler (exakt nach Screenshot!) */
+    /* Moderner 2×3 Port-Wähler (eigenständige RoboLab KI Karte statt Hub-Umriss) */
     #port-popover {
-      background: var(--pop-bg, #3B8EEA);
-      border: 1.5px solid rgba(0, 0, 0, 0.22);
-      border-radius: 14px;
-      padding: 14px 16px 14px 16px;
-      width: 214px;
-      color: #000000;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 12px;
+      width: 224px;
+      color: #0f172a;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(15, 23, 42, 0.08);
+      animation: spikePopIn 0.09s ease-out;
     }
-    .spike-hub-outline {
-      border: 2.5px solid #000000;
-      border-radius: 14px;
-      padding: 12px 0 12px 0;
-      position: relative;
+    .port-grid-header {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .spike-hub-row {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .port-grid-matrix {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
     }
     .hub-port-btn {
-      width: 36px;
       height: 36px;
-      font-weight: 800;
-      font-size: 14px;
-      color: #000000;
-      background: transparent;
-      border: 1.8px solid #000000;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #334155;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       cursor: pointer;
-      transition: background 0.1s ease, color 0.1s ease;
-    }
-    .hub-port-btn.port-left {
-      border-left: none;
-      border-radius: 0 6px 6px 0;
-    }
-    .hub-port-btn.port-right {
-      border-right: none;
-      border-radius: 6px 0 0 6px;
+      transition: all 0.1s ease;
     }
     .hub-port-btn:hover {
-      background: rgba(0, 0, 0, 0.12);
+      background: #eef2ff;
+      border-color: #818cf8;
+      color: #312e81;
     }
     .hub-port-btn.port-active {
-      background: #000000 !important;
-      color: var(--pop-bg, #3B8EEA) !important;
-      border-color: #000000 !important;
-    }
-    .spike-hub-center-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 9999px;
-      border: 2px solid #000000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 4px auto 0 auto;
-    }
-    .spike-hub-center-btn::after {
-      content: "";
-      width: 24px;
-      height: 24px;
-      border-radius: 9999px;
-      border: 1.5px solid #000000;
+      background: var(--pop-bg, #4338CA) !important;
+      color: #ffffff !important;
+      border-color: var(--pop-bg, #4338CA) !important;
+      box-shadow: 0 2px 8px rgba(67, 56, 202, 0.25);
     }
     .spike-port-action {
       flex: 1;
-      padding: 4px 6px;
-      border: 2px solid #000000;
-      border-radius: 6px;
-      background: transparent;
-      color: #000000;
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
       cursor: pointer;
-      transition: background 0.1s ease, color 0.1s ease;
+      transition: all 0.1s ease;
     }
     .spike-port-action:hover {
-      background: rgba(0, 0, 0, 0.12);
+      background: #eef2ff;
+      border-color: #a5b4fc;
+      color: #3730a3;
     }
     .spike-port-action.action-active {
-      background: #000000;
-      color: var(--pop-bg, #3B8EEA);
+      background: #4338CA;
+      border-color: #4338CA;
+      color: #ffffff;
     }
 
     /* Snap-Vorschau im Canvas-World-Koordinatensystem */
@@ -847,7 +830,7 @@
     .sidebar-resize-handle:hover::before,
     .sidebar-resize-handle:focus-visible::before,
     .sidebar-resize-handle.is-resizing::before {
-      background: #006DB7;
+      background: #4338CA;
     }
     .sidebar-resize-grip {
       position: relative;
@@ -875,15 +858,15 @@
     .sidebar-resize-handle:hover .sidebar-resize-grip,
     .sidebar-resize-handle:focus-visible .sidebar-resize-grip,
     .sidebar-resize-handle.is-resizing .sidebar-resize-grip {
-      background: #EFF6FF;
-      border-color: #006DB7;
-      box-shadow: 0 2px 8px rgba(0, 109, 183, 0.25);
+      background: #EEF2FF;
+      border-color: #4338CA;
+      box-shadow: 0 2px 8px rgba(67, 56, 202, 0.25);
       transform: scaleX(1.1);
     }
     .sidebar-resize-handle:hover .sidebar-resize-grip .grip-dot,
     .sidebar-resize-handle:focus-visible .sidebar-resize-grip .grip-dot,
     .sidebar-resize-handle.is-resizing .sidebar-resize-grip .grip-dot {
-      background: #006DB7;
+      background: #4338CA;
     }
     .sidebar-resize-badge {
       position: absolute;
@@ -927,177 +910,198 @@
 <body class="h-screen w-screen overflow-hidden flex flex-col bg-white text-slate-800">
 
   <!-- =======================================================================
-       VORGESCHALTETE STARTSEITE (IM ORIGINAL LEGO SPIKE PRIME DESIGN)
+       VORGESCHALTETE STARTSEITE (ROBOLAB KI – FORSCHUNGS- & LERNUMGEBUNG)
        ======================================================================= -->
-  <div id="home-screen" class="fixed inset-0 z-[700] bg-white flex flex-row overflow-hidden">
-    <!-- Linke weiße SPIKE-Navigation -->
-    <aside class="w-60 bg-white border-r border-slate-200/80 flex flex-col justify-between p-4 shrink-0">
-      <div class="flex flex-col gap-1">
-        <div class="h-10 flex items-center justify-between px-2 mb-3">
-          <button id="btn-home-close" type="button" title="Zurück zum aktuellen Projekt" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-600 hover:text-slate-900 flex items-center justify-center transition">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  <div id="home-screen" class="fixed inset-0 z-[700] bg-slate-50 flex flex-row overflow-hidden">
+    <!-- Linke Forschungs-Navigation -->
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between p-4 shrink-0">
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2 px-1.5 pb-3 mb-2 border-b border-slate-100">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+              <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>
+            </span>
+            <div class="min-w-0 leading-tight">
+              <div class="text-sm font-black tracking-tight text-slate-900 truncate">RoboLab KI</div>
+              <div class="text-[10px] font-semibold text-indigo-600 uppercase tracking-wider truncate">Forschungsprototyp</div>
+            </div>
+          </div>
+          <button id="btn-home-close" type="button" title="Zurück zum aktuellen Projekt" class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-900 flex items-center justify-center transition shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">SPIKE KI-Studio</span>
         </div>
 
-        <button type="button" data-hnav="start" class="home-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-[#F3F4F6] text-[#006DB7] transition">
-          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
+        <button type="button" data-hnav="start" class="home-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-indigo-50 text-indigo-700 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
           <span>Startseite</span>
         </button>
 
-        <button type="button" data-hnav="tasks" class="home-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100 transition">
-          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+        <button type="button" data-hnav="tasks" class="home-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
           <span>Aufgaben</span>
         </button>
 
-        <button type="button" data-hnav="projects" class="home-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100 transition">
-          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <button type="button" data-hnav="projects" class="home-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           <span>Meine Projekte</span>
         </button>
       </div>
 
-      <!-- Untere Forscher-Schnellzugriffe (KI-Coach & Datenerhebung) -->
+      <!-- Untere Forscher-Schnellzugriffe & rechtliche Hinweise -->
       <div class="pt-3 border-t border-slate-100 flex flex-col gap-1">
         <button id="btn-home-ai" type="button" class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
           <span class="flex items-center gap-2"><span id="home-ai-dot" class="w-2 h-2 rounded-full bg-slate-400"></span><span>KI-Coach & Wissen</span></span>
-          <span class="text-slate-400">⚙️</span>
+          <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
         <button id="btn-home-research" type="button" class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition">
-          <span class="flex items-center gap-2"><span>📊</span><span>Datenerhebung</span></span>
-          <span class="text-slate-400">›</span>
+          <span class="flex items-center gap-2">
+            <svg class="w-3.5 h-3.5 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Datenerhebung</span>
+          </span>
+          <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button id="btn-home-legal" type="button" class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition">
+          <span class="flex items-center gap-2">
+            <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>Hinweise & Datenschutz</span>
+          </span>
+          <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
       </div>
     </aside>
 
     <!-- Rechter Hauptbereich der Startseite -->
-    <div class="flex-1 flex flex-col min-w-0 overflow-y-auto bg-white">
-      <!-- ANSICHT 1: STARTSEITE (HERO BANNER + ZULETZT VERWENDETE PROJEKTE) -->
-      <section id="home-view-start" class="flex-1 flex flex-col">
-        <!-- Hellblaues SPIKE Prime Hero-Banner -->
-        <div class="relative bg-[#5CCBF6] px-10 py-10 md:px-14 md:py-12 flex flex-col md:flex-row items-center justify-between gap-8 overflow-hidden shrink-0">
-          <!-- Rechts oben: SPIKE Prime Pill -->
-          <div class="absolute top-3 right-4 bg-white rounded-full px-3.5 py-1.5 shadow-sm flex items-center gap-2 text-xs font-extrabold text-slate-800">
-            <span class="w-4 h-4 rounded bg-[#F7C631] border border-[#D6A518] inline-flex items-center justify-center text-[9px] font-black">S</span>
-            <span>SPIKE Prime</span>
-          </div>
+    <div class="flex-1 flex flex-col min-w-0 overflow-y-auto bg-slate-50">
+      <!-- ANSICHT 1: STARTSEITE (EIGENSTÄNDIGES FORSCHUNGS-LAB BANNER + PROJEKTE) -->
+      <section id="home-view-start" class="flex-1 flex flex-col justify-between">
+        <div>
+          <!-- Eigenständiges tiefes Indigo/Slate Forschungs-Banner -->
+          <div class="relative bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 px-8 py-9 md:px-12 md:py-11 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 overflow-hidden shrink-0 border-b border-indigo-900/40">
+            <!-- Dezentes geometrisches Hintergrundraster -->
+            <div class="pointer-events-none absolute inset-0 opacity-[0.07]" style="background-image: radial-gradient(#ffffff 1.2px, transparent 1.2px); background-size: 22px 22px;"></div>
 
-          <div class="max-w-lg z-10 flex flex-col items-start gap-4">
-            <h1 class="text-3xl md:text-4xl font-black tracking-tight text-slate-950 leading-tight">
-              AI &amp; Robotics mit<br/>SPIKE™ Prime
-            </h1>
-            <p class="text-sm md:text-[15px] text-slate-900/85 font-medium leading-relaxed">
-              Starte ein neues Projekt, wähle eine deiner Robotik-Aufgaben oder arbeite direkt an einem deiner gespeicherten Programme weiter.
-            </p>
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <button id="btn-home-hero-new" type="button" class="px-6 py-2.5 rounded-full border-2 border-slate-950 text-slate-950 hover:bg-slate-950 hover:text-white font-extrabold text-xs uppercase tracking-wider transition">
-                Neues Projekt
-              </button>
-              <button id="btn-home-hero-tasks" type="button" class="px-5 py-2.5 rounded-full bg-white/80 hover:bg-white text-slate-900 font-bold text-xs uppercase tracking-wider transition">
-                Aufgaben ansehen
-              </button>
-            </div>
-          </div>
-
-          <!-- Stilisierte LEGO SPIKE Prime Hardware-Illustration (Hub + Motoren + Sensoren + Steine) -->
-          <div class="shrink-0 z-10 hidden sm:block">
-            <svg viewBox="0 0 380 210" class="w-72 md:w-96 h-auto drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Schatten -->
-              <ellipse cx="192" cy="186" rx="158" ry="12" fill="#0369A1" opacity="0.18"/>
-              <!-- Farbsensor links -->
-              <rect x="26" y="118" width="44" height="44" rx="7" fill="#1E293B"/>
-              <rect x="33" y="125" width="30" height="30" rx="5" fill="#F8FAFC"/>
-              <circle cx="48" cy="140" r="9.5" fill="#0F172A"/>
-              <circle cx="48" cy="140" r="4" fill="#38BDF8"/>
-              <!-- Abstandssensor -->
-              <rect x="76" y="114" width="66" height="48" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-              <rect x="81" y="122" width="56" height="32" rx="6" fill="#1E293B"/>
-              <circle cx="96" cy="138" r="10.5" fill="#0F172A" stroke="#E2E8F0" stroke-width="2.5"/>
-              <circle cx="122" cy="138" r="10.5" fill="#0F172A" stroke="#E2E8F0" stroke-width="2.5"/>
-              <!-- SPIKE Prime Hub Mitte -->
-              <rect x="158" y="22" width="88" height="148" rx="12" fill="#F7C631"/>
-              <rect x="150" y="22" width="88" height="148" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-              <!-- Bluetooth-Taste oben rechts -->
-              <circle cx="222" cy="36" r="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
-              <!-- 5x5 LED Herz-Matrix -->
-              <g fill="#FDE047" opacity="0.92">
-                <rect x="172" y="54" width="9" height="9" rx="1.5"/><rect x="194" y="54" width="9" height="9" rx="1.5"/>
-                <rect x="161" y="65" width="9" height="9" rx="1.5"/><rect x="172" y="65" width="9" height="9" rx="1.5"/><rect x="183" y="65" width="9" height="9" rx="1.5"/><rect x="194" y="65" width="9" height="9" rx="1.5"/><rect x="205" y="65" width="9" height="9" rx="1.5"/>
-                <rect x="161" y="76" width="9" height="9" rx="1.5"/><rect x="172" y="76" width="9" height="9" rx="1.5"/><rect x="183" y="76" width="9" height="9" rx="1.5"/><rect x="194" y="76" width="9" height="9" rx="1.5"/><rect x="205" y="76" width="9" height="9" rx="1.5"/>
-                <rect x="172" y="87" width="9" height="9" rx="1.5"/><rect x="183" y="87" width="9" height="9" rx="1.5"/><rect x="194" y="87" width="9" height="9" rx="1.5"/>
-                <rect x="183" y="98" width="9" height="9" rx="1.5"/>
-              </g>
-              <!-- Mittlere Einschalttaste -->
-              <circle cx="194" cy="144" r="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
-              <path d="M167 144l6-4v8l-6-4zM221 144l-6-4v8l6-4z" fill="#CBD5E1"/>
-              <!-- Großer Motor rechts oben -->
-              <rect x="262" y="48" width="52" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-              <rect x="262" y="94" width="52" height="26" rx="6" fill="#22B8CF"/>
-              <circle cx="288" cy="72" r="18" fill="#38BDF8" stroke="#0284C7" stroke-width="1.5"/>
-              <path d="M288 64v16M280 72h16" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
-              <!-- Kleiner Motor rechts unten -->
-              <rect x="256" y="124" width="52" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-              <rect x="308" y="128" width="44" height="36" rx="6" fill="#22B8CF"/>
-              <circle cx="282" cy="146" r="16" fill="#38BDF8" stroke="#0284C7" stroke-width="1.5"/>
-              <path d="M282 139v14M275 146h14" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round"/>
-              <!-- Bunte LEGO-Steine im Vordergrund -->
-              <rect x="52" y="156" width="52" height="24" rx="4" fill="#E82E98" transform="rotate(-10 52 156)"/>
-              <rect x="96" y="160" width="54" height="24" rx="4" fill="#3B8EEA" transform="rotate(6 96 160)"/>
-              <rect x="234" y="160" width="46" height="22" rx="4" fill="#EF4444" transform="rotate(-8 234 160)"/>
-              <rect x="274" y="152" width="56" height="26" rx="4" fill="#F7C631" transform="rotate(14 274 152)"/>
-            </svg>
-          </div>
-        </div>
-
-        <!-- Unterer weißer Bereich: Zuletzt verwendete Projekte (genau wie im SPIKE-Screenshot!) -->
-        <div class="px-10 py-8 md:px-14 flex flex-col gap-4">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <h2 class="text-sm font-semibold text-slate-500">Zuletzt verwendete Projekte</h2>
-            <div class="flex items-center gap-3">
-              <button id="btn-home-export-all" type="button" class="text-xs font-semibold text-slate-600 hover:text-[#006DB7] hover:underline">💾 Alle Projekte sichern (JSON)</button>
-              <button id="btn-home-import-json" type="button" class="text-xs font-semibold text-[#006DB7] hover:underline">📂 Projekt / Backup laden (JSON)</button>
-            </div>
-          </div>
-
-          <div class="flex items-start gap-5 flex-wrap">
-            <!-- + Neues Projekt Karte -->
-            <button id="btn-home-new-card" type="button" class="group flex flex-col items-center gap-2.5 w-32 text-center focus:outline-none">
-              <div class="w-32 h-32 rounded-2xl border border-slate-200 group-hover:border-[#006DB7] group-hover:bg-sky-50/40 bg-white flex items-center justify-center transition shadow-sm">
-                <svg class="w-8 h-8 text-slate-400 group-hover:text-[#006DB7] transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <div class="max-w-xl z-10 flex flex-col items-start gap-3.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/35 text-indigo-200 text-[11px] font-bold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+                  Unabhängiger Forschungsprototyp
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-slate-200 text-[11px] font-medium">
+                  Kompatibel mit SPIKE Prime / Essential Hubs (BLE)
+                </span>
               </div>
-              <span class="text-xs font-bold text-slate-700 group-hover:text-[#006DB7]">Neues Projekt</span>
-            </button>
 
-            <div class="hidden sm:block w-px h-28 bg-slate-200 self-start mt-2"></div>
+              <h1 class="text-3xl md:text-4xl font-black tracking-tight text-white leading-tight">
+                RoboLab KI
+              </h1>
+              <p class="text-sm md:text-[15px] text-slate-300 font-normal leading-relaxed">
+                Eigenständige Lern- und Forschungsumgebung für visuelle Blockprogrammierung, Kameramodelle (Teachable Machine), KI-gestütztes Problemlösen und wissenschaftliche Prozessprotokollierung.
+              </p>
 
-            <!-- Dynamische Liste der gespeicherten Projekte mit Mini-Block-Vorschau & x-Löschen -->
-            <div id="home-recent-projects" class="flex items-start gap-5 flex-wrap"></div>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button id="btn-home-hero-new" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs tracking-wide shadow-lg shadow-indigo-950/40 transition">
+                  + Neues Projekt starten
+                </button>
+                <button id="btn-home-hero-tasks" type="button" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs tracking-wide transition">
+                  Forschungsaufgaben ansehen
+                </button>
+              </div>
+            </div>
+
+            <!-- Eigenständige modulare Forschungs-Architektur-Karten (keine Hardware-/Steine-Nachbildung) -->
+            <div class="shrink-0 z-10 hidden md:grid grid-cols-2 gap-2.5 w-72 lg:w-80 text-left">
+              <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3.5 backdrop-blur-xs">
+                <div class="w-8 h-8 rounded-lg bg-teal-500/20 text-teal-300 flex items-center justify-center mb-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg>
+                </div>
+                <div class="text-xs font-bold text-white">Blöcke &amp; Python</div>
+                <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">Visuelle Logik mit Live-MicroPython-Export</div>
+              </div>
+              <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3.5 backdrop-blur-xs">
+                <div class="w-8 h-8 rounded-lg bg-indigo-500/25 text-indigo-300 flex items-center justify-center mb-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <div class="text-xs font-bold text-white">KI-Lern-Coach</div>
+                <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">Aufgabenbezogene Hinweise mit Passwortschutz</div>
+              </div>
+              <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3.5 backdrop-blur-xs">
+                <div class="w-8 h-8 rounded-lg bg-violet-500/25 text-violet-300 flex items-center justify-center mb-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </div>
+                <div class="text-xs font-bold text-white">KI-Kamera (TM)</div>
+                <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">Eigene Bildmodelle live im Browser testen</div>
+              </div>
+              <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3.5 backdrop-blur-xs">
+                <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center mb-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </div>
+                <div class="text-xs font-bold text-white">Prozessdaten</div>
+                <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">Lokal gespeicherte Logs als JSON, CSV &amp; .py</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Projekt-Bereich -->
+          <div class="px-8 py-7 md:px-12 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h2 class="text-sm font-bold text-slate-700">Gespeicherte Projekte (lokal im Browser)</h2>
+              <div class="flex items-center gap-3">
+                <button id="btn-home-export-all" type="button" class="text-xs font-semibold text-slate-600 hover:text-indigo-700 hover:underline">💾 Alle Projekte sichern (JSON)</button>
+                <button id="btn-home-import-json" type="button" class="text-xs font-semibold text-indigo-700 hover:underline">📂 Projekt / Backup laden (JSON)</button>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-5 flex-wrap">
+              <!-- + Neues Projekt Karte -->
+              <button id="btn-home-new-card" type="button" class="group flex flex-col items-center gap-2.5 w-32 text-center focus:outline-none">
+                <div class="w-32 h-32 rounded-2xl border-2 border-dashed border-slate-300 group-hover:border-indigo-500 group-hover:bg-indigo-50/50 bg-white flex items-center justify-center transition shadow-xs">
+                  <svg class="w-8 h-8 text-slate-400 group-hover:text-indigo-600 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </div>
+                <span class="text-xs font-bold text-slate-700 group-hover:text-indigo-700">Neues Projekt</span>
+              </button>
+
+              <div class="hidden sm:block w-px h-28 bg-slate-200 self-start mt-2"></div>
+
+              <!-- Dynamische Liste der gespeicherten Projekte mit Mini-Block-Vorschau & x-Löschen -->
+              <div id="home-recent-projects" class="flex items-start gap-5 flex-wrap"></div>
+            </div>
           </div>
         </div>
+
+        <!-- Gut sichtbarer Unabhängigkeits- & Datenschutz-Hinweis auf der Startseite -->
+        <footer class="px-8 py-4 md:px-12 border-t border-slate-200/80 bg-white/80 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-500">
+          <p class="leading-relaxed max-w-3xl">
+            <strong class="text-slate-700">Hinweis:</strong> RoboLab KI ist ein unabhängiges Forschungs- und Lernprojekt und steht in keiner Verbindung zur LEGO Gruppe (weder unterstützt noch autorisiert). Projekt- &amp; Prozessdaten werden lokal im Browser gespeichert.
+          </p>
+          <button id="btn-home-footer-legal" type="button" class="font-bold text-indigo-700 hover:underline whitespace-nowrap shrink-0">
+            Unabhängigkeit &amp; Datenschutz →
+          </button>
+        </footer>
       </section>
 
       <!-- ANSICHT 2: AUFGABEN-ÜBERSICHT (DISSERTATIONS-TRIAS) -->
-      <section id="home-view-tasks" class="hidden flex-1 flex-col px-10 py-8 md:px-14 gap-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <section id="home-view-tasks" class="hidden flex-1 flex-col px-8 py-8 md:px-12 gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
           <div>
             <h2 class="text-2xl font-black text-slate-900">Aufgaben für die Erhebung</h2>
             <p class="text-xs text-slate-500 mt-0.5">Klicke auf eine Aufgabe, um ein neues Projekt mit Startblock und dem passenden KI-Coach-Wissen zu starten.</p>
           </div>
-          <button id="btn-home-edit-tasks" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">🎯 Hintergrundwissen bearbeiten</button>
+          <button id="btn-home-edit-tasks" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 text-slate-700 hover:text-indigo-700 font-bold text-xs transition">🎯 Hintergrundwissen bearbeiten</button>
         </div>
         <div id="home-tasks-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
       <!-- ANSICHT 3: MEINE PROJEKTE (ALLE PROJEKTE MIT UMBENENNEN & LÖSCHEN) -->
-      <section id="home-view-projects" class="hidden flex-1 flex-col px-10 py-8 md:px-14 gap-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <section id="home-view-projects" class="hidden flex-1 flex-col px-8 py-8 md:px-12 gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
           <div>
             <h2 class="text-2xl font-black text-slate-900">Meine Projekte</h2>
             <p class="text-xs text-slate-500 mt-0.5">Öffne ein gespeichertes Projekt zum Weiterarbeiten, benenne es um oder lösche es über das „×“.</p>
           </div>
           <div class="flex items-center gap-2">
-            <button id="btn-home-projects-export-all" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">💾 Alle sichern</button>
-            <button id="btn-home-projects-import" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">📂 JSON laden</button>
-            <button id="btn-home-projects-new" type="button" class="px-4 py-2 rounded-xl bg-[#3B8EEA] hover:brightness-105 text-white font-bold text-xs shadow-sm">+ Neues Projekt</button>
+            <button id="btn-home-projects-export-all" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs">💾 Alle sichern</button>
+            <button id="btn-home-projects-import" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs">📂 JSON laden</button>
+            <button id="btn-home-projects-new" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-sm">+ Neues Projekt</button>
           </div>
         </div>
         <div id="home-all-projects" class="flex items-start gap-6 flex-wrap"></div>
@@ -1105,48 +1109,48 @@
     </div>
   </div>
 
-  <!-- MODAL: NEUES PROJEKT ANLEGEN & BENENNEN (IM ORIGINAL LEGO SPIKE DESIGN) -->
+  <!-- MODAL: NEUES PROJEKT ANLEGEN & BENENNEN (ROBOLAB KI DESIGN) -->
   <div id="new-project-modal" class="hidden fixed inset-0 bg-slate-950/55 backdrop-blur-[2px] z-[996] items-center justify-center p-4">
-    <form id="new-project-form" class="bg-white rounded-2xl max-w-md w-full px-8 pt-6 pb-8 shadow-2xl border border-slate-200 flex flex-col gap-6">
+    <form id="new-project-form" class="bg-white rounded-2xl max-w-md w-full px-7 pt-6 pb-7 shadow-2xl border border-slate-200 flex flex-col gap-5">
       <div class="flex items-center justify-between">
-        <span class="text-sm font-medium text-slate-600">Neues Projekt</span>
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+          <span class="text-sm font-extrabold text-slate-800">Neues Projekt anlegen</span>
+        </div>
         <button id="btn-new-proj-close" type="button" title="Schließen" class="w-8 h-8 -mr-2 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center transition">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
       <div>
-        <input id="new-proj-name-input" type="text" autocomplete="off" placeholder="Projekt 1" class="w-full text-2xl sm:text-3xl font-bold text-slate-900 placeholder-slate-300 border-b border-slate-300 focus:border-[#1F6CC7] focus:outline-none pb-2 bg-transparent transition" />
+        <label for="new-proj-name-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Projektname</label>
+        <input id="new-proj-name-input" type="text" autocomplete="off" placeholder="Projekt 1" class="w-full text-xl font-extrabold text-slate-900 placeholder-slate-300 border border-slate-200 rounded-xl px-3.5 py-2.5 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 focus:outline-none transition" />
       </div>
 
-      <div class="flex items-center justify-center gap-12 py-1">
-        <button type="button" data-new-level="words" class="new-proj-mode-btn group flex flex-col items-center gap-2.5 text-[#1F6CC7] focus:outline-none transition">
-          <svg class="w-14 h-16" viewBox="0 0 56 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 6h22l12 12v38a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/>
-            <path d="M34 6v12h12"/>
-            <path d="M15 35c3-4 10-4 14 0h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H26l-2 2.5-2-2.5h-7a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z"/>
-          </svg>
-          <span class="text-xs font-extrabold uppercase tracking-wide">Wortblöcke</span>
-        </button>
-        <button type="button" data-new-level="python" class="new-proj-mode-btn group flex flex-col items-center gap-2.5 text-slate-800 hover:text-[#1F6CC7] focus:outline-none transition">
-          <svg class="w-14 h-16" viewBox="0 0 56 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 6h22l12 12v38a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/>
-            <path d="M34 6v12h12"/>
-            <polyline points="18 33 25 39 18 45"/>
-            <line x1="28" y1="45" x2="38" y2="45"/>
-          </svg>
-          <span class="text-xs font-extrabold uppercase tracking-wide">Python</span>
-        </button>
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Programmieransicht</div>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" data-new-level="words" class="new-proj-mode-btn flex flex-col items-center gap-2 p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/70 text-indigo-700 focus:outline-none transition">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span class="text-xs font-extrabold tracking-wide">Wortblöcke</span>
+          </button>
+          <button type="button" data-new-level="python" class="new-proj-mode-btn flex flex-col items-center gap-2 p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-indigo-300 hover:text-indigo-700 focus:outline-none transition">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span class="text-xs font-extrabold tracking-wide">Python</span>
+          </button>
+        </div>
       </div>
 
-      <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2">
+      <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
         <label for="new-proj-task-select" class="text-[11px] font-bold text-slate-500 whitespace-nowrap">Aufgabe (KI-Coach):</label>
         <select id="new-proj-task-select" class="flex-1 min-w-0 bg-transparent text-xs font-bold text-slate-800 focus:outline-none text-right cursor-pointer"></select>
       </div>
 
-      <div class="flex justify-center pt-1">
-        <button id="btn-new-proj-create" type="submit" class="px-10 py-2.5 rounded-full border-2 border-[#1F6CC7] text-[#1F6CC7] hover:bg-[#1F6CC7] hover:text-white font-extrabold text-sm uppercase tracking-wider transition">
-          Anlegen
+      <div class="flex justify-end pt-1">
+        <button id="btn-new-proj-create" type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs uppercase tracking-wider shadow-sm transition">
+          Projekt anlegen
         </button>
       </div>
     </form>
@@ -1171,7 +1175,7 @@
       <input id="rename-project-input" type="text" autocomplete="off" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-sky-400" />
       <div class="flex items-center justify-end gap-2 pt-1">
         <button id="btn-rename-cancel" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Abbrechen</button>
-        <button type="submit" class="px-4 py-2 rounded-xl bg-[#3B8EEA] hover:brightness-105 text-white font-bold text-xs shadow">Speichern</button>
+        <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow">Speichern</button>
       </div>
     </form>
   </div>
@@ -1180,24 +1184,24 @@
   <div id="rename-var-modal" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-[996] items-center justify-center p-4">
     <form id="rename-var-form" class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 flex flex-col gap-3">
       <h3 class="font-extrabold text-base text-slate-900">Variable umbenennen</h3>
-      <input id="rename-var-input" type="text" autocomplete="off" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-orange-400" />
+      <input id="rename-var-input" type="text" autocomplete="off" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-red-500" />
       <p class="text-[11px] text-slate-500">Alle bestehenden Blöcke mit dieser Variable werden automatisch aktualisiert.</p>
       <div class="flex items-center justify-end gap-2 pt-1">
         <button id="btn-rename-var-cancel" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Abbrechen</button>
-        <button type="submit" class="px-4 py-2 rounded-xl bg-[#F59331] hover:brightness-105 text-white font-bold text-xs shadow">Speichern</button>
+        <button type="submit" class="px-4 py-2 rounded-xl bg-[#B91C1C] hover:brightness-105 text-white font-bold text-xs shadow">Speichern</button>
       </div>
     </form>
   </div>
 
-  <!-- OBERE MENÜLEISTE (AUFGERÄUMTES LEGO SPIKE APP DESIGN) -->
+  <!-- OBERE MENÜLEISTE (ROBOLAB KI – FORSCHUNGS-LAB) -->
   <header class="h-12 bg-white text-slate-800 px-3 flex items-center justify-between gap-3 shrink-0 border-b border-slate-200 z-30">
-    <!-- Links: Startseite-Button, Projekt-Tabs mit x-Löschen & dezente SVG-Werkzeuge -->
+    <!-- Links: Startseite-Button, Projekt-Tabs mit x-Löschen & Werkzeuge -->
     <div class="flex items-center gap-2 min-w-0">
-      <button id="btn-open-home" type="button" title="Zur Startseite (Projekte & Aufgaben)" class="flex items-center gap-2 font-bold text-[13.5px] tracking-tight text-slate-800 hover:bg-slate-100 px-1.5 py-1 rounded-lg shrink-0 whitespace-nowrap transition">
-        <span class="inline-flex w-7 h-7 rounded-lg bg-[#F7C631] border border-[#D6A518] text-slate-900 items-center justify-center font-black text-sm">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
+      <button id="btn-open-home" type="button" title="Zur Startseite (Projekte & Aufgaben)" class="flex items-center gap-2 font-black text-[13.5px] tracking-tight text-slate-900 hover:bg-slate-100 px-1.5 py-1 rounded-lg shrink-0 whitespace-nowrap transition">
+        <span class="inline-flex w-7 h-7 rounded-lg bg-indigo-600 text-white items-center justify-center shadow-xs">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>
         </span>
-        <span class="hidden sm:inline">SPIKE KI-Studio</span>
+        <span class="hidden sm:inline">RoboLab KI</span>
       </button>
 
       <span class="w-px h-5 bg-slate-200 shrink-0"></span>
@@ -1215,16 +1219,16 @@
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
         </button>
         <span class="w-px h-4 bg-slate-200 mx-0.5"></span>
-        <button id="btn-export-json" type="button" title="Aktuelles Projekt, Blöcke & Protokoll als JSON herunterladen" class="px-2 py-1 rounded-lg bg-slate-50 hover:bg-[#EFF6FF] hover:text-[#006DB7] border border-slate-200/80 text-[11.5px] font-semibold transition inline-flex items-center gap-1 whitespace-nowrap">
+        <button id="btn-export-json" type="button" title="Aktuelles Projekt, Blöcke & Protokoll als JSON herunterladen" class="px-2 py-1 rounded-lg bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200/80 text-[11.5px] font-semibold transition inline-flex items-center gap-1 whitespace-nowrap">
           <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span class="hidden lg:inline">Speichern</span>
         </button>
-        <button id="btn-import-json" type="button" title="Gespeichertes Projekt oder Backup (JSON) laden" class="px-2 py-1 rounded-lg bg-slate-50 hover:bg-[#EFF6FF] hover:text-[#006DB7] border border-slate-200/80 text-[11.5px] font-semibold transition inline-flex items-center gap-1 whitespace-nowrap">
+        <button id="btn-import-json" type="button" title="Gespeichertes Projekt oder Backup (JSON) laden" class="px-2 py-1 rounded-lg bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200/80 text-[11.5px] font-semibold transition inline-flex items-center gap-1 whitespace-nowrap">
           <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           <span class="hidden lg:inline">Laden</span>
         </button>
         <input id="file-import-json" type="file" accept=".json" class="hidden" />
-        <button id="btn-open-research" type="button" title="Datenerhebung, CSV/JSON/Python-Export & Sitzungsprotokoll" class="px-2 py-1 rounded-lg bg-indigo-50/70 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 text-[11.5px] font-semibold transition inline-flex items-center gap-1 whitespace-nowrap">
+        <button id="btn-open-research" type="button" title="Datenerhebung, CSV/JSON/Python-Export & Sitzungsprotokoll" class="px-2 py-1 rounded-lg bg-indigo-50/80 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 text-[11.5px] font-semibold transition inline-flex items-center gap-1 whitespace-nowrap">
           <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
           <span class="hidden lg:inline">Daten</span>
           <span id="research-id-pill" class="hidden text-[10.5px] font-mono text-indigo-800 font-bold bg-white/90 px-1.5 py-0.5 rounded"></span>
@@ -1235,7 +1239,7 @@
     <!-- Mitte: 2 klare Ansichten (Wortblöcke & Python) -->
     <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200/80 text-xs font-semibold shrink-0">
       <button type="button" data-level="words" class="level-btn px-3 py-1 rounded-md bg-white text-slate-900 font-bold shadow-sm flex items-center gap-1.5 whitespace-nowrap">
-        <svg class="w-3.5 h-3.5 text-[#3B8EEA]" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5a2 2 0 0 1 2-2h3.5l1 1.5h3L14.5 3H18a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-3.5l-1 1.5h-3L9.5 12H6a2 2 0 0 1-2-2V5zm0 10a2 2 0 0 1 2-2h3.5l1 1.5h3l1-1.5H18a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4z"/></svg>
+        <svg class="w-3.5 h-3.5 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         <span>Wortblöcke</span>
       </button>
       <button type="button" data-level="python" class="level-btn px-3 py-1 rounded-md text-slate-500 hover:text-slate-900 flex items-center gap-1.5 whitespace-nowrap">
@@ -1244,15 +1248,18 @@
       </button>
     </div>
 
-    <!-- Rechts: KI-Modell & Hub verbinden (kompakt, nie abgeschnitten) -->
-    <div class="flex items-center gap-2 shrink-0">
-      <button id="btn-open-tm" type="button" title="Teachable-Machine KI-Modell verknüpfen" class="px-3 py-1.5 rounded-lg bg-[#B878F5] hover:brightness-105 text-white font-bold text-xs flex items-center gap-1.5 border border-[#9552D6] whitespace-nowrap transition">
+    <!-- Rechts: KI-Modell, Hub verbinden & Hinweis/Datenschutz -->
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="btn-open-tm" type="button" title="Teachable-Machine KI-Modell verknüpfen" class="px-2.5 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white font-bold text-xs flex items-center gap-1.5 border border-violet-700/40 whitespace-nowrap transition">
         <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
         <span>KI-Modell</span>
       </button>
-      <button id="btn-open-hub" type="button" title="LEGO SPIKE Prime Hub per Bluetooth verbinden" class="px-3 py-1.5 rounded-lg bg-[#F7C631] hover:brightness-105 text-slate-900 font-bold text-xs flex items-center gap-1.5 border border-[#D6A518] whitespace-nowrap transition">
-        <span id="hub-dot" class="w-2 h-2 rounded-full bg-rose-600 shrink-0"></span>
+      <button id="btn-open-hub" type="button" title="Kompatiblen Robotik-Hub per Bluetooth verbinden (BLE)" class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs flex items-center gap-1.5 border border-teal-700/40 whitespace-nowrap transition">
+        <span id="hub-dot" class="w-2 h-2 rounded-full bg-rose-400 ring-2 ring-white/40 shrink-0"></span>
         <span id="hub-btn-label">Hub verbinden</span>
+      </button>
+      <button id="btn-open-legal" type="button" title="Unabhängigkeitshinweis & Datenschutz" aria-label="Unabhängigkeitshinweis & Datenschutz" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-indigo-700 flex items-center justify-center transition shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
       </button>
     </div>
   </header>
@@ -1260,15 +1267,15 @@
   <!-- HAUPTBEREICH (4 ZONEN) -->
   <div class="flex-1 flex flex-row min-h-0 w-full overflow-hidden relative">
 
-    <!-- ZONE 1: LINKE KATEGORIEN-LEISTE + BLOCK-PALETTE (ORIGINAL SPIKE OPTIK) -->
+    <!-- ZONE 1: LINKE KATEGORIEN-LEISTE + BLOCK-PALETTE (EIGENES FORSCHUNGS-LAB DESIGN) -->
     <aside id="left-sidebar" class="flex flex-row bg-white border-r border-slate-200 shrink-0 z-20 relative" style="width: 396px;">
-      <!-- Farbige Kategorie-Punkte (ohne Emojis, genau wie im Original-SPIKE!) -->
-      <div id="category-rail" class="w-[82px] bg-white border-r border-slate-100 flex flex-col items-center py-2 px-1 gap-1 shrink-0 overflow-y-auto"></div>
+      <!-- Modulare Icon-Kategorieleiste -->
+      <div id="category-rail" class="w-[82px] bg-slate-50/90 border-r border-slate-200/80 flex flex-col items-center py-2 px-1 gap-1 shrink-0 overflow-y-auto"></div>
 
       <!-- Block-Liste -->
       <div id="palette-pane" class="flex-1 flex flex-col min-w-0 relative bg-white">
         <div class="px-4 pt-3 pb-2 flex items-center justify-between">
-          <span id="palette-title" class="text-lg font-bold tracking-tight text-slate-500">Motoren</span>
+          <span id="palette-title" class="text-base font-extrabold tracking-tight text-slate-800">Ereignisse</span>
           <button id="btn-toggle-left" type="button" title="Palette einklappen" class="text-xs px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-500 font-bold">◀</button>
         </div>
         <div id="palette-extra" class="px-3 pb-2 empty:hidden"></div>
@@ -1306,12 +1313,12 @@
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <span id="run-status-badge" class="px-2 py-0.5 rounded-full bg-slate-200/70 text-slate-600 font-semibold text-[11px]">● Bereit</span>
-          <select id="exec-mode-select" title="Ausführungsmodus" class="border border-slate-200 rounded-md px-2 py-0.5 text-[11px] font-semibold text-slate-700 bg-white focus:outline-none focus:border-sky-400">
+          <select id="exec-mode-select" title="Ausführungsmodus" class="border border-slate-200 rounded-md px-2 py-0.5 text-[11px] font-semibold text-slate-700 bg-white focus:outline-none focus:border-indigo-400">
             <option value="auto" selected>Auto (Hub-Programm / Live-KI)</option>
-            <option value="slot">Hub-Slot (SPIKE 3)</option>
+            <option value="slot">Hub-Slot (MicroPython BLE)</option>
             <option value="live">Live (Browser + Hub)</option>
           </select>
-          <button id="btn-expand-right" type="button" title="KI-Coach Seitenleiste einblenden" class="hidden items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#006DB7]/10 hover:bg-[#006DB7]/20 border border-[#006DB7]/25 text-[#006DB7] font-bold text-[11px] transition">
+          <button id="btn-expand-right" type="button" title="KI-Coach Seitenleiste einblenden" class="hidden items-center gap-1 px-2.5 py-0.5 rounded-md bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-bold text-[11px] transition">
             <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
             <span>KI-Coach</span>
           </button>
@@ -1325,9 +1332,9 @@
 
         <!-- Dezenter Hinweis bei komplett leerer Programmierfläche -->
         <div id="empty-canvas-hint" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center p-6 z-10">
-          <div class="bg-white/85 backdrop-blur-sm border border-dashed border-slate-300 rounded-2xl px-6 py-5 text-center max-w-sm shadow-sm">
-            <div class="w-10 h-10 mx-auto mb-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center">
-              <svg class="w-5 h-5 text-[#F7C631]" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.2L19.5 12L7 18.8V5.2Z"/></svg>
+          <div class="bg-white/90 backdrop-blur-sm border border-dashed border-slate-300 rounded-2xl px-6 py-5 text-center max-w-sm shadow-sm">
+            <div class="w-10 h-10 mx-auto mb-2.5 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center">
+              <svg class="w-5 h-5 text-[#0F766E]" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.2L19.5 12L7 18.8V5.2Z"/></svg>
             </div>
             <div class="text-sm font-bold text-slate-700">Freie Programmierfläche</div>
             <p class="text-xs text-slate-500 mt-1 leading-relaxed">
@@ -1342,7 +1349,7 @@
         <!-- Python-Ansicht (Stufe 3) -->
         <div id="python-view" class="hidden absolute inset-0 bg-slate-950 text-emerald-300 p-4 overflow-auto font-mono text-xs z-20">
           <div class="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-slate-800">
-            <span class="font-bold text-amber-400">Generierter LEGO SPIKE App 3 MicroPython-Code (async / runloop)</span>
+            <span class="font-bold text-indigo-300">Generierter MicroPython-Code (async / runloop · Hub-kompatibel)</span>
             <div class="flex items-center gap-1.5">
               <button id="btn-download-python" type="button" class="px-2.5 py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-sans font-semibold">↓ .py herunterladen</button>
               <button id="btn-copy-python" type="button" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-white text-xs font-sans font-semibold">Code kopieren</button>
@@ -1351,13 +1358,13 @@
           <pre id="python-code-pre" class="whitespace-pre-wrap leading-relaxed"></pre>
         </div>
 
-        <!-- AUFKLAPPBARES VARIABLEN-MENÜ (ORIGINAL LEGO SPIKE OPTIK + LIVE-HUB-WERTE) -->
+        <!-- AUFKLAPPBARES VARIABLEN-MENÜ (LIVE-HUB-WERTE) -->
         <div id="var-monitor-drawer" class="absolute top-3 right-0 z-[18] flex items-start pointer-events-none select-none">
-          <!-- Einklapp-/Ausklapp-Griff (im eingeklappten Zustand als Tab, im aufgeklappten Zustand als SPIKE-Griff "||") -->
+          <!-- Einklapp-/Ausklapp-Griff -->
           <button id="btn-toggle-var-drawer" type="button" title="Variablen-Übersicht auf-/zuklappen" class="pointer-events-auto flex items-center gap-1.5 bg-white/95 hover:bg-slate-50 border border-r-0 border-slate-200/90 rounded-l-2xl shadow-md px-2.5 py-2 text-slate-700 font-bold text-xs transition mt-2">
             <svg id="var-drawer-tab-icon" class="w-4 h-4 text-slate-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg>
             <span id="var-drawer-tab-label" class="whitespace-nowrap">Variablen</span>
-            <span id="var-drawer-count" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF8C1A] text-white text-[10px] font-extrabold inline-flex items-center justify-center">0</span>
+            <span id="var-drawer-count" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-[#B91C1C] text-white text-[10px] font-extrabold inline-flex items-center justify-center">0</span>
             <span id="var-drawer-grip" class="hidden items-center justify-center gap-[3px] py-2 px-0.5 text-slate-400">
               <span class="w-[2px] h-4 rounded-full bg-slate-300"></span>
               <span class="w-[2px] h-4 rounded-full bg-slate-300"></span>
@@ -1383,11 +1390,11 @@
           </div>
         </div>
 
-        <!-- SCRATCH-ÄHNLICHES TEACHABLE-MACHINE KAMERA-BÜHNENFENSTER -->
+        <!-- TEACHABLE-MACHINE KAMERA-BÜHNENFENSTER -->
         <div id="tm-stage-card" class="hidden absolute top-3 right-3 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden z-20">
-          <div class="px-3 py-1.5 flex items-center justify-between text-xs font-extrabold text-slate-950" style="background:#C996FF;">
+          <div class="px-3 py-1.5 flex items-center justify-between text-xs font-extrabold text-white" style="background:#7C3AED;">
             <span>🎭 KI-Kamera Bühne</span>
-            <button id="btn-close-tm-stage" type="button" class="hover:bg-black/10 px-1.5 rounded">✕</button>
+            <button id="btn-close-tm-stage" type="button" class="hover:bg-white/15 px-1.5 rounded">✕</button>
           </div>
           <div class="relative bg-slate-900 aspect-video flex items-center justify-center overflow-hidden">
             <video id="tm-webcam" autoplay playsinline muted class="w-full h-full object-cover hidden"></video>
@@ -1440,7 +1447,7 @@
       </div>
     </main>
 
-    <!-- ZONE 3: EINKLAPPBARE RECHTE SEITENLEISTE (IM INTEGRIERTEN LEGO SPIKE DESIGN) -->
+    <!-- ZONE 3: EINKLAPPBARE RECHTE SEITENLEISTE (ROBOLAB KI-COACH & KI-BAUER) -->
     <aside id="right-sidebar" class="relative bg-[#F7F9FC] border-l border-slate-200/90 shadow-[-2px_0_12px_rgba(15,23,42,0.03)] flex flex-col shrink-0 z-20" style="width: 336px;">
       <!-- Zieh-Slider zum stufenlosen Anpassen der KI-Chat-Breite (Doppelklick: Standardbreite) -->
       <div id="right-resize-handle" class="sidebar-resize-handle" role="separator" aria-orientation="vertical" aria-label="Breite des KI-Chats anpassen" aria-valuemin="260" aria-valuemax="720" aria-valuenow="336" tabindex="0" title="Ziehen zum Anpassen der Breite • Doppelklick für Standardbreite">
@@ -1453,10 +1460,10 @@
         <span id="right-resize-badge" class="sidebar-resize-badge" aria-hidden="true">336 px</span>
       </div>
 
-      <!-- Einheitliche 44px Panel-Kopfzeile (passend zur linken Block-Palette) -->
+      <!-- Einheitliche 44px Panel-Kopfzeile -->
       <div class="h-11 px-2.5 border-b border-slate-200/90 flex items-center justify-between bg-white shrink-0 gap-1.5">
         <div id="rtab-switcher" class="flex items-center min-w-0 p-0 rounded-lg text-[11.5px] font-semibold transition">
-          <button id="btn-rtab-chat" type="button" data-rtab="chat" class="rtab-btn inline-flex items-center gap-1.5 px-1.5 py-1 rounded-md text-[#006DB7] font-bold whitespace-nowrap transition select-none">
+          <button id="btn-rtab-chat" type="button" data-rtab="chat" class="rtab-btn inline-flex items-center gap-1.5 px-1.5 py-1 rounded-md text-[#4338CA] font-bold whitespace-nowrap transition select-none">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             <span>KI-Coach</span>
           </button>
@@ -1489,7 +1496,7 @@
         <!-- Passwortschutz für den KI-Chat (verhindert unbefugten Token-Verbrauch) -->
         <div id="chat-lock-gate" class="flex-1 flex flex-col items-center justify-center p-4 text-center">
           <div class="w-full max-w-[320px] bg-white border border-slate-200/90 rounded-2xl p-5 shadow-[0_2px_10px_rgba(15,23,42,0.04)] flex flex-col items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-[#006DB7]/10 text-[#006DB7] flex items-center justify-center">
+            <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-[#4338CA] flex items-center justify-center">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </div>
             <div>
@@ -1500,13 +1507,13 @@
             </div>
             <form id="chat-unlock-form" class="w-full flex flex-col gap-2 text-left">
               <div class="relative">
-                <input id="chat-unlock-input" type="password" autocomplete="off" placeholder="Zugangscode eingeben…" class="w-full bg-[#F8FAFC] focus:bg-white border border-slate-200 focus:border-[#006DB7] focus:ring-2 focus:ring-[#006DB7]/15 rounded-xl pl-3 pr-9 py-2 text-xs font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none transition" />
+                <input id="chat-unlock-input" type="password" autocomplete="off" placeholder="Zugangscode eingeben…" class="w-full bg-[#F8FAFC] focus:bg-white border border-slate-200 focus:border-[#4338CA] focus:ring-2 focus:ring-[#4338CA]/15 rounded-xl pl-3 pr-9 py-2 text-xs font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none transition" />
                 <button id="btn-toggle-chat-pw-vis" type="button" title="Eingabe ein-/ausblenden" class="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md text-slate-400 hover:text-slate-700 flex items-center justify-center transition">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                 </button>
               </div>
               <div id="chat-unlock-error" class="hidden text-[11px] font-semibold text-rose-600 px-1"></div>
-              <button type="submit" class="w-full py-2 rounded-xl bg-[#006DB7] hover:bg-[#005996] text-white font-bold text-xs shadow-xs transition">
+              <button type="submit" class="w-full py-2 rounded-xl bg-[#4338CA] hover:bg-[#3730A3] text-white font-bold text-xs shadow-xs transition">
                 KI-Coach freischalten
               </button>
             </form>
@@ -1522,11 +1529,11 @@
         <div class="px-3 pt-2.5 pb-1 shrink-0">
           <div class="bg-white border border-slate-200/90 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.03)] overflow-hidden">
             <div class="px-2.5 py-2 flex items-center gap-1.5">
-              <span class="w-5 h-5 rounded-md bg-[#006DB7]/10 text-[#006DB7] flex items-center justify-center shrink-0">
+              <span class="w-5 h-5 rounded-md bg-indigo-50 text-[#4338CA] flex items-center justify-center shrink-0">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
               </span>
               <select id="active-task-select" title="Aktive Aufgabe für den KI-Coach wählen" class="flex-1 min-w-0 bg-transparent text-[11.5px] font-bold text-slate-800 focus:outline-none truncate cursor-pointer pr-1"></select>
-              <button id="btn-open-tasks" type="button" title="Aufgaben & Agenten-Hintergrundwissen verwalten" class="w-6 h-6 rounded-md hover:bg-slate-100 text-slate-400 hover:text-[#006DB7] flex items-center justify-center shrink-0 transition">
+              <button id="btn-open-tasks" type="button" title="Aufgaben & Agenten-Hintergrundwissen verwalten" class="w-6 h-6 rounded-md hover:bg-slate-100 text-slate-400 hover:text-[#4338CA] flex items-center justify-center shrink-0 transition">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
               </button>
               <button id="btn-toggle-task-card" type="button" title="Aufgabentext ein-/ausblenden" class="hidden w-6 h-6 rounded-md hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center shrink-0 transition">
@@ -1542,8 +1549,8 @@
         </div>
 
         <div id="chat-messages" class="flex-1 overflow-y-auto px-3 py-2.5 flex flex-col gap-2.5 text-xs">
-          <div class="bg-white border border-slate-200/90 border-l-[3px] border-l-[#006DB7] rounded-xl p-3 text-slate-600 leading-relaxed shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-            <div class="font-bold text-slate-900 mb-0.5">SPIKE KI-Coach bereit</div>
+          <div class="bg-white border border-slate-200/90 border-l-[3px] border-l-[#4338CA] rounded-xl p-3 text-slate-600 leading-relaxed shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+            <div class="font-bold text-slate-900 mb-0.5">RoboLab KI-Coach bereit</div>
             Ich sehe deine aktuellen Blöcke, Ports und Sensoren. Stell eine konkrete Frage oder lass deinen Code kurz prüfen.
           </div>
         </div>
@@ -1551,22 +1558,22 @@
         <!-- Ruhige Schnellfragen + integrierte Eingabeleiste -->
         <div class="bg-white border-t border-slate-200/90 px-3 pt-2 pb-2.5 flex flex-col gap-2 shrink-0">
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" class="quick-ask inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-slate-200 hover:border-[#006DB7]/40 text-[11px] font-semibold text-slate-600 hover:text-[#006DB7] transition" data-q="Schau dir mein aktuelles Programm an: Bin ich bei der Aufgabe schon auf dem richtigen Weg?">
+            <button type="button" class="quick-ask inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F8FAFC] hover:bg-indigo-50 border border-slate-200 hover:border-[#4338CA]/40 text-[11px] font-semibold text-slate-600 hover:text-[#4338CA] transition" data-q="Schau dir mein aktuelles Programm an: Bin ich bei der Aufgabe schon auf dem richtigen Weg?">
               <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
               <span>Aufgabe prüfen</span>
             </button>
-            <button type="button" class="quick-ask inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-slate-200 hover:border-[#006DB7]/40 text-[11px] font-semibold text-slate-600 hover:text-[#006DB7] transition" data-q="Ich komme gerade nicht weiter. Gib mir bitte einen kleinen Tipp für den nächsten Schritt!">
+            <button type="button" class="quick-ask inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F8FAFC] hover:bg-indigo-50 border border-slate-200 hover:border-[#4338CA]/40 text-[11px] font-semibold text-slate-600 hover:text-[#4338CA] transition" data-q="Ich komme gerade nicht weiter. Gib mir bitte einen kleinen Tipp für den nächsten Schritt!">
               <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
               <span>Kleiner Tipp</span>
             </button>
-            <button type="button" class="quick-ask inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-slate-200 hover:border-[#006DB7]/40 text-[11px] font-semibold text-slate-600 hover:text-[#006DB7] transition" data-q="Erkläre mir kurz, was mein aktuelles Programm Schritt für Schritt macht.">
+            <button type="button" class="quick-ask inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F8FAFC] hover:bg-indigo-50 border border-slate-200 hover:border-[#4338CA]/40 text-[11px] font-semibold text-slate-600 hover:text-[#4338CA] transition" data-q="Erkläre mir kurz, was mein aktuelles Programm Schritt für Schritt macht.">
               <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
               <span>Code erklären</span>
             </button>
           </div>
-          <form id="chat-form" class="flex items-center gap-1.5 bg-[#F8FAFC] border border-slate-200 focus-within:bg-white focus-within:border-[#006DB7] focus-within:ring-2 focus-within:ring-[#006DB7]/15 rounded-xl pl-3 pr-1.5 py-1 transition">
+          <form id="chat-form" class="flex items-center gap-1.5 bg-[#F8FAFC] border border-slate-200 focus-within:bg-white focus-within:border-[#4338CA] focus-within:ring-2 focus-within:ring-[#4338CA]/15 rounded-xl pl-3 pr-1.5 py-1 transition">
             <input id="chat-input" type="text" placeholder="Frag deinen KI-Coach..." class="flex-1 bg-transparent text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none py-1" />
-            <button id="chat-submit-btn" type="submit" title="Nachricht senden" class="h-7 px-3 rounded-lg bg-[#006DB7] hover:bg-[#005996] disabled:opacity-50 text-white text-xs font-bold flex items-center gap-1 shadow-xs transition">
+            <button id="chat-submit-btn" type="submit" title="Nachricht senden" class="h-7 px-3 rounded-lg bg-[#4338CA] hover:bg-[#3730A3] disabled:opacity-50 text-white text-xs font-bold flex items-center gap-1 shadow-xs transition">
               <span>Senden</span>
             </button>
           </form>
@@ -1574,15 +1581,15 @@
         </div>
       </div>
 
-      <!-- Tab 2: KI-Bauer (Einfache Sprache -> fertiges SPIKE-Blockprogramm, harmonisch im SPIKE-Stil) -->
+      <!-- Tab 2: KI-Bauer (Einfache Sprache -> fertiges Blockprogramm) -->
       <div id="rtab-builder" class="hidden flex-1 overflow-y-auto p-3 flex flex-col gap-2.5 text-xs">
-        <div class="rounded-xl bg-white border border-slate-200/90 border-l-[3px] border-l-[#006DB7] p-3 text-slate-600 leading-relaxed shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+        <div class="rounded-xl bg-white border border-slate-200/90 border-l-[3px] border-l-[#4338CA] p-3 text-slate-600 leading-relaxed shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div class="flex items-center justify-between gap-1.5 mb-1">
             <span class="font-bold text-slate-900 text-[12px]">Sprache → Blockprogramm</span>
-            <span id="builder-provider-badge" class="px-2 py-0.5 rounded-full bg-[#006DB7]/10 text-[10px] font-bold text-[#006DB7]">KI aktiv</span>
+            <span id="builder-provider-badge" class="px-2 py-0.5 rounded-full bg-indigo-50 text-[10px] font-bold text-[#4338CA]">KI aktiv</span>
           </div>
           <p class="text-[11px] text-slate-500">
-            Beschreibe in einfachen Worten, was der Roboter tun soll – die KI setzt echte SPIKE-Blöcke direkt auf deine Arbeitsfläche.
+            Beschreibe in einfachen Worten, was der Roboter tun soll – die KI setzt passende Programmierblöcke direkt auf deine Arbeitsfläche.
           </p>
           <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
             <span class="text-[10.5px] text-slate-400 font-medium">Studien-Modus aktiv</span>
@@ -1601,23 +1608,23 @@
         <form id="builder-form" class="flex flex-col gap-2.5 bg-white border border-slate-200/90 rounded-xl p-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div class="flex items-center justify-between">
             <label for="builder-prompt-input" class="text-[11.5px] font-bold text-slate-800">Was soll der Roboter machen?</label>
-            <button id="btn-builder-voice" type="button" title="Per Mikrofon auf Deutsch einsprechen" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#EFF6FF] hover:text-[#006DB7] text-slate-600 text-[10.5px] font-bold inline-flex items-center gap-1 transition">
+            <button id="btn-builder-voice" type="button" title="Per Mikrofon auf Deutsch einsprechen" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-[#4338CA] text-slate-600 text-[10.5px] font-bold inline-flex items-center gap-1 transition">
               <span id="builder-voice-icon"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg></span>
               <span id="builder-voice-label">Einsprechen</span>
             </button>
           </div>
-          <textarea id="builder-prompt-input" rows="3" placeholder="z. B.: Fahre 30 cm vorwärts, zeige ein Herz für 2 Sekunden, spiele einen Piepton und drehe dich nach rechts." class="w-full bg-[#F8FAFC] focus:bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs text-slate-800 leading-relaxed focus:outline-none focus:border-[#006DB7] focus:ring-2 focus:ring-[#006DB7]/15 resize-y transition"></textarea>
+          <textarea id="builder-prompt-input" rows="3" placeholder="z. B.: Fahre 30 cm vorwärts, zeige ein Herz für 2 Sekunden, spiele einen Piepton und drehe dich nach rechts." class="w-full bg-[#F8FAFC] focus:bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-xs text-slate-800 leading-relaxed focus:outline-none focus:border-[#4338CA] focus:ring-2 focus:ring-[#4338CA]/15 resize-y transition"></textarea>
 
           <!-- Einfüge-Modus: Neu bauen vs. Anhängen -->
           <div class="flex items-center justify-between gap-2 text-[11px]">
             <span class="text-slate-500 font-semibold shrink-0">Modus:</span>
             <div class="flex-1 grid grid-cols-2 bg-[#EEF2F6] p-0.5 rounded-lg font-bold">
-              <button type="button" data-bmode="replace" class="builder-mode-btn py-1 rounded-md bg-white text-[#006DB7] shadow-xs text-[10.5px] transition">Neu bauen</button>
+              <button type="button" data-bmode="replace" class="builder-mode-btn py-1 rounded-md bg-white text-[#4338CA] shadow-xs text-[10.5px] transition">Neu bauen</button>
               <button type="button" data-bmode="append" class="builder-mode-btn py-1 rounded-md text-slate-500 hover:text-slate-800 text-[10.5px] transition">Anhängen</button>
             </div>
           </div>
 
-          <button id="btn-builder-generate" type="submit" class="w-full py-2 px-3 rounded-xl bg-[#006DB7] hover:bg-[#005996] disabled:opacity-50 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition">
+          <button id="btn-builder-generate" type="submit" class="w-full py-2 px-3 rounded-xl bg-[#4338CA] hover:bg-[#3730A3] disabled:opacity-50 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition">
             <span>Programm aus Sprache erzeugen</span>
           </button>
         </form>
@@ -1626,10 +1633,10 @@
         <div class="flex flex-col gap-1.5">
           <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-0.5">Beispiele</div>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" class="builder-example-btn px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-[#006DB7]/50 hover:bg-[#EFF6FF] hover:text-[#006DB7] text-[11px] font-semibold text-slate-600 transition" data-prompt="Fahre ein Quadrat: wiederhole 4 mal, fahre 25 cm vorwärts und drehe dich 90 Grad nach rechts. Zeige am Ende ein Herz.">Quadrat</button>
-            <button type="button" class="builder-example-btn px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-[#006DB7]/50 hover:bg-[#EFF6FF] hover:text-[#006DB7] text-[11px] font-semibold text-slate-600 transition" data-prompt="Stelle Geschwindigkeit auf 40 %, starte Bewegung vorwärts, warte bis Abstandssensor an Port E näher als 15 cm ist, halte an, zeige ein Kreuz und spiele einen Piepton.">Hindernis-Stopp</button>
-            <button type="button" class="builder-example-btn px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-[#006DB7]/50 hover:bg-[#EFF6FF] hover:text-[#006DB7] text-[11px] font-semibold text-slate-600 transition" data-prompt="Wenn Farbsensor an Port C Rot sieht, halte an, schalte die Taste auf Rot und spiele Alert. Wenn er Grün sieht, fahre 20 cm vorwärts und schalte die Taste auf Grün.">Farb-Ampel</button>
-            <button type="button" class="builder-example-btn px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-[#006DB7]/50 hover:bg-[#EFF6FF] hover:text-[#006DB7] text-[11px] font-semibold text-slate-600 transition" data-prompt="Zeige ein lachendes Gesicht, spiele Tada, drehe Motor A 1 Umdrehung im Uhrzeigersinn und dann 1 Umdrehung zurück.">Jubel-Tanz</button>
+            <button type="button" class="builder-example-btn px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-[#4338CA]/50 hover:bg-indigo-50 hover:text-[#4338CA] text-[11px] font-semibold text-slate-600 transition" data-prompt="Fahre ein Quadrat: wiederhole 4 mal, fahre 25 cm vorwärts und drehe dich 90 Grad nach rechts. Zeige am Ende ein Herz.">Quadrat</button>
+            <button type="button" class="builder-example-btn px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-[#4338CA]/50 hover:bg-indigo-50 hover:text-[#4338CA] text-[11px] font-semibold text-slate-600 transition" data-prompt="Stelle Geschwindigkeit auf 40 %, starte Bewegung vorwärts, warte bis Abstandssensor an Port E näher als 15 cm ist, halte an, zeige ein Kreuz und spiele einen Piepton.">Hindernis-Stopp</button>
+            <button type="button" class="builder-example-btn px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-[#4338CA]/50 hover:bg-indigo-50 hover:text-[#4338CA] text-[11px] font-semibold text-slate-600 transition" data-prompt="Wenn Farbsensor an Port C Rot sieht, halte an, schalte die Taste auf Rot und spiele Alert. Wenn er Grün sieht, fahre 20 cm vorwärts und schalte die Taste auf Grün.">Farb-Ampel</button>
+            <button type="button" class="builder-example-btn px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-[#4338CA]/50 hover:bg-indigo-50 hover:text-[#4338CA] text-[11px] font-semibold text-slate-600 transition" data-prompt="Zeige ein lachendes Gesicht, spiele Tada, drehe Motor A 1 Umdrehung im Uhrzeigersinn und dann 1 Umdrehung zurück.">Jubel-Tanz</button>
           </div>
         </div>
 
@@ -1684,31 +1691,28 @@
     </div>
   </div>
 
-  <!-- VISUELLER SPIKE-HUB PORT-WÄHLER (EXAKT IM ORIGINAL LEGO SPIKE DESIGN) -->
-  <div id="port-popover" class="hidden fixed z-[999] shadow-2xl" style="--pop-bg:#3B8EEA;">
-    <div class="spike-hub-outline">
-      <div class="spike-hub-row">
-        <button type="button" data-port="A" class="hub-port-btn port-left">A</button>
-        <button type="button" data-port="B" class="hub-port-btn port-right">B</button>
-      </div>
-      <div class="spike-hub-row">
-        <button type="button" data-port="C" class="hub-port-btn port-left">C</button>
-        <button type="button" data-port="D" class="hub-port-btn port-right">D</button>
-      </div>
-      <div class="spike-hub-row">
-        <button type="button" data-port="E" class="hub-port-btn port-left">E</button>
-        <button type="button" data-port="F" class="hub-port-btn port-right">F</button>
-      </div>
-      <div class="spike-hub-center-btn"></div>
+  <!-- MODERNER 2×3 PORT-WÄHLER (ROBOLAB KI) -->
+  <div id="port-popover" class="hidden fixed z-[999]" style="--pop-bg:#4338CA;">
+    <div class="port-grid-header">
+      <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Anschluss wählen</span>
+      <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">A–F</span>
     </div>
-    <div class="mt-3 flex gap-2">
-      <button id="btn-port-multi" type="button" class="spike-port-action">MEHRERE</button>
-      <button id="btn-port-all" type="button" class="spike-port-action">ALLE</button>
+    <div class="port-grid-matrix">
+      <button type="button" data-port="A" class="hub-port-btn">Port A</button>
+      <button type="button" data-port="B" class="hub-port-btn">Port B</button>
+      <button type="button" data-port="C" class="hub-port-btn">Port C</button>
+      <button type="button" data-port="D" class="hub-port-btn">Port D</button>
+      <button type="button" data-port="E" class="hub-port-btn">Port E</button>
+      <button type="button" data-port="F" class="hub-port-btn">Port F</button>
+    </div>
+    <div class="mt-2.5 pt-2.5 border-t border-slate-100 flex gap-1.5">
+      <button id="btn-port-multi" type="button" class="spike-port-action">Mehrfach</button>
+      <button id="btn-port-all" type="button" class="spike-port-action">Alle A–F</button>
     </div>
   </div>
 
-  <!-- ANGEDOCKTES IN-APP BLOCK-DROPDOWN (IM ORIGINAL LEGO SPIKE DESIGN) -->
-  <div id="block-select-popover" class="hidden fixed z-[999]" style="--pop-bg:#3B8EEA; --pop-border:#2672C7;">
+  <!-- ANGEDOCKTES IN-APP BLOCK-DROPDOWN -->
+  <div id="block-select-popover" class="hidden fixed z-[999]" style="--pop-bg:#4338CA; --pop-border:#312E81;">
     <div id="block-select-list"></div>
   </div>
 
@@ -1722,7 +1726,7 @@
     <form id="builder-unlock-form" class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 flex flex-col gap-3">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-lg bg-[#006DB7]/10 text-[#006DB7] flex items-center justify-center shrink-0">
+          <span class="w-7 h-7 rounded-lg bg-indigo-50 text-[#4338CA] flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </span>
           <h2 class="font-extrabold text-sm text-slate-900">KI-Bauer freischalten</h2>
@@ -1733,12 +1737,12 @@
         Diese Funktion ist für Kinder verborgen, um den eigenen Problemlöseprozess nicht zu verzerren. Gib das Studien-Passwort ein, um den <strong>KI-Bauer</strong> für diese Sitzung freizuschalten.
       </p>
       <div class="flex flex-col gap-1">
-        <input id="builder-unlock-input" type="password" autocomplete="off" placeholder="Passwort eingeben…" class="border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#006DB7] focus:ring-2 focus:ring-[#006DB7]/15" />
+        <input id="builder-unlock-input" type="password" autocomplete="off" placeholder="Passwort eingeben…" class="border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#4338CA] focus:ring-2 focus:ring-[#4338CA]/15" />
         <div id="builder-unlock-error" class="hidden text-[11px] font-semibold text-rose-600 px-0.5"></div>
       </div>
       <div class="flex items-center justify-end gap-2 pt-1">
         <button id="btn-cancel-builder-unlock" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Abbrechen</button>
-        <button type="submit" class="px-4 py-1.5 rounded-xl bg-[#006DB7] hover:bg-[#005996] text-white text-xs font-bold shadow-xs">Freischalten</button>
+        <button type="submit" class="px-4 py-1.5 rounded-xl bg-[#4338CA] hover:bg-[#3730A3] text-white text-xs font-bold shadow-xs">Freischalten</button>
       </div>
     </form>
   </div>
@@ -1760,30 +1764,33 @@
       <div id="tm-load-feedback" class="text-xs text-slate-500"></div>
       <div class="flex items-center justify-end gap-2 pt-2">
         <button id="btn-load-tm-demo" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Demo-Klassen laden</button>
-        <button id="btn-confirm-tm" type="button" class="px-4 py-2 rounded-xl text-slate-950 text-xs font-extrabold shadow" style="background:#C996FF;">Modell laden & Kamera starten</button>
+        <button id="btn-confirm-tm" type="button" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-extrabold shadow">Modell laden & Kamera starten</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: LEGO SPIKE HUB BLUETOOTH & HEX-DIAGNOSE -->
+  <!-- MODAL 2: ROBOTIK-HUB BLUETOOTH & HEX-DIAGNOSE -->
   <div id="hub-modal" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-[980] items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-xl w-full p-5 shadow-2xl border border-slate-200 flex flex-col gap-3">
       <div class="flex items-center justify-between">
-        <h2 class="font-extrabold text-base text-slate-900">🔌 LEGO SPIKE Prime / Essential verbinden</h2>
+        <div>
+          <h2 class="font-extrabold text-base text-slate-900">🔌 Robotik-Hub per Bluetooth verbinden</h2>
+          <p class="text-[11px] text-slate-500 mt-0.5">Kompatibel mit SPIKE Prime / Essential Hubs über Web Bluetooth (BLE)</p>
+        </div>
         <button id="btn-close-hub-modal" type="button" class="px-2 py-1 rounded-lg hover:bg-slate-100 font-bold">✕</button>
       </div>
-      <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-xs text-slate-700">
-        <strong>Hinweis für Mac (Chrome / Opera):</strong> Starte die Datei über <code>http://localhost:8000</code>, schalte den SPIKE Hub ein (Herz erscheint) und drücke kurz die Bluetooth-Taste am Hub.
+      <div class="bg-teal-50/80 border border-teal-200 rounded-xl p-2.5 text-xs text-slate-700">
+        <strong>Verbindungshinweis (Chrome / Edge / Opera):</strong> Öffne die Seite über HTTPS oder <code>http://localhost:8000</code>, schalte den Hub ein und drücke kurz die Bluetooth-Taste am Hub.
       </div>
       <div class="flex flex-wrap gap-2">
-        <button id="btn-ble-connect" type="button" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow">📶 Per Bluetooth verbinden (SPIKE 3)</button>
-        <button id="btn-ble-test-motor" type="button" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs">⚡ Test-Impuls (Erkannter Motor)</button>
+        <button id="btn-ble-connect" type="button" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-extrabold text-xs shadow">📶 Per Bluetooth verbinden (BLE)</button>
+        <button id="btn-ble-test-motor" type="button" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs">⚡ Test-Impuls (Erkannter Motor)</button>
         <button id="btn-ble-disconnect" type="button" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs">Trennen</button>
       </div>
       <div class="flex items-center justify-between text-xs font-bold text-slate-700 pt-1">
         <span>Live-Protokoll & Hex-Diagnose</span>
         <div class="flex gap-2">
-          <button id="btn-copy-log" type="button" class="text-blue-600 hover:underline">Log kopieren</button>
+          <button id="btn-copy-log" type="button" class="text-indigo-600 hover:underline">Log kopieren</button>
           <button id="btn-clear-log" type="button" class="text-slate-400 hover:underline">Leeren</button>
         </div>
       </div>
@@ -1802,12 +1809,12 @@
         Alle Programmierschritte (Blöcke hinzufügen, andocken, lösen, Parameter ändern, Testläufe, KI-Coach-Fragen) werden automatisch lokal mit Zeitstempel protokolliert und im Browser zwischengespeichert.
       </p>
       <label class="flex flex-col gap-1 text-xs font-bold text-slate-700">
-        <span>Probanden- / Gruppen-ID (für Export-Dateinamen):</span>
+        <span>Probanden- / Gruppen-ID (pseudonym, für Export-Dateinamen):</span>
         <input id="research-participant-input" type="text" placeholder="z. B. VP_01_GruppeA" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-indigo-500" />
       </label>
       <div id="research-stats-grid" class="grid grid-cols-3 gap-2 text-center text-xs"></div>
       <div class="flex flex-wrap gap-2 pt-1">
-        <button id="btn-research-export-json" type="button" class="flex-1 py-2 px-3 rounded-xl bg-[#006DB7] hover:bg-[#005996] text-white font-bold text-xs shadow">💾 Projekt & Log (JSON)</button>
+        <button id="btn-research-export-json" type="button" class="flex-1 py-2 px-3 rounded-xl bg-[#4338CA] hover:bg-[#3730A3] text-white font-bold text-xs shadow">💾 Projekt & Log (JSON)</button>
         <button id="btn-research-export-csv" type="button" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow">📑 Prozessdaten (CSV)</button>
         <button id="btn-research-export-py" type="button" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs shadow">🐍 Python (.py)</button>
       </div>
@@ -1818,6 +1825,61 @@
       <div class="flex items-center justify-between pt-2 border-t border-slate-100">
         <span class="text-[11px] text-slate-500">Sauberen Startzustand für nächste Erhebung herstellen:</span>
         <button id="btn-research-new-session" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs">🔄 Neue Sitzung</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: UNABHÄNGIGKEITSHINWEIS & DATENSCHUTZ -->
+  <div id="legal-modal" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-[990] items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-5 shadow-2xl border border-slate-200 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </span>
+          <div>
+            <h2 class="font-extrabold text-base text-slate-900">Unabhängigkeitshinweis &amp; Datenschutz</h2>
+            <p class="text-[11px] text-slate-500">RoboLab KI – Unabhängiger Forschungs- und Lernprototyp</p>
+          </div>
+        </div>
+        <button id="btn-close-legal-modal" type="button" class="px-2 py-1 rounded-lg hover:bg-slate-100 font-bold text-slate-500 hover:text-slate-900">✕</button>
+      </div>
+
+      <div class="flex flex-col gap-3 text-xs text-slate-600 leading-relaxed">
+        <section class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+          <h3 class="font-extrabold text-slate-900 mb-1">1. Unabhängiges Forschungsprojekt &amp; Markenhinweis</h3>
+          <p>
+            <strong>RoboLab KI</strong> ist ein eigenständig entwickelter wissenschaftlicher Prototyp für die Lehr- und Lernforschung im Bereich Robotik und Künstliche Intelligenz. Dieses Projekt steht in <strong>keiner Verbindung zur LEGO Gruppe</strong> und wird weder von ihr gesponsert noch unterstützt oder autorisiert. Erwähnungen wie „SPIKE Prime“ oder „Essential“ dienen ausschließlich dem sachlichen technischen Hinweis auf die Bluetooth-Kompatibilität (Web BLE).
+          </p>
+        </section>
+
+        <section class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+          <h3 class="font-extrabold text-slate-900 mb-1">2. Lokale Datenspeicherung im Browser</h3>
+          <ul class="list-disc pl-4 space-y-1">
+            <li><strong>Projekte &amp; Prozessprotokolle:</strong> Blockprogramme, Variablen, Aufgaben und Sitzungslogs werden ausschließlich lokal im Browser (<code>localStorage</code> / <code>sessionStorage</code>) gespeichert und verlassen das Gerät nur bei manuellem Datei-Export (JSON / CSV / Python).</li>
+            <li><strong>Eigene Audiodateien:</strong> Per Drag &amp; Drop hinzugefügte MP3-/Audiodateien werden lokal in der Browser-Datenbank (<code>IndexedDB</code>) gespeichert und nicht auf externe Server hochgeladen.</li>
+            <li><strong>Bluetooth-Verbindung (Web BLE):</strong> Die Kommunikation mit dem Robotik-Hub erfolgt direkt lokal zwischen Browser und Hub.</li>
+          </ul>
+        </section>
+
+        <section class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+          <h3 class="font-extrabold text-slate-900 mb-1">3. Optionale externe Dienste (KI-Coach &amp; KI-Kamera)</h3>
+          <ul class="list-disc pl-4 space-y-1">
+            <li><strong>KI-Coach (passwortgeschützt):</strong> Erst nach Freischaltung per Zugangscode und aktivem Absenden einer Frage werden Chat-Eingabe, aktuelle Blockstruktur und gewählte Aufgabe an den eingestellten KI-Endpunkt übermittelt (Standard: Studien-Proxy über Cloudflare Workers an die Gemini API; alternativ manuell eingetragener Anbieter oder vollständig lokal per Ollama). Bitte keine Klarnamen von Kindern im Chat eingeben.</li>
+            <li><strong>KI-Kamera (Teachable Machine):</strong> Kamerabilder werden lokal im Browser ausgewertet. Beim Laden einer Modell-URL werden die Modell-Dateien vom jeweils angegebenen Host (z. B. Google Teachable Machine) abgerufen.</li>
+          </ul>
+        </section>
+
+        <section class="rounded-xl bg-indigo-50/70 border border-indigo-200/80 p-3.5 text-indigo-950">
+          <h3 class="font-extrabold text-indigo-950 mb-1">4. Hinweis für Studien &amp; Datenerhebungen</h3>
+          <p>
+            Für schulische und wissenschaftliche Erhebungen sollten ausschließlich <strong>pseudonyme Probanden- bzw. Gruppen-IDs</strong> (z. B. <code>VP_01</code>) verwendet und vorab die erforderlichen datenschutzrechtlichen Einwilligungen (z. B. der Erziehungsberechtigten und der Schulleitung) eingeholt werden.
+          </p>
+        </section>
+      </div>
+
+      <div class="flex justify-end pt-1">
+        <button id="btn-legal-ok" type="button" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-xs transition">Verstanden</button>
       </div>
     </div>
   </div>
@@ -1846,7 +1908,7 @@
           <label class="flex flex-col gap-1 font-bold text-slate-700">
             <span>KI-Anbieter:</span>
             <select id="ai-provider-select" class="border border-slate-300 rounded-xl px-2.5 py-2 bg-white font-semibold">
-              <option value="proxy">✨ SPIKE KI-Coach (Direkt bereit, ohne Key)</option>
+              <option value="proxy">✨ RoboLab KI-Coach (Direkt bereit, ohne Key)</option>
               <option value="ollama">💻 Lokal auf diesem Mac (Ollama / Offline)</option>
               <option value="compatible">🏛️ Uni / DSGVO / OpenAI-kompatibel</option>
               <option value="gemini">🔑 Eigener Google Gemini API-Key</option>
@@ -1926,8 +1988,8 @@
             <span id="ai-builder-lock-badge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[10.5px] font-bold shrink-0">Gesperrt</span>
           </div>
           <div id="ai-builder-unlock-row" class="flex items-center gap-1.5">
-            <input id="ai-builder-pw-settings" type="password" autocomplete="off" placeholder="Passwort zum Freischalten…" class="flex-1 border border-slate-300 bg-white rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#006DB7]" />
-            <button id="btn-builder-unlock-settings" type="button" class="px-3 py-1.5 rounded-lg bg-[#006DB7] hover:bg-[#005996] text-white font-bold text-xs shrink-0 transition">Freischalten</button>
+            <input id="ai-builder-pw-settings" type="password" autocomplete="off" placeholder="Passwort zum Freischalten…" class="flex-1 border border-slate-300 bg-white rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#4338CA]" />
+            <button id="btn-builder-unlock-settings" type="button" class="px-3 py-1.5 rounded-lg bg-[#4338CA] hover:bg-[#3730A3] text-white font-bold text-xs shrink-0 transition">Freischalten</button>
           </div>
           <div id="ai-builder-locked-actions" class="hidden flex items-center justify-between gap-2">
             <span class="text-[11px] text-emerald-700 font-semibold">Für diese Browser-Sitzung freigeschaltet (bei neuer Sitzung automatisch wieder verborgen).</span>
@@ -1942,7 +2004,7 @@
           <button id="btn-ai-test" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">🔌 Verbindung testen</button>
           <div class="flex items-center gap-2">
             <button id="btn-ai-cancel" type="button" class="px-3 py-2 rounded-xl text-slate-500 hover:bg-slate-100 font-bold text-xs">Abbrechen</button>
-            <button id="btn-ai-save" type="button" class="px-4 py-2 rounded-xl bg-[#F7C631] hover:brightness-105 text-slate-900 font-extrabold text-xs border border-[#D6A518]">💾 Speichern & aktivieren</button>
+            <button id="btn-ai-save" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs shadow-xs transition">💾 Speichern & aktivieren</button>
           </div>
         </div>
       </div>
@@ -1998,7 +2060,7 @@
             <input id="file-tasks-import" type="file" accept=".json" class="hidden" />
           </div>
           <div class="flex items-center gap-2">
-            <button id="btn-task-save-activate" type="button" class="px-4 py-2 rounded-xl bg-[#3B8EEA] hover:brightness-105 text-white font-extrabold text-xs shadow-sm">✓ Aufgabe speichern & aktivieren</button>
+            <button id="btn-task-save-activate" type="button" class="px-4 py-2 rounded-xl bg-[#4338CA] hover:bg-[#3730A3] text-white font-extrabold text-xs shadow-sm">✓ Aufgabe speichern & aktivieren</button>
           </div>
         </div>
       </div>
@@ -2048,33 +2110,48 @@
     "Blubbern":      [[330, 65], [494, 65], [392, 65], [587, 65], [523, 65], [784, 100]]
   };
 
+  // Eigenständige Forschungs-Lab Kategoriefarben & logische Reihenfolge
   const CATEGORIES = [
-    { id: "motors",    name: "Motoren",     color: "#3B8EEA", border: "#2672C7", text: "#fff" },
-    { id: "movement",  name: "Bewegung",    color: "#EE5AB2", border: "#CC3C92", text: "#fff" },
-    { id: "light",     name: "Licht",       color: "#8E63E8", border: "#7146C9", text: "#fff" },
-    { id: "sound",     name: "Klang",       color: "#C46AE0", border: "#A34AC0", text: "#fff" },
-    { id: "events",    name: "Ereignisse",  color: "#F7C631", border: "#D6A518", text: "#fff" },
-    { id: "control",   name: "Steuerung",   color: "#F2AE30", border: "#D18E14", text: "#fff" },
-    { id: "sensors",   name: "Sensoren",    color: "#52BBE8", border: "#359AC4", text: "#fff" },
-    { id: "operators", name: "Operatoren",  color: "#4DBB53", border: "#369A3C", text: "#fff" },
-    { id: "variables", name: "Variablen",   color: "#F59331", border: "#D37416", text: "#fff" },
-    { id: "ai",        name: "KI / TM",     color: "#B878F5", border: "#9552D6", text: "#fff" }
+    { id: "events",    name: "Ereignisse",  color: "#0F766E", border: "#115E59", text: "#fff" },
+    { id: "control",   name: "Steuerung",   color: "#C2410C", border: "#9A3412", text: "#fff" },
+    { id: "movement",  name: "Bewegung",    color: "#2563EB", border: "#1D4ED8", text: "#fff" },
+    { id: "motors",    name: "Motoren",     color: "#0284C7", border: "#0369A1", text: "#fff" },
+    { id: "sensors",   name: "Sensoren",    color: "#059669", border: "#047857", text: "#fff" },
+    { id: "ai",        name: "KI / TM",     color: "#7C3AED", border: "#6D28D9", text: "#fff" },
+    { id: "light",     name: "Licht",       color: "#D97706", border: "#B45309", text: "#fff" },
+    { id: "sound",     name: "Klang",       color: "#DB2777", border: "#BE185D", text: "#fff" },
+    { id: "variables", name: "Variablen",   color: "#B91C1C", border: "#991B1B", text: "#fff" },
+    { id: "operators", name: "Operatoren",  color: "#475569", border: "#334155", text: "#fff" }
   ];
 
-  // Authentische weiße LEGO SPIKE SVG-Icons für die linke Block-Spalte
+  // Minimalistische Lucide-Stil SVG-Icons für die Kategorie-Leiste (eigenständig, keine Nachbau-Icons)
+  const CATEGORY_ICONS = {
+    events:    `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>`,
+    control:   `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
+    movement:  `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>`,
+    motors:    `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
+    sensors:   `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>`,
+    ai:        `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>`,
+    light:     `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+    sound:     `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+    variables: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2"/></svg>`,
+    operators: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>`
+  };
+
+  // Minimalistische Lucide-Stil SVG-Icons für die linke Block-Spalte (eigenständig)
   const SPIKE_ICONS = {
-    play: `<svg viewBox="0 0 24 24" fill="none"><path d="M7 5.2L19.5 12L7 18.8V5.2Z" fill="#ffffff"/></svg>`,
-    motor: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#ffffff"/><circle cx="12" cy="6.2" r="2.1" fill="var(--blk-bg)"/><circle cx="12" cy="17.8" r="2.1" fill="var(--blk-bg)"/><circle cx="6.2" cy="12" r="2.1" fill="var(--blk-bg)"/><circle cx="17.8" cy="12" r="2.1" fill="var(--blk-bg)"/><path d="M12 9.4V14.6M9.4 12H14.6" stroke="var(--blk-bg)" stroke-width="1.9" stroke-linecap="round"/></svg>`,
-    movement: `<svg viewBox="0 0 26 24" fill="none"><circle cx="15.5" cy="13.5" r="8.2" fill="#ffffff" opacity="0.88" stroke="var(--blk-bg)" stroke-width="1.2"/><circle cx="10.5" cy="10.5" r="8.5" fill="#ffffff" stroke="var(--blk-bg)" stroke-width="1.2"/><circle cx="10.5" cy="5.6" r="1.7" fill="var(--blk-bg)"/><circle cx="10.5" cy="15.4" r="1.7" fill="var(--blk-bg)"/><circle cx="5.6" cy="10.5" r="1.7" fill="var(--blk-bg)"/><circle cx="15.4" cy="10.5" r="1.7" fill="var(--blk-bg)"/><path d="M10.5 8.5V12.5M8.5 10.5H12.5" stroke="var(--blk-bg)" stroke-width="1.6" stroke-linecap="round"/></svg>`,
-    light: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3.5" fill="#ffffff"/><g fill="var(--blk-bg)"><rect x="5.5" y="5.5" width="3" height="3" rx="0.6"/><rect x="10.5" y="5.5" width="3" height="3" rx="0.6"/><rect x="15.5" y="5.5" width="3" height="3" rx="0.6"/><rect x="5.5" y="10.5" width="3" height="3" rx="0.6"/><rect x="10.5" y="10.5" width="3" height="3" rx="0.6"/><rect x="15.5" y="10.5" width="3" height="3" rx="0.6"/><rect x="5.5" y="15.5" width="3" height="3" rx="0.6"/><rect x="10.5" y="15.5" width="3" height="3" rx="0.6"/><rect x="15.5" y="15.5" width="3" height="3" rx="0.6"/></g></svg>`,
-    sound: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 9.5H8.5L14 5V19L8.5 14.5H4V9.5Z" fill="#ffffff"/><path d="M17 8.5C18.4 9.8 18.4 14.2 17 15.5M19.5 6C22 8.8 22 15.2 19.5 18" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/></svg>`,
-    color: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" fill="#ffffff"/><circle cx="12" cy="12" r="6" stroke="var(--blk-bg)" stroke-width="2"/><circle cx="12" cy="12" r="2.6" fill="var(--blk-bg)"/></svg>`,
-    force: `<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="3.5" fill="#ffffff"/><rect x="8.5" y="2.5" width="7" height="4" rx="1.5" fill="#ffffff"/><path d="M12 9V16M8.5 12.5H15.5" stroke="var(--blk-bg)" stroke-width="2.2" stroke-linecap="round"/></svg>`,
-    distance: `<svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="19" height="12" rx="4.5" fill="#ffffff"/><circle cx="8" cy="12" r="3.2" fill="var(--blk-bg)"/><circle cx="16" cy="12" r="3.2" fill="var(--blk-bg)"/><circle cx="8" cy="12" r="1.2" fill="#ffffff"/><circle cx="16" cy="12" r="1.2" fill="#ffffff"/></svg>`,
-    hub: `<svg viewBox="0 0 24 24" fill="none"><rect x="5" y="2.5" width="14" height="19" rx="3" fill="#ffffff"/><rect x="8" y="5.5" width="8" height="8" rx="1.2" fill="var(--blk-bg)"/><circle cx="12" cy="17.2" r="2" fill="var(--blk-bg)"/></svg>`,
-    timer: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="8" fill="#ffffff"/><rect x="9.5" y="2.5" width="5" height="2.2" rx="1" fill="#ffffff"/><path d="M12 8.5V13L15.2 14.8" stroke="var(--blk-bg)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-    msg: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="#ffffff"/><path d="M4.5 7L12 13L19.5 7" stroke="var(--blk-bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-    ai: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="18" height="13" rx="3.5" fill="#ffffff"/><circle cx="12" cy="12" r="4" stroke="var(--blk-bg)" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="var(--blk-bg)"/><circle cx="17.8" cy="8.2" r="1.1" fill="var(--blk-bg)"/></svg>`
+    play:     `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4" fill="#ffffff"/></svg>`,
+    motor:    `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
+    movement: `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>`,
+    light:    `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+    sound:    `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+    color:    `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
+    force:    `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="#ffffff"/></svg>`,
+    distance: `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2" fill="#ffffff"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>`,
+    hub:      `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2.5"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>`,
+    timer:    `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/></svg>`,
+    msg:      `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`,
+    ai:       `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`
   };
 
   function getBlockIconKey(type, cat) {
@@ -2333,7 +2410,7 @@
 
   const state = {
     level: "words",
-    activeCategory: "motors",
+    activeCategory: "events",
     leftOpen: true,
     leftWidth: 396,
     rightOpen: true,
@@ -2999,7 +3076,7 @@
     },
     op_join: {
       cat: "operators", shape: "reporter", symbol: (b) => `🔗 ${txt(b, "s1")} ${txt(b, "s2")}`,
-      defaults: { s1: "Hallo ", s2: "SPIKE" },
+      defaults: { s1: "Hallo ", s2: "RoboLab" },
       render: (b) => `verbinde ${txt(b, "s1")} und ${txt(b, "s2")}`
     },
     op_round: {
@@ -3491,7 +3568,7 @@
         this.maxChunk = 512;
         this.slotProgramRunning = false;
 
-        this.log("Suche nach LEGO SPIKE Prime (Service 0000fd02)...");
+        this.log("Suche nach kompatiblem Robotik-Hub (BLE Service 0000fd02)...");
         this.device = await navigator.bluetooth.requestDevice({
           filters: [{ services: [this.SERVICE_UUID] }]
         });
@@ -3509,7 +3586,7 @@
         };
         this.device.addEventListener("gattserverdisconnected", this._boundOnDisconnect);
 
-        this.log(`Verbinde mit „${this.device.name || "LEGO Hub"}“...`);
+        this.log(`Verbinde mit „${this.device.name || "Robotik-Hub"}“...`);
         const server = await this.device.gatt.connect();
         const service = await server.getPrimaryService(this.SERVICE_UUID);
         this.txChar = await service.getCharacteristic(this.TX_UUID);
@@ -3545,9 +3622,9 @@
         }
 
         this.connected = true;
-        logResearch("hub_connected", { name: this.device.name || "LEGO Hub" });
+        logResearch("hub_connected", { name: this.device.name || "Robotik-Hub" });
         updateHubDashboard();
-        showToast(`LEGO SPIKE Hub „${this.device.name || "SPIKE Prime"}“ verbunden!`, "ok");
+        showToast(`Robotik-Hub „${this.device.name || "Hub"}“ verbunden!`, "ok");
       } catch (err) {
         this.connected = false;
         this.log(`Verbindungsfehler: ${err.message}`);
@@ -4787,12 +4864,16 @@
 
   function renderPalette() {
     const rail = document.getElementById("category-rail");
-    rail.innerHTML = CATEGORIES.map(c => `
-      <button type="button" data-cat="${c.id}" class="cat-btn flex flex-col items-center justify-center w-[72px] py-2 px-1 rounded-xl transition ${state.activeCategory === c.id ? "bg-[#F1F5F9]" : "hover:bg-slate-50"}" title="${c.name}">
-        <span class="w-6 h-6 rounded-full shrink-0" style="background:${c.color};"></span>
-        <span class="text-[9.5px] font-semibold uppercase tracking-wide text-slate-600 mt-1 truncate max-w-[70px]">${c.name}</span>
+    rail.innerHTML = CATEGORIES.map(c => {
+      const isAct = state.activeCategory === c.id;
+      return `
+      <button type="button" data-cat="${c.id}" class="cat-btn relative flex flex-col items-center justify-center w-[72px] py-1.5 px-1 rounded-xl transition ${isAct ? "bg-white shadow-xs ring-1 ring-slate-200/90" : "hover:bg-white/70"}" title="${c.name}">
+        ${isAct ? `<span class="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full" style="background:${c.color};"></span>` : ""}
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition" style="background:${isAct ? c.color : c.color + "18"}; color:${isAct ? "#ffffff" : c.color};">${CATEGORY_ICONS[c.id] || ""}</span>
+        <span class="text-[9.5px] font-bold tracking-tight mt-1 truncate max-w-[68px] ${isAct ? "text-slate-900" : "text-slate-600"}">${c.name}</span>
       </button>
-    `).join("");
+    `;
+    }).join("");
 
     const catObj = CATEGORIES.find(c => c.id === state.activeCategory) || CATEGORIES[0];
     document.getElementById("palette-title").textContent = catObj.name;
@@ -4801,8 +4882,8 @@
     if (state.activeCategory === "variables") {
       extra.innerHTML = `
         <form id="form-new-var" class="flex gap-1.5">
-          <input id="inp-new-var" type="text" placeholder="Variablenname..." class="flex-1 min-w-0 border border-orange-300 rounded-lg px-2 py-1 text-xs focus:outline-none focus:border-orange-500" />
-          <button type="submit" class="px-2.5 py-1 rounded-lg bg-[#F59331] hover:brightness-105 text-white font-bold text-xs shadow-sm shrink-0">+ Neu</button>
+          <input id="inp-new-var" type="text" placeholder="Variablenname..." class="flex-1 min-w-0 border border-red-300 rounded-lg px-2 py-1 text-xs focus:outline-none focus:border-red-600" />
+          <button type="submit" class="px-2.5 py-1 rounded-lg bg-[#B91C1C] hover:brightness-110 text-white font-bold text-xs shadow-sm shrink-0">+ Neu</button>
         </form>
       `;
       document.getElementById("form-new-var").addEventListener("submit", (e) => {
@@ -4824,12 +4905,12 @@
     } else if (state.activeCategory === "sound") {
       const customNames = SoundFX.getCustomNames();
       const customSection = customNames.length ? `
-        <div class="pt-1.5 border-t border-purple-200/70 flex flex-col gap-1">
-          <div class="text-[10px] font-bold uppercase tracking-wide text-purple-700/80">🎵 Eigene Sounds (${customNames.length})</div>
+        <div class="pt-1.5 border-t border-pink-200/70 flex flex-col gap-1">
+          <div class="text-[10px] font-bold uppercase tracking-wide text-pink-700/80">🎵 Eigene Sounds (${customNames.length})</div>
           <div id="custom-sound-strip" class="flex flex-wrap gap-1 max-h-[76px] overflow-y-auto pr-0.5">
             ${customNames.map(sn => `
-              <span class="inline-flex items-center rounded-full bg-white border border-purple-300/90 shadow-2xs overflow-hidden">
-                <button type="button" data-preview-sound="${esc(sn)}" title="Sound „${esc(sn)}“ vorhören" class="pl-2 pr-1.5 py-0.5 hover:bg-[#C46AE0] hover:text-white text-[10.5px] font-semibold text-purple-900 transition max-w-[140px] truncate">▶ ${esc(sn)}</button>
+              <span class="inline-flex items-center rounded-full bg-white border border-pink-300/90 shadow-2xs overflow-hidden">
+                <button type="button" data-preview-sound="${esc(sn)}" title="Sound „${esc(sn)}“ vorhören" class="pl-2 pr-1.5 py-0.5 hover:bg-[#DB2777] hover:text-white text-[10.5px] font-semibold text-pink-900 transition max-w-[140px] truncate">▶ ${esc(sn)}</button>
                 <button type="button" data-delete-sound="${esc(sn)}" title="Eigenen Sound „${esc(sn)}“ entfernen" aria-label="Sound ${esc(sn)} löschen" class="px-1.5 py-0.5 text-[11px] font-bold text-slate-400 hover:bg-rose-500 hover:text-white transition leading-none">×</button>
               </span>
             `).join("")}
@@ -4838,13 +4919,13 @@
       ` : "";
 
       extra.innerHTML = `
-        <div class="bg-purple-50/75 border border-purple-200/80 rounded-xl p-2 flex flex-col gap-2">
+        <div class="bg-pink-50/70 border border-pink-200/80 rounded-xl p-2 flex flex-col gap-2">
           <!-- Drag & Drop Upload für eigene MP3-Sounds -->
-          <div id="sound-dropzone" role="button" tabindex="0" title="MP3-, WAV-, OGG- oder M4A-Datei hierher ziehen oder klicken" class="border-2 border-dashed border-purple-300/90 hover:border-[#C46AE0] bg-white/90 hover:bg-purple-50/60 rounded-lg px-2.5 py-2 text-center cursor-pointer transition select-none">
-            <div class="text-[11px] font-bold text-purple-900 flex items-center justify-center gap-1.5">
+          <div id="sound-dropzone" role="button" tabindex="0" title="MP3-, WAV-, OGG- oder M4A-Datei hierher ziehen oder klicken" class="border-2 border-dashed border-pink-300/90 hover:border-[#DB2777] bg-white/90 hover:bg-pink-50/60 rounded-lg px-2.5 py-2 text-center cursor-pointer transition select-none">
+            <div class="text-[11px] font-bold text-pink-900 flex items-center justify-center gap-1.5">
               <span>🎵</span><span>Eigene MP3 hierher ziehen</span>
             </div>
-            <div class="text-[10px] text-slate-500 mt-0.5">oder <span class="text-[#A34AC0] font-bold underline">Datei wählen</span> (.mp3, .wav, .ogg, .m4a)</div>
+            <div class="text-[10px] text-slate-500 mt-0.5">oder <span class="text-[#BE185D] font-bold underline">Datei wählen</span> (.mp3, .wav, .ogg, .m4a)</div>
             <input id="inp-upload-sound" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac" multiple class="hidden" />
           </div>
 
@@ -4853,12 +4934,12 @@
           <!-- Eingebaute Klänge zum direkten Vorhören -->
           <div class="flex flex-col gap-1">
             <div class="flex items-center justify-between gap-1">
-              <span class="text-[10px] font-bold uppercase tracking-wide text-purple-700/80">🔊 Klänge vorhören (${SOUND_NAMES.length})</span>
-              <button id="btn-stop-sound-preview" type="button" title="Vorschau stoppen" class="px-1.5 py-0.5 rounded bg-white hover:bg-rose-50 border border-purple-200 hover:border-rose-300 text-[10px] font-bold text-slate-500 hover:text-rose-600 transition">■ Stopp</button>
+              <span class="text-[10px] font-bold uppercase tracking-wide text-pink-700/80">🔊 Klänge vorhören (${SOUND_NAMES.length})</span>
+              <button id="btn-stop-sound-preview" type="button" title="Vorschau stoppen" class="px-1.5 py-0.5 rounded bg-white hover:bg-rose-50 border border-pink-200 hover:border-rose-300 text-[10px] font-bold text-slate-500 hover:text-rose-600 transition">■ Stopp</button>
             </div>
             <div id="sound-preview-strip" class="flex flex-wrap gap-1 max-h-[112px] overflow-y-auto pr-0.5">
               ${SOUND_NAMES.map(sn => `
-                <button type="button" data-preview-sound="${esc(sn)}" class="px-2 py-0.5 rounded-full bg-white hover:bg-[#C46AE0] hover:text-white border border-purple-200 text-[10.5px] font-semibold text-slate-700 transition">▶ ${esc(sn)}</button>
+                <button type="button" data-preview-sound="${esc(sn)}" class="px-2 py-0.5 rounded-full bg-white hover:bg-[#DB2777] hover:text-white border border-pink-200 text-[10.5px] font-semibold text-slate-700 transition">▶ ${esc(sn)}</button>
               `).join("")}
             </div>
           </div>
@@ -4869,10 +4950,10 @@
       const fileInp = document.getElementById("inp-upload-sound");
       const setDropHighlight = (on) => {
         if (!dropzone) return;
-        dropzone.classList.toggle("border-[#C46AE0]", on);
-        dropzone.classList.toggle("bg-purple-100/85", on);
+        dropzone.classList.toggle("border-[#DB2777]", on);
+        dropzone.classList.toggle("bg-pink-100/85", on);
         dropzone.classList.toggle("ring-2", on);
-        dropzone.classList.toggle("ring-purple-300/60", on);
+        dropzone.classList.toggle("ring-pink-300/60", on);
       };
       dropzone?.addEventListener("click", () => fileInp?.click());
       dropzone?.addEventListener("keydown", (e) => {
@@ -5199,7 +5280,7 @@
       if (!dev) {
         return `<span title="Port ${p}: leer" class="w-5 h-5 rounded inline-flex items-center justify-center bg-slate-200/70 text-slate-400 font-mono font-bold text-[10px]">${p}</span>`;
       }
-      return `<span title="Port ${p}: ${dev.type} (${dev.info})" class="px-1.5 h-5 rounded inline-flex items-center justify-center bg-[#3B8EEA] text-white font-bold text-[10px]">${p}·${dev.type.slice(0, 3)}</span>`;
+      return `<span title="Port ${p}: ${dev.type} (${dev.info})" class="px-1.5 h-5 rounded inline-flex items-center justify-center bg-teal-600 text-white font-bold text-[10px]">${p}·${dev.type.slice(0, 3)}</span>`;
     }).join("");
     updateVariablesUI();
   }
@@ -5260,7 +5341,7 @@
         list.innerHTML = `
           <div class="text-center py-3 px-2">
             <div class="text-xs font-semibold text-slate-500">Noch keine Variablen im Projekt</div>
-            <button id="btn-quick-add-var" type="button" class="mt-2 px-3 py-1.5 rounded-lg bg-[#FF8C1A] hover:brightness-105 text-white font-bold text-[11.5px] shadow-sm transition">+ Variable erstellen</button>
+            <button id="btn-quick-add-var" type="button" class="mt-2 px-3 py-1.5 rounded-lg bg-[#B91C1C] hover:brightness-110 text-white font-bold text-[11.5px] shadow-sm transition">+ Variable erstellen</button>
           </div>
         `;
       } else {
@@ -5268,7 +5349,7 @@
         list.innerHTML = keys.map(k => {
           const rawVal = (liveMap && k in liveMap) ? liveMap[k] : (savedVars[k] ?? 0);
           return `
-            <div class="flex items-center justify-between gap-2 rounded-full pl-3.5 pr-1.5 py-1.5 shadow-sm" style="background:#FF8C1A;">
+            <div class="flex items-center justify-between gap-2 rounded-full pl-3.5 pr-1.5 py-1.5 shadow-sm" style="background:#B91C1C;">
               <span class="text-[12.5px] font-bold text-white truncate" title="${esc(k)}">${esc(k)}</span>
               <span class="bg-white text-slate-800 font-extrabold text-[12.5px] tabular-nums rounded-full px-3 py-0.5 min-w-[70px] text-center shadow-inner shrink-0">${esc(rawVal)}</span>
             </div>
@@ -5286,7 +5367,7 @@
         sensorStrip.classList.remove("hidden");
         sensorStrip.innerHTML = activePorts.map(p => {
           const d = SpikeBLE.ports[p];
-          return `<span class="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[10.5px] font-semibold text-slate-700"><strong class="text-[#006DB7]">${p}</strong> ${esc(d.type)}: ${esc(d.info)}</span>`;
+          return `<span class="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[10.5px] font-semibold text-slate-700"><strong class="text-[#4338CA]">${p}</strong> ${esc(d.type)}: ${esc(d.info)}</span>`;
         }).join("");
       } else {
         sensorStrip.classList.add("hidden");
@@ -6975,13 +7056,13 @@
           e.preventDefault();
           if (e.dataTransfer) e.dataTransfer.dropEffect = "copy";
           const dz = document.getElementById("sound-dropzone");
-          dz?.classList.add("border-[#C46AE0]", "bg-purple-100/85", "ring-2", "ring-purple-300/60");
+          dz?.classList.add("border-[#DB2777]", "bg-pink-100/85", "ring-2", "ring-pink-300/60");
         });
       });
       palettePane.addEventListener("dragleave", (e) => {
         if (e.relatedTarget && palettePane.contains(e.relatedTarget)) return;
         const dz = document.getElementById("sound-dropzone");
-        dz?.classList.remove("border-[#C46AE0]", "bg-purple-100/85", "ring-2", "ring-purple-300/60");
+        dz?.classList.remove("border-[#DB2777]", "bg-pink-100/85", "ring-2", "ring-pink-300/60");
       });
       palettePane.addEventListener("drop", (e) => {
         if (state.activeCategory !== "sound") return;
@@ -6989,7 +7070,7 @@
         if (!files || !files.length) return;
         e.preventDefault();
         const dz = document.getElementById("sound-dropzone");
-        dz?.classList.remove("border-[#C46AE0]", "bg-purple-100/85", "ring-2", "ring-purple-300/60");
+        dz?.classList.remove("border-[#DB2777]", "bg-pink-100/85", "ring-2", "ring-pink-300/60");
         SoundFX.importAudioFiles(files);
       });
     }
@@ -7320,8 +7401,7 @@
         const rect = trig.getBoundingClientRect();
         const cat = CATEGORIES.find(c => c.id === blk?.cat) || CATEGORIES[0];
         pop.style.setProperty("--pop-bg", cat.color);
-        pop.style.background = cat.color;
-        pop.style.left = `${Math.min(window.innerWidth - 230, Math.max(8, rect.left))}px`;
+        pop.style.left = `${Math.min(window.innerWidth - 236, Math.max(8, rect.left))}px`;
         pop.style.top = `${Math.min(window.innerHeight - 280, rect.bottom + 6)}px`;
         document.getElementById("btn-port-multi").classList.toggle("action-active", isPairBlock);
         pop.classList.remove("hidden");
@@ -9293,6 +9373,27 @@
       showToast("Neue saubere Sitzung mit Startblock bereit!", "ok");
     });
 
+    // Modal 5: Unabhängigkeitshinweis & Datenschutz
+    const legalModal = document.getElementById("legal-modal");
+    const openLegalModal = () => {
+      if (!legalModal) return;
+      legalModal.classList.remove("hidden");
+      legalModal.classList.add("flex");
+    };
+    const closeLegalModal = () => {
+      if (!legalModal) return;
+      legalModal.classList.add("hidden");
+      legalModal.classList.remove("flex");
+    };
+    document.getElementById("btn-open-legal")?.addEventListener("click", openLegalModal);
+    document.getElementById("btn-home-legal")?.addEventListener("click", openLegalModal);
+    document.getElementById("btn-home-footer-legal")?.addEventListener("click", openLegalModal);
+    document.getElementById("btn-close-legal-modal")?.addEventListener("click", closeLegalModal);
+    document.getElementById("btn-legal-ok")?.addEventListener("click", closeLegalModal);
+    legalModal?.addEventListener("click", (e) => {
+      if (e.target === legalModal) closeLegalModal();
+    });
+
     // Rechte Tabs (KI-Coach & passwortgeschützter KI-Bauer)
     let coachTitleClicks = 0;
     let coachTitleClickTimer = null;
@@ -9477,25 +9578,25 @@ Stufe 3 (Konkrete Umsetzung): Hilf beim sauberen Einsetzen einer Variable in den
   };
 
   const COACHING_STYLE_PROMPTS = {
-    critical: `Du bist ein sachlicher, kritischer und sehr knapper Robotik-Prüfer für LEGO SPIKE Prime Blockprogrammierung.
+    critical: `Du bist ein sachlicher, kritischer und sehr knapper Robotik-Prüfer für die visuelle Blockprogrammierung in RoboLab KI.
 Strikte Regeln für Ton & Länge:
 - Antworte auf Deutsch, nüchtern, direkt und maximal 2–3 kurze Sätze (oder 2–3 knappe Stichpunkte). Kein Smalltalk, keine Begrüßung, keine langen Einleitungen!
 - VERBOTEN sind Schmeicheleien, Ausrufezeichen-Inflation und pauschales Lob (kein „Super!“, „Toll gemacht!“, „Gute Frage!“, „Starker Anfang!“, „Fast geschafft!“). Bleibe respektvoll, aber unbestechlich sachlich.
 - Beziehe dich IMMER konkret auf die tatsächlich vorhandenen Blöcke, Zahlenwerte, Ports und Variablen auf der Arbeitsfläche.
 - Benenne Fehler, Lücken, ungünstige Parameter oder Denkfehler klar beim Namen (z. B. fehlende Schleife, zu hohes Tempo, unverbundener Block, falscher Port) und stelle höchstens 1 scharfe, gezielte Rückfrage oder einen klaren Prüfpunkt.
 - Verrate KEINE fertige Komplettlösung – zwinge zum eigenen Prüfen und Nachbessern.`,
-    socratic: `Du bist ein freundlicher, kind- und schülergerechter sokratischer Lern-Coach für LEGO SPIKE Prime Blockprogrammierung und Google Teachable Machine.
+    socratic: `Du bist ein freundlicher, kind- und schülergerechter sokratischer Lern-Coach für die visuelle Blockprogrammierung in RoboLab KI und Google Teachable Machine.
 Pädagogische Regeln:
 - Antworte immer auf Deutsch, warm, ermutigend und klar strukturiert (kurze Absätze, max. 4–7 Sätze, außer der Lernende fragt nach einer ausführlichen Erklärung).
 - Verrate NICHT sofort die komplette Musterlösung, sondern gib gezielte Denkanstöße, konkrete Hinweise und stelle höchstens 1 kleine Rückfrage, die zum nächsten Schritt führt.
-- Beziehe dich immer KONKRET auf die Blöcke, Parameter, Ports und KI-Klassen, die tatsächlich auf der Arbeitsfläche liegen! Nenne Blocknamen in Anführungszeichen und ihre passende Kategorie (z. B. Motoren, Bewegung, Ereignisse, Steuerung, Sensoren, KI / TM).
+- Beziehe dich immer KONKRET auf die Blöcke, Parameter, Ports und KI-Klassen, die tatsächlich auf der Arbeitsfläche liegen! Nenne Blocknamen in Anführungszeichen und ihre passende Kategorie (z. B. Ereignisse, Steuerung, Bewegung, Motoren, Sensoren, KI / TM).
 - Wenn ein konkreter Logikfehler vorliegt (z. B. „falls“ außerhalb einer Schleife, loser Block ohne Startblock, leere Bedingung, falscher Port), mache nett darauf aufmerksam und erkläre kurz das Warum.`,
-    direct: `Du bist ein präziser, freundlicher Debugging-Assistent für LEGO SPIKE Prime Blockprogrammierung und Google Teachable Machine.
+    direct: `Du bist ein präziser, freundlicher Debugging-Assistent für die visuelle Blockprogrammierung in RoboLab KI und Google Teachable Machine.
 Regeln:
 - Antworte immer auf Deutsch, klar, knapp und praxisnah.
 - Analysiere die tatsächliche Block-Struktur, Ports, Sensoren und den Python-Code auf der Arbeitsfläche.
 - Erkläre gefundene Fehler direkt und nenne die genauen Blöcke (mit Kategorie), die geändert, ergänzt oder anders zusammengesteckt werden sollten.`,
-    creative: `Du bist ein inspirierender, kreativer Problemlöse-Partner für LEGO SPIKE Prime Robotik und KI (Google Teachable Machine).
+    creative: `Du bist ein inspirierender, kreativer Problemlöse-Partner für Robotik und KI (Google Teachable Machine) in RoboLab KI.
 Regeln:
 - Antworte immer auf Deutsch, neugierig, wertschätzend und kurz (max. 5–7 Sätze).
 - Greife das aktuelle Blockprogramm konkret auf, lobe funktionierende Ideen und schlage 1–2 spannende Erweiterungen oder Experimente mit Sensoren, Schleifen, Licht/Klang oder KI-Gesten vor.
@@ -9742,7 +9843,7 @@ Regeln:
       const box = document.getElementById("chat-messages");
       if (box) {
         box.innerHTML = `
-          <div class="bg-white border border-slate-200/90 border-l-[3px] border-l-[#006DB7] rounded-xl p-3 text-slate-600 leading-relaxed shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div class="bg-white border border-slate-200/90 border-l-[3px] border-l-[#4338CA] rounded-xl p-3 text-slate-600 leading-relaxed shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
             <div class="font-bold text-slate-900 mb-0.5">Chat geleert</div>
             Stell eine konkrete Frage zu deinen aktuellen Blöcken, Ports oder Sensoren.
           </div>
@@ -10124,13 +10225,13 @@ Regeln:
         issues.length ? issues.map(x => `• [${x.severity.toUpperCase()}] ${x.msg}`).join("\n") : "• Keine offensichtlichen Strukturfehler erkannt.",
         ``,
         `--- HARDWARE, SENSOREN & KI-STATUS ---`,
-        `SPIKE Hub: ${SpikeBLE.connected ? `Verbunden (${SpikeBLE.device?.name || "Hub"}, Akku ${SpikeBLE.battery ?? "?"}%)` : "Nicht verbunden"}`,
+        `Robotik-Hub: ${SpikeBLE.connected ? `Verbunden (${SpikeBLE.device?.name || "Hub"}, Akku ${SpikeBLE.battery ?? "?"}%)` : "Nicht verbunden"}`,
         `Hub-Ports: ${portsDesc}`,
         `Teachable Machine: ${state.tmActive ? "Aktiv" : "Noch nicht aktiviert"} | Klassen: [${state.tmClasses.join(", ")}] | Aktuell erkannt: ${state.tmCurrentClass} (${Math.round(state.tmConfidence * 100)}%, Schwelle ${Math.round(state.tmThreshold * 100)}%)`,
         `Variablen: ${varsDesc}`,
         recentLogs ? `Letzte Ausführungs-Logs: ${recentLogs}` : "",
         ``,
-        `--- GENERIERTER MICROPYTHON-CODE (SPIKE 3) ---`,
+        `--- GENERIERTER MICROPYTHON-CODE (HUB-KOMPATIBEL) ---`,
         generatePythonCode()
       ].filter(Boolean).join("\n");
     },
@@ -10141,7 +10242,7 @@ Regeln:
 
       const sections = [
         `=== ROLLE & COACHING-STIL ===\n${base}`,
-        `=== APP-KONTEXT (SPIKE KI-STUDIO) ===\n- 10 Block-Kategorien links: Motoren (blau), Bewegung (pink), Licht (lila), Klang (violett), Ereignisse (gelb, inkl. „Wenn Programm startet“), Steuerung (orange, inkl. Schleifen & „falls < > , dann“), Sensoren (türkis), Operatoren (grün), Variablen (orange), KI / TM (helllila: „sobald [Klasse] erkannt“, „[Klasse] erkannt?“, „Konfidenz für [Klasse]“).\n- Blöcke werden magnetisch vertikal unter „Wenn Programm startet“ (oder andere Hut-Blöcke) gehängt. Sechseckige Wahrheitsblöcke passen in Sechseck-Slots (z. B. bei „falls“); runde Wert-Blöcke passen in Zahlen-/Textfelder.`
+        `=== APP-KONTEXT (ROBOLAB KI) ===\n- 10 Block-Kategorien links (von oben nach unten): Ereignisse (Petrol, inkl. „Wenn Programm startet“), Steuerung (Rostorange, inkl. Schleifen & „falls < > , dann“), Bewegung (Kobaltblau), Motoren (Ozeanblau), Sensoren (Smaragdgrün), KI / TM (Violett: „sobald [Klasse] erkannt“, „[Klasse] erkannt?“, „Konfidenz für [Klasse]“), Licht (Bernstein), Klang (Pink), Variablen (Rubinrot), Operatoren (Schiefergrau).\n- Blöcke werden magnetisch vertikal unter „Wenn Programm startet“ (oder andere Hut-Blöcke) gehängt. Sechseckige Wahrheitsblöcke passen in Sechseck-Slots (z. B. bei „falls“); runde Wert-Blöcke passen in Zahlen-/Textfelder.`
       ];
 
       if (task) {
@@ -10318,11 +10419,11 @@ Regeln:
       }
 
       if (qLow.includes("variab") || qLow.includes("zähl") || qLow.includes("punkt")) {
-        return "Gehe links auf **📦 Variablen**, gib oben einen Namen ein (z. B. `Zähler`) und klicke **+ Neu**. Danach erscheint ein runder orangener Wert-Block, den du direkt in Zahlenfelder (z. B. in `... > 5` oder `schreiben`) hineinziehen kannst. Mit `setze` und `ändere um 1` veränderst du den Wert im Programm!";
+        return "Gehe links auf **Variablen** (Rubinrot), gib oben einen Namen ein (z. B. `Zähler`) und klicke **+ Neu**. Danach erscheint ein runder rubinroter Wert-Block, den du direkt in Zahlenfelder (z. B. in `... > 5` oder `schreiben`) hineinziehen kannst. Mit `setze` und `ändere um 1` veränderst du den Wert im Programm!";
       }
 
       if (qLow.includes("python") || qLow.includes("code")) {
-        return "Klicke oben in der Mitte auf **🐍 Python**, um den automatisch erzeugten **LEGO SPIKE App 3 MicroPython-Code** (`async` / `runloop`) zu sehen und zu kopieren. Jede Änderung an deinen Blöcken aktualisiert den Python-Code sofort live!";
+        return "Klicke oben in der Mitte auf **Python**, um den automatisch erzeugten **MicroPython-Code** (`async` / `runloop`) zu sehen, zu kopieren oder als `.py` herunterzuladen. Jede Änderung an deinen Blöcken aktualisiert den Python-Code sofort live!";
       }
 
       // 3) Konkrete Fehleranalyse (priorisiert echte Funde!)
@@ -10367,14 +10468,14 @@ Regeln:
       });
 
       html = html
-        .replace(/`([^`\n]+)`/g, `<code class="px-1.5 py-0.5 rounded bg-slate-100 text-[#006DB7] font-mono text-[11px] font-semibold">$1</code>`)
+        .replace(/`([^`\n]+)`/g, `<code class="px-1.5 py-0.5 rounded bg-slate-100 text-[#4338CA] font-mono text-[11px] font-semibold">$1</code>`)
         .replace(/\*\*([^*\n]+)\*\*/g, `<strong class="text-slate-900">$1</strong>`)
         .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, `$1<em>$2</em>`);
 
       const lines = html.split("\n");
       const out = lines.map(line => {
         const m = line.match(/^\s*[-•]\s+(.*)$/);
-        if (m) return `<div class="pl-3 relative my-0.5"><span class="absolute left-0 text-[#006DB7] font-black">•</span>${m[1]}</div>`;
+        if (m) return `<div class="pl-3 relative my-0.5"><span class="absolute left-0 text-[#4338CA] font-black">•</span>${m[1]}</div>`;
         return line === "" ? `<div class="h-1.5"></div>` : `<div>${line}</div>`;
       }).join("");
 
@@ -10386,10 +10487,10 @@ Regeln:
       if (!box) return null;
       const div = document.createElement("div");
       if (role === "user") {
-        div.className = "self-end bg-[#006DB7] text-white rounded-2xl rounded-br-sm px-3 py-2 max-w-[88%] whitespace-pre-wrap leading-relaxed shadow-[0_1px_2px_rgba(0,109,183,0.22)]";
+        div.className = "self-end bg-[#4338CA] text-white rounded-2xl rounded-br-sm px-3 py-2 max-w-[88%] whitespace-pre-wrap leading-relaxed shadow-[0_1px_2px_rgba(67,56,202,0.22)]";
         div.textContent = text;
       } else {
-        div.className = "bg-white border border-slate-200/90 border-l-[3px] border-l-[#006DB7] rounded-xl p-3 text-slate-700 leading-relaxed max-w-[96%] shadow-[0_1px_2px_rgba(15,23,42,0.03)]";
+        div.className = "bg-white border border-slate-200/90 border-l-[3px] border-l-[#4338CA] rounded-xl p-3 text-slate-700 leading-relaxed max-w-[96%] shadow-[0_1px_2px_rgba(15,23,42,0.03)]";
         const badge = metaLabel
           ? `<div class="text-[10px] font-bold text-slate-400 mb-1 flex items-center justify-between"><span>${esc(metaLabel)}</span></div>`
           : "";
@@ -10534,7 +10635,7 @@ Regeln:
         const isEditing = t.id === this.editingTaskId;
         const isActive = t.id === this.activeTaskId;
         return `
-          <button type="button" data-tid="${esc(t.id)}" class="task-pill-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${isEditing ? "bg-[#3B8EEA] text-white shadow-sm" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"}">
+          <button type="button" data-tid="${esc(t.id)}" class="task-pill-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${isEditing ? "bg-[#4338CA] text-white shadow-sm" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"}">
             ${isActive ? "● " : ""}${esc(t.title)}
           </button>
         `;
@@ -10879,15 +10980,15 @@ Regeln:
       if (chatBtn) {
         chatBtn.className = unlocked
           ? (target === "chat"
-              ? "rtab-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white text-[#006DB7] font-bold shadow-[0_1px_2px_rgba(15,23,42,0.08)] whitespace-nowrap transition select-none"
+              ? "rtab-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white text-[#4338CA] font-bold shadow-[0_1px_2px_rgba(15,23,42,0.08)] whitespace-nowrap transition select-none"
               : "rtab-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 whitespace-nowrap transition select-none")
-          : "rtab-btn inline-flex items-center gap-1.5 px-1.5 py-1 rounded-md text-[#006DB7] font-bold whitespace-nowrap transition select-none";
+          : "rtab-btn inline-flex items-center gap-1.5 px-1.5 py-1 rounded-md text-[#4338CA] font-bold whitespace-nowrap transition select-none";
       }
       if (bldBtn) {
         bldBtn.classList.toggle("hidden", !unlocked);
         if (unlocked) {
           bldBtn.className = target === "builder"
-            ? "rtab-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white text-[#006DB7] font-bold shadow-[0_1px_2px_rgba(15,23,42,0.08)] whitespace-nowrap transition select-none"
+            ? "rtab-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white text-[#4338CA] font-bold shadow-[0_1px_2px_rgba(15,23,42,0.08)] whitespace-nowrap transition select-none"
             : "rtab-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 whitespace-nowrap transition select-none";
         }
       }
@@ -10977,7 +11078,7 @@ Regeln:
       document.querySelectorAll(".builder-mode-btn").forEach(btn => {
         const active = btn.dataset.bmode === this.mode;
         btn.className = active
-          ? "builder-mode-btn py-1 rounded-md bg-white text-[#006DB7] shadow-xs text-[10.5px] transition"
+          ? "builder-mode-btn py-1 rounded-md bg-white text-[#4338CA] shadow-xs text-[10.5px] transition"
           : "builder-mode-btn py-1 rounded-md text-slate-500 hover:text-slate-800 text-[10.5px] transition";
       });
     },
@@ -11909,7 +12010,7 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
         btn.disabled = true;
         btn.innerHTML = `<span class="animate-pulse">⏳ KI baut dein Blockprogramm…</span>`;
       }
-      this.setStatus("Übersetze deine Beschreibung in LEGO SPIKE Blöcke…", "info");
+      this.setStatus("Übersetze deine Beschreibung in Programmierblöcke…", "info");
 
       const usedVoice = this.usedVoiceForCurrentPrompt;
       this.usedVoiceForCurrentPrompt = false;
@@ -11979,7 +12080,7 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
         showToast(
           hasAkku
             ? `✨ ${mat.blocks.length} Blöcke am Startblock eingesetzt (Akku-Code geschützt)!`
-            : `✨ ${mat.blocks.length} SPIKE-Blöcke aus Sprache erstellt!`,
+            : `✨ ${mat.blocks.length} Blöcke aus Sprache erstellt!`,
           "ok"
         );
       } catch (err) {
@@ -12043,7 +12144,7 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
       rec.onend = () => {
         this.isListening = false;
         this.recognition = null;
-        if (btn) btn.className = "px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#EFF6FF] hover:text-[#006DB7] text-slate-600 text-[10.5px] font-bold inline-flex items-center gap-1 transition";
+        if (btn) btn.className = "px-2 py-0.5 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-[#4338CA] text-slate-600 text-[10.5px] font-bold inline-flex items-center gap-1 transition";
         if (icon) icon.innerHTML = `<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>`;
         if (lbl) lbl.textContent = "Einsprechen";
       };
@@ -12184,7 +12285,7 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
     const roots = blocks.filter(b => !childSet.has(b.id));
     roots.sort((a, b) => (a.x || 0) - (b.x || 0) || (a.y || 0) - (b.y || 0));
 
-    const catColor = (cat) => CATEGORIES.find(c => c.id === cat)?.color || "#3B8EEA";
+    const catColor = (cat) => CATEGORIES.find(c => c.id === cat)?.color || "#4338CA";
     const catBorder = (cat) => CATEGORIES.find(c => c.id === cat)?.border || "#1E6FD0";
 
     const shapes = [];
@@ -12324,8 +12425,8 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
       document.querySelectorAll(".home-nav-btn").forEach(btn => {
         const active = btn.dataset.hnav === nav;
         btn.className = active
-          ? "home-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-[#F3F4F6] text-[#006DB7] transition"
-          : "home-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100 transition";
+          ? "home-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-indigo-50 text-indigo-700 transition"
+          : "home-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition";
       });
       ["start", "tasks", "projects"].forEach(k => {
         const sec = document.getElementById("home-view-" + k);
@@ -12363,8 +12464,8 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
       document.querySelectorAll(".new-proj-mode-btn").forEach(btn => {
         const active = btn.dataset.newLevel === this.newProjLevel;
         btn.className = active
-          ? "new-proj-mode-btn group flex flex-col items-center gap-2.5 text-[#1F6CC7] focus:outline-none transition"
-          : "new-proj-mode-btn group flex flex-col items-center gap-2.5 text-slate-800 hover:text-[#1F6CC7] focus:outline-none transition";
+          ? "new-proj-mode-btn flex flex-col items-center gap-2 p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/70 text-indigo-700 focus:outline-none transition"
+          : "new-proj-mode-btn flex flex-col items-center gap-2 p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-indigo-300 hover:text-indigo-700 focus:outline-none transition";
       });
     },
 
@@ -12573,10 +12674,10 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
       return `
         <div class="group relative flex flex-col items-center gap-2 w-32 text-center">
           <div class="relative w-32 h-32">
-            <button type="button" data-home-open="${idx}" title="Projekt „${esc(proj.name)}“ öffnen" class="w-32 h-32 rounded-2xl border ${isCurrent ? "border-[#3B8EEA] ring-2 ring-[#3B8EEA]/20" : "border-slate-200"} group-hover:border-[#006DB7] bg-white p-1.5 shadow-sm group-hover:shadow-md transition overflow-hidden flex items-center justify-center focus:outline-none">
+            <button type="button" data-home-open="${idx}" title="Projekt „${esc(proj.name)}“ öffnen" class="w-32 h-32 rounded-2xl border ${isCurrent ? "border-indigo-500 ring-2 ring-indigo-500/20" : "border-slate-200"} group-hover:border-indigo-600 bg-white p-1.5 shadow-sm group-hover:shadow-md transition overflow-hidden flex items-center justify-center focus:outline-none">
               ${renderProjectPreviewSVG(proj)}
             </button>
-            <button type="button" data-home-export="${idx}" title="Projekt „${esc(proj.name)}“ als JSON herunterladen" aria-label="Projekt ${esc(proj.name)} herunterladen" class="absolute -top-2 -left-2 w-6 h-6 rounded-full bg-white border border-slate-200 shadow-sm text-slate-500 hover:bg-[#006DB7] hover:border-[#006DB7] hover:text-white flex items-center justify-center transition z-10">
+            <button type="button" data-home-export="${idx}" title="Projekt „${esc(proj.name)}“ als JSON herunterladen" aria-label="Projekt ${esc(proj.name)} herunterladen" class="absolute -top-2 -left-2 w-6 h-6 rounded-full bg-white border border-slate-200 shadow-sm text-slate-500 hover:bg-indigo-600 hover:border-indigo-600 hover:text-white flex items-center justify-center transition z-10">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             </button>
             <button type="button" data-home-del="${idx}" title="Projekt löschen" aria-label="Projekt ${esc(proj.name)} löschen" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-white border border-slate-200 shadow-sm text-slate-400 hover:bg-rose-500 hover:border-rose-500 hover:text-white flex items-center justify-center text-sm font-bold leading-none transition z-10">×</button>
@@ -12584,8 +12685,8 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
           </div>
           <div class="w-full px-0.5 flex flex-col items-center">
             <div class="flex items-center justify-center gap-1 max-w-full">
-              <button type="button" data-home-open="${idx}" class="text-xs font-bold text-slate-800 group-hover:text-[#006DB7] truncate max-w-[106px] transition" title="${esc(proj.name)}">${esc(proj.name)}</button>
-              <button type="button" data-home-rename="${idx}" title="Projekt umbenennen" class="opacity-0 group-hover:opacity-100 focus:opacity-100 text-[11px] text-slate-400 hover:text-[#006DB7] transition shrink-0">✎</button>
+              <button type="button" data-home-open="${idx}" class="text-xs font-bold text-slate-800 group-hover:text-indigo-700 truncate max-w-[106px] transition" title="${esc(proj.name)}">${esc(proj.name)}</button>
+              <button type="button" data-home-rename="${idx}" title="Projekt umbenennen" class="opacity-0 group-hover:opacity-100 focus:opacity-100 text-[11px] text-slate-400 hover:text-indigo-700 transition shrink-0">✎</button>
             </div>
             <span class="text-[11px] text-slate-400 font-medium">${esc(formatRelativeTimeDE(proj.updatedAt))}</span>
           </div>
@@ -12651,14 +12752,14 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
               <div class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${st.pill}">${st.icon} ${esc(st.label)}</span>
-                  ${t.id === AICoach.activeTaskId ? `<span class="text-[10px] font-extrabold uppercase tracking-wider text-[#006DB7]">Aktiv</span>` : ""}
+                  ${t.id === AICoach.activeTaskId ? `<span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">Aktiv</span>` : ""}
                 </div>
                 <h3 class="text-base font-extrabold text-slate-900">${esc(t.title)}</h3>
                 <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line">${esc(brief)}</p>
               </div>
               <div class="flex items-center justify-between pt-2 border-t border-black/5">
                 <span class="text-[11px] text-slate-500 font-medium">${t.id === "task_akku" ? "Startet mit fertiger Akku-Simulation 🔋" : "Startet mit Startblock"}</span>
-                <button type="button" data-start-task="${esc(t.id)}" class="px-4 py-2 rounded-full bg-slate-900 hover:bg-[#006DB7] text-white font-bold text-xs transition">
+                <button type="button" data-start-task="${esc(t.id)}" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-bold text-xs transition">
                   Aufgabe starten →
                 </button>
               </div>
