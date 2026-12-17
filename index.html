@@ -910,202 +910,259 @@
 <body class="h-screen w-screen overflow-hidden flex flex-col bg-white text-slate-800">
 
   <!-- =======================================================================
-       VORGESCHALTETE STARTSEITE (ROBOLAB KI – FORSCHUNGS- & LERNUMGEBUNG)
+       VORGESCHALTETE STARTSEITE (ROBOLAB KI – EIGENSTÄNDIGES FORSCHUNGS-STUDIO)
        ======================================================================= -->
-  <div id="home-screen" class="fixed inset-0 z-[700] bg-slate-50 flex flex-row overflow-hidden">
-    <!-- Linke Forschungs-Navigation -->
-    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between p-4 shrink-0">
-      <div class="flex flex-col gap-1.5">
-        <div class="flex items-center justify-between gap-2 px-1.5 pb-3 mb-2 border-b border-slate-100">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
-              <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>
-            </span>
-            <div class="min-w-0 leading-tight">
-              <div class="text-sm font-black tracking-tight text-slate-900 truncate">RoboLab KI</div>
-              <div class="text-[10px] font-semibold text-indigo-600 uppercase tracking-wider truncate">Forschungsprototyp</div>
-            </div>
+  <div id="home-screen" class="fixed inset-0 z-[700] bg-gradient-to-b from-[#F4F6FF] via-[#F8FAFC] to-[#EEF2F6] flex flex-col overflow-hidden">
+    <!-- Obere Studio-Navigationsleiste (komplett eigenständiges Layout statt linker Seitenleiste) -->
+    <header class="h-16 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-8 flex items-center justify-between gap-3 shrink-0 z-10">
+      <!-- Links: Marke & Zurück-zum-Editor -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-600 text-white flex items-center justify-center shadow-sm shadow-indigo-500/20 shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>
+        </span>
+        <div class="min-w-0 leading-tight">
+          <div class="flex items-center gap-2">
+            <span class="text-sm sm:text-base font-black tracking-tight text-slate-900 truncate">RoboLab KI</span>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200/80 text-[10px] font-bold text-indigo-700">Forschungsprototyp</span>
           </div>
-          <button id="btn-home-close" type="button" title="Zurück zum aktuellen Projekt" class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-900 flex items-center justify-center transition shrink-0">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
+          <div class="hidden sm:block text-[10.5px] text-slate-500 truncate">Visuelle Robotik, KI-Kamera &amp; Problemlöse-Studio</div>
         </div>
-
-        <button type="button" data-hnav="start" class="home-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-indigo-50 text-indigo-700 transition">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
-          <span>Startseite</span>
+        <button id="btn-home-close" type="button" title="Zurück zum geöffneten Projekt" class="ml-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 font-bold text-xs inline-flex items-center gap-1 transition shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          <span class="hidden sm:inline">Zum Editor</span>
         </button>
+      </div>
 
-        <button type="button" data-hnav="tasks" class="home-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+      <!-- Mitte: Pill-Navigation -->
+      <nav class="flex items-center bg-slate-100/90 p-1 rounded-2xl border border-slate-200/80 gap-0.5 shrink-0">
+        <button type="button" data-hnav="start" class="home-nav-btn inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold bg-white text-indigo-700 shadow-xs transition">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
+          <span>Übersicht</span>
+        </button>
+        <button type="button" data-hnav="tasks" class="home-nav-btn inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
           <span>Aufgaben</span>
         </button>
+        <button type="button" data-hnav="projects" class="home-nav-btn inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Projekte</span>
+        </button>
+      </nav>
 
-        <button type="button" data-hnav="projects" class="home-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          <span>Meine Projekte</span>
+      <!-- Rechts: Forscher-Schnellzugriffe -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-home-ai" type="button" title="KI-Coach, Zugangscode & Hintergrundwissen" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200/90 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5 transition">
+          <span id="home-ai-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span class="hidden lg:inline">KI-Coach</span>
+        </button>
+        <button id="btn-home-research" type="button" title="Datenerhebung & Export" class="px-2.5 py-1.5 rounded-xl bg-indigo-50/80 hover:bg-indigo-100 border border-indigo-200/80 text-xs font-semibold text-indigo-700 inline-flex items-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span class="hidden lg:inline">Daten</span>
+        </button>
+        <button id="btn-home-legal" type="button" title="Unabhängigkeitshinweis & Datenschutz" class="w-8 h-8 rounded-xl bg-white hover:bg-slate-100 border border-slate-200/90 text-slate-500 hover:text-indigo-700 inline-flex items-center justify-center transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
         </button>
       </div>
+    </header>
 
-      <!-- Untere Forscher-Schnellzugriffe & rechtliche Hinweise -->
-      <div class="pt-3 border-t border-slate-100 flex flex-col gap-1">
-        <button id="btn-home-ai" type="button" class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
-          <span class="flex items-center gap-2"><span id="home-ai-dot" class="w-2 h-2 rounded-full bg-slate-400"></span><span>KI-Coach & Wissen</span></span>
-          <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-        <button id="btn-home-research" type="button" class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition">
-          <span class="flex items-center gap-2">
-            <svg class="w-3.5 h-3.5 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-            <span>Datenerhebung</span>
-          </span>
-          <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-        <button id="btn-home-legal" type="button" class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition">
-          <span class="flex items-center gap-2">
-            <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            <span>Hinweise & Datenschutz</span>
-          </span>
-          <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-      </div>
-    </aside>
+    <!-- Scrollbarer Hauptbereich (luftig, warm & liebevoll zentriert) -->
+    <div class="flex-1 overflow-y-auto">
+      <div class="max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 min-h-full flex flex-col justify-between gap-7">
 
-    <!-- Rechter Hauptbereich der Startseite -->
-    <div class="flex-1 flex flex-col min-w-0 overflow-y-auto bg-slate-50">
-      <!-- ANSICHT 1: STARTSEITE (EIGENSTÄNDIGES FORSCHUNGS-LAB BANNER + PROJEKTE) -->
-      <section id="home-view-start" class="flex-1 flex flex-col justify-between">
-        <div>
-          <!-- Eigenständiges tiefes Indigo/Slate Forschungs-Banner -->
-          <div class="relative bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 px-8 py-9 md:px-12 md:py-11 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 overflow-hidden shrink-0 border-b border-indigo-900/40">
-            <!-- Dezentes geometrisches Hintergrundraster -->
+        <!-- ANSICHT 1: ÜBERSICHT (LIEBEVOLLE WILLKOMMENSKARTE + MISSIONEN + WERKBANK) -->
+        <section id="home-view-start" class="flex flex-col gap-7">
+
+          <!-- 1) Liebevolle Willkommenskarte mit eigenem RoboLab-Maskottchen -->
+          <div class="relative rounded-3xl bg-gradient-to-br from-[#1E1B4B] via-[#312E81] to-[#115E59] p-7 sm:p-9 text-white shadow-xl shadow-indigo-950/15 overflow-hidden">
+            <!-- Sanfte Lichtakzente & Sternenpunkte -->
+            <div class="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-teal-400/20 blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-24 left-1/3 w-64 h-64 rounded-full bg-violet-400/20 blur-3xl"></div>
             <div class="pointer-events-none absolute inset-0 opacity-[0.07]" style="background-image: radial-gradient(#ffffff 1.2px, transparent 1.2px); background-size: 22px 22px;"></div>
 
-            <div class="max-w-xl z-10 flex flex-col items-start gap-3.5">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/35 text-indigo-200 text-[11px] font-bold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
-                  Unabhängiger Forschungsprototyp
-                </span>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-slate-200 text-[11px] font-medium">
-                  Kompatibel mit SPIKE Prime / Essential Hubs (BLE)
-                </span>
+            <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+              <div class="max-w-xl flex flex-col items-start gap-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 border border-white/20 text-teal-200 text-[11px] font-bold backdrop-blur-xs">
+                    <span class="w-1.5 h-1.5 rounded-full bg-teal-300 animate-pulse"></span>
+                    Unabhängiges Forschungs- &amp; Lernlabor
+                  </span>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-black/20 border border-white/10 text-indigo-100/90 text-[10.5px] font-medium">
+                    BLE-kompatibel mit SPIKE Prime / Essential Hubs
+                  </span>
+                </div>
+
+                <div>
+                  <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+                    Willkommen im <span class="text-teal-300">RoboLab KI</span>
+                  </h1>
+                  <p class="text-sm sm:text-[15px] text-indigo-100/85 mt-2 leading-relaxed">
+                    Entwirf deine eigenen Roboter-Programme aus bunten Bausteinen, bring deinem Roboter mit der KI-Kamera neue Tricks bei und meistere spannende Forschungs-Missionen.
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <button id="btn-home-hero-new" type="button" class="px-5 py-2.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-950 font-extrabold text-xs tracking-wide shadow-md shadow-indigo-950/20 inline-flex items-center gap-2 transition">
+                    <svg class="w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span>Neues Projekt starten</span>
+                  </button>
+                  <button id="btn-home-hero-tasks" type="button" class="px-5 py-2.5 rounded-xl bg-white/12 hover:bg-white/22 border border-white/20 text-white font-bold text-xs tracking-wide inline-flex items-center gap-1.5 transition">
+                    <span>Alle Aufgaben entdecken</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
               </div>
 
-              <h1 class="text-3xl md:text-4xl font-black tracking-tight text-white leading-tight">
-                RoboLab KI
-              </h1>
-              <p class="text-sm md:text-[15px] text-slate-300 font-normal leading-relaxed">
-                Eigenständige Lern- und Forschungsumgebung für visuelle Blockprogrammierung, Kameramodelle (Teachable Machine), KI-gestütztes Problemlösen und wissenschaftliche Prozessprotokollierung.
-              </p>
-
-              <div class="flex flex-wrap items-center gap-3 pt-1">
-                <button id="btn-home-hero-new" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs tracking-wide shadow-lg shadow-indigo-950/40 transition">
-                  + Neues Projekt starten
-                </button>
-                <button id="btn-home-hero-tasks" type="button" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs tracking-wide transition">
-                  Forschungsaufgaben ansehen
-                </button>
-              </div>
-            </div>
-
-            <!-- Eigenständige modulare Forschungs-Architektur-Karten (keine Hardware-/Steine-Nachbildung) -->
-            <div class="shrink-0 z-10 hidden md:grid grid-cols-2 gap-2.5 w-72 lg:w-80 text-left">
-              <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3.5 backdrop-blur-xs">
-                <div class="w-8 h-8 rounded-lg bg-teal-500/20 text-teal-300 flex items-center justify-center mb-2">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg>
-                </div>
-                <div class="text-xs font-bold text-white">Blöcke &amp; Python</div>
-                <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">Visuelle Logik mit Live-MicroPython-Export</div>
-              </div>
-              <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3.5 backdrop-blur-xs">
-                <div class="w-8 h-8 rounded-lg bg-indigo-500/25 text-indigo-300 flex items-center justify-center mb-2">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </div>
-                <div class="text-xs font-bold text-white">KI-Lern-Coach</div>
-                <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">Aufgabenbezogene Hinweise mit Passwortschutz</div>
-              </div>
-              <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3.5 backdrop-blur-xs">
-                <div class="w-8 h-8 rounded-lg bg-violet-500/25 text-violet-300 flex items-center justify-center mb-2">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                </div>
-                <div class="text-xs font-bold text-white">KI-Kamera (TM)</div>
-                <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">Eigene Bildmodelle live im Browser testen</div>
-              </div>
-              <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-3.5 backdrop-blur-xs">
-                <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center mb-2">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-                </div>
-                <div class="text-xs font-bold text-white">Prozessdaten</div>
-                <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">Lokal gespeicherte Logs als JSON, CSV &amp; .py</div>
+              <!-- Eigenständige, liebevolle RoboLab-Buddy Illustration (kein LEGO-/Hub-Nachbau!) -->
+              <div class="shrink-0 hidden sm:flex items-center justify-center">
+                <svg viewBox="0 0 270 215" class="w-56 lg:w-64 h-auto drop-shadow-xl" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Weicher Boden-Schatten -->
+                  <ellipse cx="136" cy="196" rx="74" ry="10" fill="#0F172A" opacity="0.32"/>
+                  <!-- Schwebende Programmier-Kapseln in unseren neuen Kategoriefarben -->
+                  <g opacity="0.95">
+                    <rect x="10" y="34" width="62" height="20" rx="10" fill="#0F766E" stroke="#5EEAD4" stroke-width="1.2"/>
+                    <circle cx="22" cy="44" r="3.5" fill="#99F6E4"/>
+                    <rect x="30" y="42" width="32" height="4" rx="2" fill="#FFFFFF" opacity="0.85"/>
+                  </g>
+                  <g opacity="0.95">
+                    <rect x="196" y="24" width="64" height="20" rx="10" fill="#7C3AED" stroke="#C4B5FD" stroke-width="1.2"/>
+                    <circle cx="208" cy="34" r="3.5" fill="#DDD6FE"/>
+                    <rect x="216" y="32" width="34" height="4" rx="2" fill="#FFFFFF" opacity="0.85"/>
+                  </g>
+                  <g opacity="0.95">
+                    <rect x="194" y="138" width="66" height="20" rx="10" fill="#DB2777" stroke="#F9A8D4" stroke-width="1.2"/>
+                    <circle cx="206" cy="148" r="3.5" fill="#FBCFE8"/>
+                    <rect x="214" y="146" width="36" height="4" rx="2" fill="#FFFFFF" opacity="0.85"/>
+                  </g>
+                  <g opacity="0.95">
+                    <rect x="8" y="132" width="58" height="20" rx="10" fill="#D97706" stroke="#FDE68A" stroke-width="1.2"/>
+                    <circle cx="20" cy="142" r="3.5" fill="#FEF3C7"/>
+                    <rect x="28" y="140" width="28" height="4" rx="2" fill="#FFFFFF" opacity="0.85"/>
+                  </g>
+                  <!-- Funkel-Sterne -->
+                  <path d="M56 84l2.2 5.2L63.5 91l-5.3 1.8L56 98l-2.2-5.2L48.5 91l5.3-1.8L56 84z" fill="#5EEAD4"/>
+                  <path d="M222 86l1.8 4.2 4.2 1.5-4.2 1.5-1.8 4.2-1.8-4.2-4.2-1.5 4.2-1.5 1.8-4.2z" fill="#FDE68A"/>
+                  <!-- Antenne mit leuchtender Kugel -->
+                  <path d="M136 52V31" stroke="#A5B4FC" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="136" cy="24" r="9" fill="#2DD4BF"/>
+                  <circle cx="133" cy="21" r="3" fill="#CCFBF1"/>
+                  <!-- Runder freundlicher RoboLab-Kopf -->
+                  <rect x="78" y="50" width="116" height="82" rx="34" fill="#FFFFFF"/>
+                  <rect x="82" y="54" width="108" height="74" rx="30" fill="#F8FAFC" stroke="#E0E7FF" stroke-width="2"/>
+                  <!-- Visier -->
+                  <rect x="93" y="69" width="86" height="44" rx="18" fill="#0F172A"/>
+                  <!-- Freundliche leuchtende Augen + Lächeln -->
+                  <circle cx="117" cy="89" r="7.5" fill="#2DD4BF"/>
+                  <circle cx="114.5" cy="86.5" r="2.5" fill="#FFFFFF"/>
+                  <circle cx="155" cy="89" r="7.5" fill="#2DD4BF"/>
+                  <circle cx="152.5" cy="86.5" r="2.5" fill="#FFFFFF"/>
+                  <path d="M126 101c4 5 16 5 20 0" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round"/>
+                  <!-- Seitliche Kopfhörer-Kapseln -->
+                  <rect x="68" y="76" width="12" height="28" rx="6" fill="#6366F1"/>
+                  <rect x="192" y="76" width="12" height="28" rx="6" fill="#6366F1"/>
+                  <!-- Kompakter freundlicher Körper -->
+                  <rect x="94" y="138" width="84" height="48" rx="22" fill="#FFFFFF"/>
+                  <rect x="112" y="150" width="48" height="22" rx="9" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.5"/>
+                  <!-- Mini-Herz/Signal-Welle auf der Brust -->
+                  <path d="M120 161h6l3-6 5 12 4-8 3 2h11" stroke="#4338CA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Kleine winkende Arme -->
+                  <path d="M94 156c-12 2-18-4-20-12" stroke="#C7D2FE" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M178 156c12 2 18 8 18 16" stroke="#C7D2FE" stroke-width="8" stroke-linecap="round"/>
+                </svg>
               </div>
             </div>
           </div>
 
-          <!-- Projekt-Bereich -->
-          <div class="px-8 py-7 md:px-12 flex flex-col gap-4">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <h2 class="text-sm font-bold text-slate-700">Gespeicherte Projekte (lokal im Browser)</h2>
-              <div class="flex items-center gap-3">
-                <button id="btn-home-export-all" type="button" class="text-xs font-semibold text-slate-600 hover:text-indigo-700 hover:underline">💾 Alle Projekte sichern (JSON)</button>
-                <button id="btn-home-import-json" type="button" class="text-xs font-semibold text-indigo-700 hover:underline">📂 Projekt / Backup laden (JSON)</button>
+          <!-- 2) Forschungs-Missionen zum direkten Einstieg (belebt die Startseite sofort!) -->
+          <div class="flex flex-col gap-3.5">
+            <div class="flex items-end justify-between gap-2 flex-wrap px-1">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900 tracking-tight">Direkt mit einer Mission starten</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Wähle eine Aufgabe – dein Arbeitsplatz und der KI-Coach werden passend vorbereitet.</p>
+              </div>
+              <button id="btn-home-see-all-tasks" type="button" class="text-xs font-bold text-indigo-700 hover:text-indigo-900 hover:underline">
+                Alle Aufgabenbeschreibungen →
+              </button>
+            </div>
+            <div id="home-start-missions" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+          </div>
+
+          <!-- 3) Eingerahmte Werkbank & gespeicherte Projekte (warm, ordentlich, nie kahl!) -->
+          <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-6 flex flex-col gap-5">
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                </span>
+                <div>
+                  <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                    <span>Deine Werkbank &amp; Projekte</span>
+                    <span id="home-proj-count-pill" class="hidden px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10.5px] font-bold">0</span>
+                  </h2>
+                  <p class="text-[11px] text-slate-400">Lokal in diesem Browser gespeichert – jederzeit als JSON exportierbar</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="btn-home-export-all" type="button" class="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition">💾 Alle sichern</button>
+                <button id="btn-home-import-json" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-xs font-bold text-indigo-700 transition">📂 Projekt laden</button>
               </div>
             </div>
 
-            <div class="flex items-start gap-5 flex-wrap">
+            <div class="flex items-stretch gap-5 flex-wrap">
               <!-- + Neues Projekt Karte -->
-              <button id="btn-home-new-card" type="button" class="group flex flex-col items-center gap-2.5 w-32 text-center focus:outline-none">
-                <div class="w-32 h-32 rounded-2xl border-2 border-dashed border-slate-300 group-hover:border-indigo-500 group-hover:bg-indigo-50/50 bg-white flex items-center justify-center transition shadow-xs">
-                  <svg class="w-8 h-8 text-slate-400 group-hover:text-indigo-600 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <button id="btn-home-new-card" type="button" class="group flex flex-col items-center gap-2.5 w-32 text-center focus:outline-none shrink-0">
+                <div class="w-32 h-32 rounded-2xl border-2 border-dashed border-indigo-200 group-hover:border-indigo-500 group-hover:bg-indigo-50/60 bg-slate-50/70 flex flex-col items-center justify-center gap-1.5 transition">
+                  <span class="w-10 h-10 rounded-xl bg-white group-hover:bg-indigo-600 text-indigo-600 group-hover:text-white border border-indigo-100 shadow-2xs flex items-center justify-center transition">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  </span>
+                  <span class="text-[10.5px] font-bold text-slate-500 group-hover:text-indigo-700">Leere Fläche</span>
                 </div>
                 <span class="text-xs font-bold text-slate-700 group-hover:text-indigo-700">Neues Projekt</span>
               </button>
 
-              <div class="hidden sm:block w-px h-28 bg-slate-200 self-start mt-2"></div>
-
-              <!-- Dynamische Liste der gespeicherten Projekte mit Mini-Block-Vorschau & x-Löschen -->
-              <div id="home-recent-projects" class="flex items-start gap-5 flex-wrap"></div>
+              <!-- Dynamische Liste gespeicherter Projekte oder liebevoller 3-Schritte-Guide -->
+              <div id="home-recent-projects" class="flex-1 min-w-[240px] flex items-start gap-5 flex-wrap"></div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- Gut sichtbarer Unabhängigkeits- & Datenschutz-Hinweis auf der Startseite -->
-        <footer class="px-8 py-4 md:px-12 border-t border-slate-200/80 bg-white/80 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-500">
+        <!-- ANSICHT 2: AUFGABEN-ÜBERSICHT (DISSERTATIONS-TRIAS) -->
+        <section id="home-view-tasks" class="hidden flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+            <div>
+              <h2 class="text-2xl font-black text-slate-900">Aufgaben für die Erhebung</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Klicke auf eine Aufgabe, um ein neues Projekt mit Startblock und dem passenden KI-Coach-Wissen zu starten.</p>
+            </div>
+            <button id="btn-home-edit-tasks" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 text-slate-700 hover:text-indigo-700 font-bold text-xs shadow-2xs transition">🎯 Hintergrundwissen bearbeiten</button>
+          </div>
+          <div id="home-tasks-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ANSICHT 3: MEINE PROJEKTE (ALLE PROJEKTE MIT UMBENENNEN & LÖSCHEN) -->
+        <section id="home-view-projects" class="hidden flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+            <div>
+              <h2 class="text-2xl font-black text-slate-900">Meine Projekte</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Öffne ein gespeichertes Projekt zum Weiterarbeiten, benenne es um oder lösche es über das „×“.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-home-projects-export-all" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs">💾 Alle sichern</button>
+              <button id="btn-home-projects-import" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs">📂 JSON laden</button>
+              <button id="btn-home-projects-new" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-sm">+ Neues Projekt</button>
+            </div>
+          </div>
+          <div id="home-all-projects" class="flex items-start gap-6 flex-wrap"></div>
+        </section>
+
+        <!-- Gut sichtbare Fußzeile mit Unabhängigkeits-Disclaimer & Datenschutz-Link (auf allen Startseiten-Tabs!) -->
+        <footer class="mt-auto rounded-2xl border border-slate-200/80 bg-white/80 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-500">
           <p class="leading-relaxed max-w-3xl">
-            <strong class="text-slate-700">Hinweis:</strong> RoboLab KI ist ein unabhängiges Forschungs- und Lernprojekt und steht in keiner Verbindung zur LEGO Gruppe (weder unterstützt noch autorisiert). Projekt- &amp; Prozessdaten werden lokal im Browser gespeichert.
+            <strong class="text-slate-700">Unabhängigkeitshinweis:</strong> RoboLab KI ist ein eigenständiges Forschungs- und Lernprojekt und steht in keiner Verbindung zur LEGO Gruppe (weder unterstützt noch autorisiert). Projekt- &amp; Prozessdaten werden lokal im Browser gespeichert.
           </p>
           <button id="btn-home-footer-legal" type="button" class="font-bold text-indigo-700 hover:underline whitespace-nowrap shrink-0">
-            Unabhängigkeit &amp; Datenschutz →
+            Hinweise &amp; Datenschutz →
           </button>
         </footer>
-      </section>
-
-      <!-- ANSICHT 2: AUFGABEN-ÜBERSICHT (DISSERTATIONS-TRIAS) -->
-      <section id="home-view-tasks" class="hidden flex-1 flex-col px-8 py-8 md:px-12 gap-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-          <div>
-            <h2 class="text-2xl font-black text-slate-900">Aufgaben für die Erhebung</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Klicke auf eine Aufgabe, um ein neues Projekt mit Startblock und dem passenden KI-Coach-Wissen zu starten.</p>
-          </div>
-          <button id="btn-home-edit-tasks" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 text-slate-700 hover:text-indigo-700 font-bold text-xs transition">🎯 Hintergrundwissen bearbeiten</button>
-        </div>
-        <div id="home-tasks-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </section>
-
-      <!-- ANSICHT 3: MEINE PROJEKTE (ALLE PROJEKTE MIT UMBENENNEN & LÖSCHEN) -->
-      <section id="home-view-projects" class="hidden flex-1 flex-col px-8 py-8 md:px-12 gap-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-          <div>
-            <h2 class="text-2xl font-black text-slate-900">Meine Projekte</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Öffne ein gespeichertes Projekt zum Weiterarbeiten, benenne es um oder lösche es über das „×“.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button id="btn-home-projects-export-all" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs">💾 Alle sichern</button>
-            <button id="btn-home-projects-import" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs">📂 JSON laden</button>
-            <button id="btn-home-projects-new" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-sm">+ Neues Projekt</button>
-          </div>
-        </div>
-        <div id="home-all-projects" class="flex items-start gap-6 flex-wrap"></div>
-      </section>
+      </div>
     </div>
   </div>
 
@@ -1520,6 +1577,9 @@
             <p class="text-[10.5px] text-slate-400 leading-snug">
               Blockprogrammierung, Hub-Steuerung und Aufgaben funktionieren jederzeit ohne Code.
             </p>
+            <button id="btn-open-chat-pw-admin" type="button" class="text-[10.5px] font-semibold text-slate-400 hover:text-[#4338CA] underline underline-offset-2 transition">
+              Studienleitung: Zugangscode ändern
+            </button>
           </div>
         </div>
 
@@ -1829,6 +1889,79 @@
     </div>
   </div>
 
+  <!-- MODAL 6: KI-CHAT ZUGANGSCODE ÄNDERN (STUDIENLEITUNG / DURCHGANGSWECHSEL) -->
+  <div id="chat-pw-admin-modal" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-[997] items-center justify-center p-4">
+    <form id="chat-pw-admin-form" class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 flex flex-col gap-3.5 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          </span>
+          <div>
+            <h2 class="font-extrabold text-sm text-slate-900">KI-Chat Zugangscode ändern</h2>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span id="chat-pw-modal-status-badge" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">Standard-Code aktiv</span>
+            </div>
+          </div>
+        </div>
+        <button id="btn-close-chat-pw-admin" type="button" class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-900 font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <p class="text-[11.5px] text-slate-600 leading-relaxed">
+        Zum Wechseln des KI-Chat-Codes nach einem Studiendurchgang. Der neue Code wird nur als gesalzener Hash gespeichert (niemals im Klartext).
+      </p>
+
+      <div class="flex flex-col gap-2.5 text-xs">
+        <label class="flex flex-col gap-1 font-bold text-slate-700">
+          <span>Studienleitung-Passwort (Bestätigung):</span>
+          <input id="chat-pw-admin-pass" type="password" autocomplete="off" placeholder="Studienleitung-Passwort eingeben…" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15" />
+        </label>
+
+        <label class="flex flex-col gap-1 font-bold text-slate-700">
+          <span>Neuer KI-Chat-Zugangscode (mind. 4 Zeichen):</span>
+          <div class="relative">
+            <input id="chat-pw-new-code" type="password" autocomplete="off" placeholder="z. B. Durchgang2_2026" class="w-full border border-slate-300 rounded-xl pl-3 pr-9 py-2 text-xs font-semibold focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15" />
+            <button id="btn-toggle-new-chat-pw-vis" type="button" title="Anzeigen/Verbergen" class="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md text-slate-400 hover:text-slate-700 flex items-center justify-center">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-1 font-bold text-slate-700">
+          <span>Neuen Zugangscode wiederholen:</span>
+          <input id="chat-pw-new-confirm" type="password" autocomplete="off" placeholder="Code zur Sicherheit wiederholen…" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15" />
+        </label>
+      </div>
+
+      <div id="chat-pw-admin-feedback" class="hidden rounded-xl px-3 py-2 text-[11.5px] font-semibold leading-snug"></div>
+
+      <!-- Fallback-Hash-Anzeige (nur bei lokalem file://-Aufruf ohne Webserver) -->
+      <div id="chat-pw-fallback-box" class="hidden rounded-xl bg-slate-900 text-emerald-300 p-2.5 text-[11px] font-mono flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2 text-slate-300 font-sans text-[10.5px] font-semibold">
+          <span>Hash-Zeile für index.html (bei lokalem file://):</span>
+          <button id="btn-copy-chat-pw-hash" type="button" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-white text-[10px]">Kopieren</button>
+        </div>
+        <code id="chat-pw-fallback-code" class="break-all select-all"></code>
+      </div>
+
+      <div class="flex flex-col gap-2 pt-1">
+        <button id="btn-chat-pw-download-html" type="button" class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs shadow-xs flex items-center justify-center gap-1.5 transition">
+          <span>↓ Neue index.html für alle Geräte (GitHub Pages)</span>
+        </button>
+        <button id="btn-chat-pw-apply-local" type="submit" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition">
+          ✓ Sofort nur auf diesem Gerät aktivieren
+        </button>
+        <button id="btn-chat-pw-reset-local" type="button" class="hidden w-full py-1.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-[11.5px] transition">
+          ↺ Geräte-Code auf Standard-Code zurücksetzen
+        </button>
+      </div>
+
+      <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5 text-[10.5px] text-slate-500 leading-relaxed">
+        <strong class="text-slate-700">So klappt der Durchgangswechsel für alle iPads/Laptops:</strong> Klicke auf <em>„Neue index.html für alle Geräte“</em> und lade die heruntergeladene Datei auf GitHub hoch – ab dann gilt der neue Code sofort weltweit für alle Teilnehmenden.
+      </div>
+    </form>
+  </div>
+
   <!-- MODAL 5: UNABHÄNGIGKEITSHINWEIS & DATENSCHUTZ -->
   <div id="legal-modal" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-[990] items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-xl w-full p-5 shadow-2xl border border-slate-200 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
@@ -1977,6 +2110,18 @@
           <span>Allgemeine Agenten-Regeln / Zielgruppe (gelten für alle Aufgaben):</span>
           <textarea id="ai-task-context" rows="2" placeholder="z. B. Zielgruppe: 4.–6. Klasse, einfache kindgerechte Sprache, max. 4 Sätze, niemals Python-Code erwähnen, niemals die fertige Komplettlösung verraten." class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-normal focus:outline-none focus:border-amber-400"></textarea>
         </label>
+
+        <!-- Zugangscode-Verwaltung für den KI-Chat (Durchgänge / Studienleitung) -->
+        <div class="rounded-xl border border-indigo-200/80 bg-indigo-50/50 p-3 flex items-center justify-between gap-3 text-xs">
+          <div>
+            <div class="font-bold text-slate-800 flex items-center gap-2 flex-wrap">
+              <span>Zugangscode für den KI-Chat</span>
+              <span id="ai-chat-pw-mode-badge" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 text-indigo-700 text-[10px] font-bold">Standard-Code</span>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Nach einem Durchgang direkt auf der Website ändern oder fertige <code>index.html</code> für GitHub Pages herunterladen.</div>
+          </div>
+          <button id="btn-settings-chat-pw-admin" type="button" class="px-3 py-1.5 rounded-lg bg-[#4338CA] hover:bg-[#3730A3] text-white font-bold text-xs shrink-0 transition">🔑 Code ändern</button>
+        </div>
 
         <!-- Passwortgeschützte Studien-Funktion: KI-Bauer (Sprache -> Blöcke) -->
         <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3 flex flex-col gap-2 text-xs">
@@ -9604,6 +9749,7 @@ Regeln:
   };
 
   const AI_CHAT_UNLOCK_KEY = "spike_ki_chat_unlocked_v1";
+  const AI_CHAT_CUSTOM_HASH_KEY = "spike_ki_chat_custom_hash_v1";
   const AI_CHAT_CODE_HASH = "a07a13a3-dd9f8f6e";
 
   const AIChatGate = {
@@ -9617,6 +9763,184 @@ Regeln:
         h2 = (Math.imul(h2 ^ c, 0x85ebca6b) + (i * 0xc2b2ae35)) >>> 0;
       }
       return h1.toString(16).padStart(8, "0") + "-" + h2.toString(16).padStart(8, "0");
+    },
+
+    getActiveHash() {
+      try {
+        const raw = localStorage.getItem(AI_CHAT_CUSTOM_HASH_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (
+            parsed &&
+            parsed.baseHash === AI_CHAT_CODE_HASH &&
+            typeof parsed.customHash === "string" &&
+            /^[0-9a-f]{8}-[0-9a-f]{8}$/.test(parsed.customHash)
+          ) {
+            return parsed.customHash;
+          }
+        }
+      } catch {}
+      return AI_CHAT_CODE_HASH;
+    },
+
+    hasLocalOverride() {
+      return this.getActiveHash() !== AI_CHAT_CODE_HASH;
+    },
+
+    verifyAdminPass(rawAdminPw) {
+      const pw = String(rawAdminPw || "").trim();
+      return Boolean(pw && typeof AI_BUILDER_PASSCODE === "string" && pw === AI_BUILDER_PASSCODE);
+    },
+
+    setLocalCode(rawAdminPw, newCode) {
+      if (!this.verifyAdminPass(rawAdminPw)) {
+        return { ok: false, error: "Falsches Studienleitung-Passwort." };
+      }
+      const clean = String(newCode || "").trim();
+      if (clean.length < 4) {
+        return { ok: false, error: "Der neue Zugangscode muss mindestens 4 Zeichen lang sein." };
+      }
+      const newHash = this.hashCode(clean);
+      try {
+        localStorage.setItem(AI_CHAT_CUSTOM_HASH_KEY, JSON.stringify({
+          baseHash: AI_CHAT_CODE_HASH,
+          customHash: newHash,
+          updatedAt: new Date().toISOString()
+        }));
+      } catch {}
+      this.lock(true);
+      this.syncAdminBadges();
+      logResearch("ai_chat_code_changed_local");
+      return { ok: true, hash: newHash };
+    },
+
+    resetLocalCode(rawAdminPw) {
+      if (!this.verifyAdminPass(rawAdminPw)) {
+        return { ok: false, error: "Falsches Studienleitung-Passwort." };
+      }
+      try { localStorage.removeItem(AI_CHAT_CUSTOM_HASH_KEY); } catch {}
+      this.lock(true);
+      this.syncAdminBadges();
+      logResearch("ai_chat_code_reset_local");
+      return { ok: true };
+    },
+
+    patchHtmlWithNewHash(sourceHtml, newHash) {
+      if (typeof sourceHtml !== "string" || !sourceHtml.includes("AI_CHAT_CODE_HASH")) return null;
+      const re = /(const\s+AI_CHAT_CODE_HASH\s*=\s*")([0-9a-f]{8}-[0-9a-f]{8})(")/;
+      if (!re.test(sourceHtml)) return null;
+      return sourceHtml.replace(re, `$1${newHash}$3`);
+    },
+
+    async buildAndDownloadUpdatedIndex(rawAdminPw, newCode) {
+      if (!this.verifyAdminPass(rawAdminPw)) {
+        return { ok: false, error: "Falsches Studienleitung-Passwort." };
+      }
+      const clean = String(newCode || "").trim();
+      if (clean.length < 4) {
+        return { ok: false, error: "Der neue Zugangscode muss mindestens 4 Zeichen lang sein." };
+      }
+      const newHash = this.hashCode(clean);
+      try {
+        const pageUrl = window.location.href.split("#")[0];
+        if (!/^https?:\/\//i.test(pageUrl)) {
+          throw new Error("FILE_PROTOCOL");
+        }
+        const res = await fetch(pageUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP_" + res.status);
+        const srcHtml = await res.text();
+        const patched = this.patchHtmlWithNewHash(srcHtml, newHash);
+        if (!patched || patched.length < 100000) throw new Error("PATCH_FAILED");
+        const blob = new Blob([patched], { type: "text/html;charset=utf-8;" });
+        triggerBlobDownload(blob, "index.html");
+        // Auch lokal direkt aktivieren, damit es konsistent bleibt
+        try {
+          localStorage.setItem(AI_CHAT_CUSTOM_HASH_KEY, JSON.stringify({
+            baseHash: AI_CHAT_CODE_HASH,
+            customHash: newHash,
+            updatedAt: new Date().toISOString()
+          }));
+        } catch {}
+        this.lock(true);
+        this.syncAdminBadges();
+        logResearch("ai_chat_code_exported_html");
+        return { ok: true, mode: "downloaded", hash: newHash };
+      } catch {
+        // Fallback z. B. bei direktem file://-Aufruf: Hash lokal setzen + Hash-Zeile zum Kopieren anbieten
+        try {
+          localStorage.setItem(AI_CHAT_CUSTOM_HASH_KEY, JSON.stringify({
+            baseHash: AI_CHAT_CODE_HASH,
+            customHash: newHash,
+            updatedAt: new Date().toISOString()
+          }));
+        } catch {}
+        this.lock(true);
+        this.syncAdminBadges();
+        return { ok: true, mode: "fallback", hash: newHash };
+      }
+    },
+
+    syncAdminBadges() {
+      const custom = this.hasLocalOverride();
+      const sBadge = document.getElementById("ai-chat-pw-mode-badge");
+      if (sBadge) {
+        sBadge.textContent = custom ? "Eigener Geräte-Code" : "Standard-Code";
+        sBadge.className = custom
+          ? "px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold"
+          : "px-2 py-0.5 rounded-full bg-white border border-indigo-200 text-indigo-700 text-[10px] font-bold";
+      }
+      const mBadge = document.getElementById("chat-pw-modal-status-badge");
+      if (mBadge) {
+        mBadge.textContent = custom ? "Eigener Geräte-Code aktiv" : "Standard-Code aktiv";
+        mBadge.className = custom
+          ? "px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold"
+          : "px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold";
+      }
+      const resetBtn = document.getElementById("btn-chat-pw-reset-local");
+      if (resetBtn) resetBtn.classList.toggle("hidden", !custom);
+    },
+
+    setAdminFeedback(msg, kind = "info") {
+      const fb = document.getElementById("chat-pw-admin-feedback");
+      if (!fb) return;
+      if (!msg) {
+        fb.classList.add("hidden");
+        fb.textContent = "";
+        return;
+      }
+      fb.classList.remove("hidden");
+      fb.textContent = msg;
+      if (kind === "ok") {
+        fb.className = "rounded-xl px-3 py-2 text-[11.5px] font-semibold leading-snug bg-emerald-50 border border-emerald-200 text-emerald-800";
+      } else if (kind === "error") {
+        fb.className = "rounded-xl px-3 py-2 text-[11.5px] font-semibold leading-snug bg-rose-50 border border-rose-200 text-rose-700";
+      } else {
+        fb.className = "rounded-xl px-3 py-2 text-[11.5px] font-semibold leading-snug bg-indigo-50 border border-indigo-200 text-indigo-800";
+      }
+    },
+
+    openAdminModal() {
+      const m = document.getElementById("chat-pw-admin-modal");
+      if (!m) return;
+      this.syncAdminBadges();
+      this.setAdminFeedback("");
+      document.getElementById("chat-pw-fallback-box")?.classList.add("hidden");
+      const p1 = document.getElementById("chat-pw-admin-pass");
+      const p2 = document.getElementById("chat-pw-new-code");
+      const p3 = document.getElementById("chat-pw-new-confirm");
+      if (p1) p1.value = "";
+      if (p2) { p2.value = ""; p2.type = "password"; }
+      if (p3) { p3.value = ""; p3.type = "password"; }
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+      setTimeout(() => p1?.focus(), 40);
+    },
+
+    closeAdminModal() {
+      const m = document.getElementById("chat-pw-admin-modal");
+      if (!m) return;
+      m.classList.add("hidden");
+      m.classList.remove("flex");
     },
 
     isUnlocked() {
@@ -9648,10 +9972,11 @@ Regeln:
         errEl.textContent = "";
         errEl.classList.add("hidden");
       }
+      this.syncAdminBadges();
     },
 
     unlock(rawCode) {
-      if (this.hashCode(rawCode) !== AI_CHAT_CODE_HASH) return false;
+      if (this.hashCode(rawCode) !== this.getActiveHash()) return false;
       try { sessionStorage.setItem(AI_CHAT_UNLOCK_KEY, "1"); } catch {}
       logResearch("ai_chat_unlocked");
       this.syncUI();
@@ -9703,6 +10028,108 @@ Regeln:
       document.getElementById("btn-lock-chat")?.addEventListener("click", () => {
         this.lock(false);
       });
+
+      // Studienleitung: Zugangscode ändern Modal
+      document.getElementById("btn-open-chat-pw-admin")?.addEventListener("click", () => this.openAdminModal());
+      document.getElementById("btn-settings-chat-pw-admin")?.addEventListener("click", () => this.openAdminModal());
+      document.getElementById("btn-close-chat-pw-admin")?.addEventListener("click", () => this.closeAdminModal());
+      document.getElementById("chat-pw-admin-modal")?.addEventListener("click", (e) => {
+        if (e.target === e.currentTarget) this.closeAdminModal();
+      });
+      document.getElementById("btn-toggle-new-chat-pw-vis")?.addEventListener("click", () => {
+        const p2 = document.getElementById("chat-pw-new-code");
+        const p3 = document.getElementById("chat-pw-new-confirm");
+        if (!p2) return;
+        const nextType = p2.type === "password" ? "text" : "password";
+        p2.type = nextType;
+        if (p3) p3.type = nextType;
+        p2.focus();
+      });
+
+      const readValidatedInputs = () => {
+        const adminPw = document.getElementById("chat-pw-admin-pass")?.value || "";
+        const c1 = (document.getElementById("chat-pw-new-code")?.value || "").trim();
+        const c2 = (document.getElementById("chat-pw-new-confirm")?.value || "").trim();
+        if (!adminPw.trim()) {
+          this.setAdminFeedback("Bitte zuerst das Studienleitung-Passwort eingeben.", "error");
+          document.getElementById("chat-pw-admin-pass")?.focus();
+          return null;
+        }
+        if (c1.length < 4) {
+          this.setAdminFeedback("Der neue Zugangscode muss mindestens 4 Zeichen lang sein.", "error");
+          document.getElementById("chat-pw-new-code")?.focus();
+          return null;
+        }
+        if (c1 !== c2) {
+          this.setAdminFeedback("Die beiden neuen Zugangscodes stimmen nicht überein.", "error");
+          document.getElementById("chat-pw-new-confirm")?.focus();
+          return null;
+        }
+        return { adminPw, newCode: c1 };
+      };
+
+      document.getElementById("chat-pw-admin-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const vals = readValidatedInputs();
+        if (!vals) return;
+        const res = this.setLocalCode(vals.adminPw, vals.newCode);
+        if (!res.ok) {
+          this.setAdminFeedback(res.error, "error");
+          return;
+        }
+        this.setAdminFeedback("Neuer Zugangscode ist ab sofort auf diesem Gerät aktiv. Der KI-Chat wurde zum Testen gesperrt.", "ok");
+        showToast("Neuer KI-Chat-Zugangscode auf diesem Gerät aktiv 🔒", "ok");
+      });
+
+      document.getElementById("btn-chat-pw-download-html")?.addEventListener("click", async () => {
+        const vals = readValidatedInputs();
+        if (!vals) return;
+        const btn = document.getElementById("btn-chat-pw-download-html");
+        if (btn) btn.disabled = true;
+        this.setAdminFeedback("Erzeuge aktualisierte index.html mit neuem Code-Hash…", "info");
+        try {
+          const res = await this.buildAndDownloadUpdatedIndex(vals.adminPw, vals.newCode);
+          if (!res.ok) {
+            this.setAdminFeedback(res.error, "error");
+            return;
+          }
+          if (res.mode === "downloaded") {
+            document.getElementById("chat-pw-fallback-box")?.classList.add("hidden");
+            this.setAdminFeedback("✓ Fertige index.html heruntergeladen! Lade diese Datei einfach auf GitHub hoch – danach gilt der neue Zugangscode sofort für alle Geräte.", "ok");
+            showToast("Aktualisierte index.html heruntergeladen 💾", "ok");
+          } else {
+            const line = `const AI_CHAT_CODE_HASH = "${res.hash}";`;
+            const codeEl = document.getElementById("chat-pw-fallback-code");
+            if (codeEl) codeEl.textContent = line;
+            document.getElementById("chat-pw-fallback-box")?.classList.remove("hidden");
+            this.setAdminFeedback("Lokal auf diesem Gerät aktiviert! Für GitHub Pages bitte die Seite über HTTPS (oder localhost) öffnen, dann wird index.html direkt heruntergeladen – oder die Hash-Zeile unten kopieren.", "ok");
+          }
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      });
+
+      document.getElementById("btn-copy-chat-pw-hash")?.addEventListener("click", () => {
+        const txt = document.getElementById("chat-pw-fallback-code")?.textContent || "";
+        if (txt) {
+          navigator.clipboard?.writeText(txt).catch(() => {});
+          showToast("Hash-Zeile kopiert 📋", "ok");
+        }
+      });
+
+      document.getElementById("btn-chat-pw-reset-local")?.addEventListener("click", () => {
+        const adminPw = document.getElementById("chat-pw-admin-pass")?.value || "";
+        const res = this.resetLocalCode(adminPw);
+        if (!res.ok) {
+          this.setAdminFeedback(res.error, "error");
+          document.getElementById("chat-pw-admin-pass")?.focus();
+          return;
+        }
+        document.getElementById("chat-pw-fallback-box")?.classList.add("hidden");
+        this.setAdminFeedback("Geräte-Code zurückgesetzt – es gilt wieder der Standard-Code aus der Datei.", "ok");
+        showToast("Zugangscode auf Standard zurückgesetzt", "ok");
+      });
+
       this.syncUI();
     }
   };
@@ -12425,8 +12852,8 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
       document.querySelectorAll(".home-nav-btn").forEach(btn => {
         const active = btn.dataset.hnav === nav;
         btn.className = active
-          ? "home-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-indigo-50 text-indigo-700 transition"
-          : "home-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition";
+          ? "home-nav-btn inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold bg-white text-indigo-700 shadow-xs transition"
+          : "home-nav-btn inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
       });
       ["start", "tasks", "projects"].forEach(k => {
         const sec = document.getElementById("home-view-" + k);
@@ -12697,7 +13124,7 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
     render() {
       const closeBtn = document.getElementById("btn-home-close");
       if (closeBtn) {
-        closeBtn.classList.toggle("invisible", !hasActiveProject());
+        closeBtn.classList.toggle("hidden", !hasActiveProject());
         closeBtn.disabled = !hasActiveProject();
       }
       AICoach.updateStatusBadge();
@@ -12706,13 +13133,67 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
         .map((p, idx) => ({ p, idx, ts: Date.parse(p.updatedAt || p.createdAt || "") || 0 }))
         .sort((a, b) => b.ts - a.ts);
 
-      // 1. Zuletzt verwendete Projekte (Startseite)
+      const countPill = document.getElementById("home-proj-count-pill");
+      if (countPill) {
+        countPill.textContent = String(sorted.length);
+        countPill.classList.toggle("hidden", sorted.length === 0);
+      }
+
+      // 0. Missionen-Schnellstart direkt auf der Startseite
+      const missionHost = document.getElementById("home-start-missions");
+      if (missionHost) {
+        const mStyles = {
+          task_akku:  { top: "from-amber-500 to-orange-500",   iconBg: "bg-amber-50 text-amber-700 border-amber-200/80",   badge: "Mit Akku-Simulation", hook: "Plane schlaue Wege & lade rechtzeitig an grünen Stationen auf.", svg: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><path d="M11 7l-3 5h4l-2 5"/></svg>` },
+          task_hafen: { top: "from-sky-500 to-blue-600",       iconBg: "bg-sky-50 text-sky-700 border-sky-200/80",         badge: "Logik & Planung",     hook: "Stapele Container in möglichst wenigen Zügen geschickt um.",    svg: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="13" width="14" height="4" rx="1"/><rect x="7.5" y="8" width="9" height="4" rx="1"/><rect x="10" y="3" width="4" height="4" rx="1"/></svg>` },
+          task_cnc:   { top: "from-emerald-500 to-teal-600",   iconBg: "bg-emerald-50 text-emerald-700 border-emerald-200/80", badge: "Präzision & Formen", hook: "Steuere Achsen exakt und zeichne geometrische Figuren.",        svg: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>` },
+          task_free:  { top: "from-violet-500 to-indigo-600",  iconBg: "bg-violet-50 text-violet-700 border-violet-200/80", badge: "Freie Kreativität",   hook: "Baue deine ganz eigene Roboter-, Sound- oder KI-Kamera-Idee.",  svg: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>` }
+        };
+        missionHost.innerHTML = AICoach.tasks.slice(0, 4).map(t => {
+          const ms = mStyles[t.id] || { top: "from-indigo-500 to-slate-600", iconBg: "bg-indigo-50 text-indigo-700 border-indigo-200/80", badge: "Aufgabe", hook: (t.studentBrief || "").slice(0, 78), svg: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>` };
+          const shortTitle = (t.title || "Aufgabe").replace(/^Aufgabe\s*\d+\s*:\s*/i, "");
+          return `
+            <button type="button" data-start-task="${esc(t.id)}" class="group text-left bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-300 shadow-2xs hover:shadow-md overflow-hidden flex flex-col justify-between transition focus:outline-none">
+              <div class="h-1.5 w-full bg-gradient-to-r ${ms.top}"></div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="w-8 h-8 rounded-xl border ${ms.iconBg} flex items-center justify-center shrink-0">${ms.svg}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold truncate">${esc(ms.badge)}</span>
+                  </div>
+                  <div class="font-extrabold text-[13.5px] text-slate-900 group-hover:text-indigo-700 leading-snug transition">${esc(shortTitle)}</div>
+                  <p class="text-[11.5px] text-slate-500 leading-relaxed">${esc(ms.hook)}</p>
+                </div>
+                <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-indigo-600 group-hover:text-indigo-800">
+                  <span>Mission öffnen</span>
+                  <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+                </div>
+              </div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      // 1. Zuletzt verwendete Projekte (Startseite) – oder freundlicher 3-Schritte-Wegweiser
       const recentHost = document.getElementById("home-recent-projects");
       if (recentHost) {
         if (!sorted.length) {
           recentHost.innerHTML = `
-            <div class="h-32 flex items-center px-2 text-xs text-slate-400 max-w-xs leading-relaxed">
-              Noch keine gespeicherten Projekte. Klicke links auf <strong class="text-slate-600 mx-1">+ Neues Projekt</strong> oder wähle eine Aufgabe unter <strong class="text-slate-600 mx-1">Aufgaben</strong>.
+            <div class="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-3 self-center">
+              <div class="rounded-2xl bg-indigo-50/60 border border-indigo-100 p-3.5 flex flex-col gap-1">
+                <span class="text-[10.5px] font-black text-indigo-600 uppercase tracking-wider">Schritt 1</span>
+                <div class="text-xs font-extrabold text-slate-800">Mission oder Projekt wählen</div>
+                <p class="text-[11px] text-slate-500 leading-snug">Klicke oben auf eine Mission oder starte links mit einer freien Fläche.</p>
+              </div>
+              <div class="rounded-2xl bg-teal-50/60 border border-teal-100 p-3.5 flex flex-col gap-1">
+                <span class="text-[10.5px] font-black text-teal-700 uppercase tracking-wider">Schritt 2</span>
+                <div class="text-xs font-extrabold text-slate-800">Blöcke bauen &amp; testen</div>
+                <p class="text-[11px] text-slate-500 leading-snug">Stecke Bausteine zusammen, verbinde deinen Hub per Bluetooth und drücke Play.</p>
+              </div>
+              <div class="rounded-2xl bg-violet-50/60 border border-violet-100 p-3.5 flex flex-col gap-1">
+                <span class="text-[10.5px] font-black text-violet-700 uppercase tracking-wider">Schritt 3</span>
+                <div class="text-xs font-extrabold text-slate-800">Reflektieren &amp; sichern</div>
+                <p class="text-[11px] text-slate-500 leading-snug">Nutze bei Bedarf den KI-Coach und exportiere deinen Stand jederzeit als JSON.</p>
+              </div>
             </div>
           `;
         } else {
@@ -12779,6 +13260,7 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
 
       document.getElementById("btn-home-hero-new").addEventListener("click", () => this.openNewProjectModal());
       document.getElementById("btn-home-hero-tasks").addEventListener("click", () => this.switchNav("tasks"));
+      document.getElementById("btn-home-see-all-tasks")?.addEventListener("click", () => this.switchNav("tasks"));
       document.getElementById("btn-home-new-card").addEventListener("click", () => this.openNewProjectModal());
       document.getElementById("btn-home-projects-new").addEventListener("click", () => this.openNewProjectModal());
 
