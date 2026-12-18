@@ -2616,24 +2616,15 @@
     const addAB = add("op_add", {}, { a: absA.id, b: absB.id });
     const f_setStrecke = add("var_set", { name: "Strecke", val: 0 }, { val: addAB.id });
 
-    // 2) ändere verbraucht um Strecke
+    // 2) Stufenlose Geschwindigkeits-Skalierung in beide Richtungen um 50 %:
+    //    ändere verbraucht um (Strecke * |A Geschwindigkeit|) / 50
+    //    (z. B. 25 % -> 0,5×, 50 % -> 1,0×, 65 % -> 1,3×, 80 % -> 1,6×, 100 % -> 2,0×)
     const vStrecke1 = add("var_get", { name: "Strecke" });
-    const f_chgVerbr1 = add("var_change", { name: "verbraucht", val: 1 }, { val: vStrecke1.id });
-
-    // 3) Stufenlose Geschwindigkeits-Strafe (> 50 %):
-    //    falls |A Geschwindigkeit| > 50, dann: ändere verbraucht um (Strecke * (|A Geschwindigkeit| - 50)) / 50
     const mSpdA = add("motor_speed_val", { port: "A" });
     const absSpdA = add("op_math", { fn: "Betrag" }, { val: mSpdA.id });
-    const gtSpd50 = add("op_gt", { b: 50 }, { a: absSpdA.id });
-    const f_ifFast = add("if_then", {}, { cond: gtSpd50.id });
-    const mSpdA2 = add("motor_speed_val", { port: "A" });
-    const absSpdA2 = add("op_math", { fn: "Betrag" }, { val: mSpdA2.id });
-    const subSpd50 = add("op_sub", { b: 50 }, { a: absSpdA2.id });
-    const vStrecke2 = add("var_get", { name: "Strecke" });
-    const mulPenalty = add("op_mul", {}, { a: vStrecke2.id, b: subSpd50.id });
-    const divPenalty = add("op_div", { b: 50 }, { a: mulPenalty.id });
-    const f_chgVerbr2 = add("var_change", { name: "verbraucht", val: 1 }, { val: divPenalty.id });
-    f_ifFast.childId = f_chgVerbr2.id;
+    const mulVerbr = add("op_mul", {}, { a: vStrecke1.id, b: absSpdA.id });
+    const divVerbr = add("op_div", { b: 50 }, { a: mulVerbr.id });
+    const f_chgVerbr = add("var_change", { name: "verbraucht", val: 1 }, { val: divVerbr.id });
 
     // 4) Letzte Positionen aktualisieren
     const mPosA2 = add("motor_pos_val", { port: "A" });
@@ -2676,7 +2667,7 @@
     chain(f_halt, f_showX, f_stopAll);
     f_ifEmpty.childId = f_halt.id;
 
-    chain(f_setStrecke, f_chgVerbr1, f_ifFast, f_setLastA, f_setLastB, f_ifCharge, f_ifEmpty);
+    chain(f_setStrecke, f_chgVerbr, f_setLastA, f_setLastB, f_ifCharge, f_ifEmpty);
     s1_forever.childId = f_setStrecke.id;
     chain(s1_start, s1_pair, s1_setVerbr0, s1_setLastA_init, s1_setLastB_init, s1_forever);
 
@@ -10024,7 +10015,7 @@ Bodenmatte (158 × 136 cm, 4 Spalten × 5 Reihen A3):
 Hardware & Akku-Mechanik (bereits als fertige Akku-Simulation auf der Arbeitsfläche vorinstalliert!):
 - Fahrmotoren an A+B (Kategorie Bewegung), Farbsensor nach unten gerichtet an Port C, erkennt sattes Grün (START, L1, L2).
 - Die Akku-Simulation misst laufend „Strecke“ = |Pos A − Letzte Position A| + |Pos B − Letzte Position B| und addiert dies zu „verbraucht“ (Grenze: 6000°, danach „halte an“, ✕ auf der Matrix und „stoppe alles“).
-- Wichtige Geschwindigkeits-Regel im Akku-Code: Bei |Geschwindigkeit A| > 50 % steigt der Verbrauch STUFENLOS bis zum Doppelten an (+ (|v| − 50) / 50 × Strecke, z. B. 65 % → 1,3×, 80 % → 1,6×, 100 % → 2,0×)!
+- Wichtige Geschwindigkeits-Regel im Akku-Code: Der Verbrauch skaliert STUFENLOS in beide Richtungen um 50 % mit der Formel (|v| / 50) × Strecke — unter 50 % spart der Roboter Akku (z. B. 25 % → 0,5×, 40 % → 0,8×, 50 % → 1,0×), über 50 % verbraucht er mehr (z. B. 65 % → 1,3×, 80 % → 1,6×, 100 % → 2,0×)!
 - Laden: Steht der Roboter auf Grün (Port C = Grün UND Strecke < 3) länger als 5 Sekunden (Stoppuhr > 5), ertönt „Jump“ und „verbraucht“ wird wieder auf 0 gesetzt (Akku voll = 10).
 - Live-Anzeige auf der 5×5-Matrix: „Akku“ = (6000 − verbraucht) / 600 gerundet (zeigt 10 bis 0). Zeitlimit: 75 s.
 - Die Kinder hängen ihr eigenes Fahrprogramm an ihren freien Startblock „Wenn Programm startet“ links – die beiden Akku-Stapel daneben sollen unverändert bleiben!
