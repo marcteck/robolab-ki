@@ -2630,14 +2630,14 @@
     const f_setStrecke = add("var_set", { name: "Strecke", val: 0 }, { val: addAB.id });
 
     // 2) Stufenlose Geschwindigkeits-Skalierung in beide Richtungen um 50 %:
-    //    ändere verbraucht um (Strecke * |A Geschwindigkeit|) / 50
+    //    ändere verbraucht um (Strecke * (|A Geschwindigkeit| / 50))
     //    (z. B. 25 % -> 0,5×, 50 % -> 1,0×, 65 % -> 1,3×, 80 % -> 1,6×, 100 % -> 2,0×)
     const vStrecke1 = add("var_get", { name: "Strecke" });
     const mSpdA = add("motor_speed_val", { port: "A" });
     const absSpdA = add("op_math", { fn: "Betrag" }, { val: mSpdA.id });
-    const mulVerbr = add("op_mul", {}, { a: vStrecke1.id, b: absSpdA.id });
-    const divVerbr = add("op_div", { b: 50 }, { a: mulVerbr.id });
-    const f_chgVerbr = add("var_change", { name: "verbraucht", val: 1 }, { val: divVerbr.id });
+    const divVerbr = add("op_div", { b: 50 }, { a: absSpdA.id });
+    const mulVerbr = add("op_mul", {}, { a: vStrecke1.id, b: divVerbr.id });
+    const f_chgVerbr = add("var_change", { name: "verbraucht", val: 1 }, { val: mulVerbr.id });
 
     // 4) Letzte Positionen aktualisieren
     const mPosA2 = add("motor_pos_val", { port: "A" });
@@ -2725,12 +2725,177 @@
     };
   }
 
+  function createCncStarterTemplate() {
+    let seq = 0;
+    const mkId = (prefix = "cnc_") => `${prefix}${++seq}_${Math.random().toString(36).slice(2, 6)}`;
+    const blocks = [];
+    const add = (type, params = {}, inputs = {}, pos = { x: 0, y: 0 }) => {
+      const def = BLOCK_DEFS[type];
+      const b = {
+        id: mkId(),
+        type,
+        cat: def ? def.cat : "control",
+        x: pos.x || 0,
+        y: pos.y || 0,
+        params: { ...(def?.defaults || {}), ...params },
+        inputs: { ...inputs },
+        nextId: null,
+        childId: null,
+        elseId: null
+      };
+      blocks.push(b);
+      return b;
+    };
+    const chain = (...list) => {
+      for (let i = 0; i < list.length - 1; i++) list[i].nextId = list[i + 1].id;
+      return list[0];
+    };
+
+    // STAPEL 0 (LINKS): Freier Startblock für das Fräs-/Plotter-Programm der Kinder (A=X, B=Y, C=Z)
+    add("when_start", {}, {}, { x: 40, y: 36 });
+
+    // STAPEL 1 (MITTE): Fräser-Hitze-Simulation für LEGO SPIKE XY-Plotter
+    //   Port A = X-Querschlitten (Portal), Port B = Y-Bauplatte (14M Zahnstange), Port C = Z-Stifthub (Kurbel)
+    const s1_start = add("when_start", {}, {}, { x: 410, y: 36 });
+    const s1_setHitze0 = add("var_set", { name: "Hitze", val: 0 });
+
+    const s1_posA_init = add("motor_pos_val", { port: "A" });
+    const s1_setLastA_init = add("var_set", { name: "Letzte Position A", val: 0 }, { val: s1_posA_init.id });
+
+    const s1_posB_init = add("motor_pos_val", { port: "B" });
+    const s1_setLastB_init = add("var_set", { name: "Letzte Position B", val: 0 }, { val: s1_posB_init.id });
+
+    const s1_posC_init = add("motor_pos_val", { port: "C" });
+    const s1_setStartC_init = add("var_set", { name: "Start Position C", val: 0 }, { val: s1_posC_init.id });
+
+    const s1_forever = add("forever");
+
+    // 1) Verfahrweg: setze Strecke auf |A Position - Letzte Position A| + |B Position - Letzte Position B|
+    const mPosA1 = add("motor_pos_val", { port: "A" });
+    const vLastA1 = add("var_get", { name: "Letzte Position A" });
+    const subA = add("op_sub", {}, { a: mPosA1.id, b: vLastA1.id });
+    const absA = add("op_math", { fn: "Betrag" }, { val: subA.id });
+
+    const mPosB1 = add("motor_pos_val", { port: "B" });
+    const vLastB1 = add("var_get", { name: "Letzte Position B" });
+    const subB = add("op_sub", {}, { a: mPosB1.id, b: vLastB1.id });
+    const absB = add("op_math", { fn: "Betrag" }, { val: subB.id });
+
+    const addAB = add("op_add", {}, { a: absA.id, b: absB.id });
+    const f_setStrecke = add("var_set", { name: "Strecke", val: 0 }, { val: addAB.id });
+
+    // 2) Prüfe: Ist der Stift unten (|C Position - Start Position C| > 45) UND wird gefräst (Strecke > 2)?
+    const mPosC1 = add("motor_pos_val", { port: "C" });
+    const vStartC1 = add("var_get", { name: "Start Position C" });
+    const subC = add("op_sub", {}, { a: mPosC1.id, b: vStartC1.id });
+    const absC = add("op_math", { fn: "Betrag" }, { val: subC.id });
+    const gtPenDown = add("op_gt", { b: 45 }, { a: absC.id });
+
+    const vStrecke1 = add("var_get", { name: "Strecke" });
+    const gtMove2 = add("op_gt", { b: 2 }, { a: vStrecke1.id });
+    const andMilling = add("op_and", {}, { c1: gtPenDown.id, c2: gtMove2.id });
+    const f_ifMilling = add("if_else", {}, { cond: andMilling.id });
+
+    // THEN (Stift unten & fährt -> Erhitzen proportional zu (|vA| + |vB|) / 50):
+    const vStrecke2 = add("var_get", { name: "Strecke" });
+    const mSpdA = add("motor_speed_val", { port: "A" });
+    const absSpdA = add("op_math", { fn: "Betrag" }, { val: mSpdA.id });
+    const mSpdB = add("motor_speed_val", { port: "B" });
+    const absSpdB = add("op_math", { fn: "Betrag" }, { val: mSpdB.id });
+    const sumSpdAB = add("op_add", {}, { a: absSpdA.id, b: absSpdB.id });
+    const divSpd50 = add("op_div", { b: 50 }, { a: sumSpdAB.id });
+    const mulHeat = add("op_mul", {}, { a: vStrecke2.id, b: divSpd50.id });
+    const f_addHeat = add("var_change", { name: "Hitze", val: 1 }, { val: mulHeat.id });
+    f_ifMilling.childId = f_addHeat.id;
+
+    // ELSE (Stift oben ODER Pause -> Fräser kühlt ab):
+    const vHitzeCool = add("var_get", { name: "Hitze" });
+    const gtHitze0 = add("op_gt", { b: 0 }, { a: vHitzeCool.id });
+    const f_ifCanCool = add("if_then", {}, { cond: gtHitze0.id });
+    const f_coolStep = add("var_change", { name: "Hitze", val: -18 });
+    const vHitzeNeg = add("var_get", { name: "Hitze" });
+    const ltHitze0 = add("op_lt", { b: 0 }, { a: vHitzeNeg.id });
+    const f_ifClamp0 = add("if_then", {}, { cond: ltHitze0.id });
+    const f_clampHitze0 = add("var_set", { name: "Hitze", val: 0 });
+    f_ifClamp0.childId = f_clampHitze0.id;
+    chain(f_coolStep, f_ifClamp0);
+    f_ifCanCool.childId = f_coolStep.id;
+    f_ifMilling.elseId = f_ifCanCool.id;
+
+    // 3) Letzte Positionen aktualisieren
+    const mPosA2 = add("motor_pos_val", { port: "A" });
+    const f_setLastA = add("var_set", { name: "Letzte Position A", val: 0 }, { val: mPosA2.id });
+    const mPosB2 = add("motor_pos_val", { port: "B" });
+    const f_setLastB = add("var_set", { name: "Letzte Position B", val: 0 }, { val: mPosB2.id });
+
+    // 4) Überhitzung (Hitze > 1800) -> Motoren A/B/C stoppen, ✕ zeigen, alles stoppen
+    const vHitzeOver = add("var_get", { name: "Hitze" });
+    const gtHitzeMax = add("op_gt", { b: 1800 }, { a: vHitzeOver.id });
+    const f_ifOverheat = add("if_then", {}, { cond: gtHitzeMax.id });
+    const f_stopA = add("motor_stop", { port: "A" });
+    const f_stopB = add("motor_stop", { port: "B" });
+    const f_stopC = add("motor_stop", { port: "C" });
+    const f_showX = add("light_show_sec", { icon: "✕", sec: 2 });
+    const f_stopAll = add("stop_all", { target: "alles" });
+    chain(f_stopA, f_stopB, f_stopC, f_showX, f_stopAll);
+    f_ifOverheat.childId = f_stopA.id;
+
+    chain(f_setStrecke, f_ifMilling, f_setLastA, f_setLastB, f_ifOverheat);
+    s1_forever.childId = f_setStrecke.id;
+    chain(s1_start, s1_setHitze0, s1_setLastA_init, s1_setLastB_init, s1_setStartC_init, s1_forever);
+
+    // STAPEL 2 (RECHTS UNTEN): Live-Stabilitätsanzeige (10..0) auf 5x5 Hub-Matrix
+    const s2_start = add("when_start", {}, {}, { x: 1020, y: 380 });
+    const s2_setAngez0 = add("var_set", { name: "angezeigt", val: 0 });
+    const s2_forever = add("forever");
+
+    const vHitzeDisp = add("var_get", { name: "Hitze" });
+    const sub1800 = add("op_sub", { a: 1800 }, { b: vHitzeDisp.id });
+    const div180 = add("op_div", { b: 180 }, { a: sub1800.id });
+    const rndZust = add("op_round", {}, { val: div180.id });
+    const s2_setZust = add("var_set", { name: "Zustand", val: 10 }, { val: rndZust.id });
+
+    const vZust1 = add("var_get", { name: "Zustand" });
+    const vAngez1 = add("var_get", { name: "angezeigt" });
+    const eqZust = add("op_eq", {}, { a: vZust1.id, b: vAngez1.id });
+    const notEqZ = add("op_not", {}, { c1: eqZust.id });
+    const s2_ifChanged = add("if_then", {}, { cond: notEqZ.id });
+
+    const vZust2 = add("var_get", { name: "Zustand" });
+    const s2_writeZust = add("light_write", { text: "" }, { text: vZust2.id });
+    const vZust3 = add("var_get", { name: "Zustand" });
+    const s2_setAngez = add("var_set", { name: "angezeigt", val: 0 }, { val: vZust3.id });
+    chain(s2_writeZust, s2_setAngez);
+    s2_ifChanged.childId = s2_writeZust.id;
+
+    chain(s2_setZust, s2_ifChanged);
+    s2_forever.childId = s2_setZust.id;
+    chain(s2_start, s2_setAngez0, s2_forever);
+
+    return {
+      blocks,
+      variables: {
+        "Hitze": 0,
+        "Letzte Position A": 0,
+        "Letzte Position B": 0,
+        "Start Position C": 0,
+        "Strecke": 0,
+        "angezeigt": 0,
+        "Zustand": 10
+      }
+    };
+  }
+
   function createStarterProject(name = "Projekt 1", taskId = "") {
     const now = new Date().toISOString();
     let blocks;
     let variables = {};
     if (taskId === "task_akku" && typeof BLOCK_DEFS !== "undefined") {
       const tpl = createAkkuStarterTemplate();
+      blocks = tpl.blocks;
+      variables = tpl.variables;
+    } else if (taskId === "task_cnc" && typeof BLOCK_DEFS !== "undefined") {
+      const tpl = createCncStarterTemplate();
       blocks = tpl.blocks;
       variables = tpl.variables;
     } else {
@@ -2757,7 +2922,7 @@
       ts: now,
       action: "session_start",
       kind: "init",
-      label: taskId === "task_akku" ? "Projekt gestartet (Akku-Vorlage)" : "Projekt gestartet (Ausgangsstand)",
+      label: taskId === "task_akku" ? "Projekt gestartet (Akku-Vorlage)" : (taskId === "task_cnc" ? "Projekt gestartet (CNC-Hitze-Vorlage)" : "Projekt gestartet (Ausgangsstand)"),
       detail: { name, taskId: taskId || "" },
       stats: {
         blocks: initBlocksClone.length,
@@ -2785,21 +2950,27 @@
   }
 
   function applyTaskTemplateIfUntouched(taskId) {
-    if (taskId !== "task_akku" || !hasActiveProject()) return;
+    if ((taskId !== "task_akku" && taskId !== "task_cnc") || !hasActiveProject()) return;
     const p = currentProject();
     if (!isProjectEffectivelyEmpty(p) || Object.keys(p.variables || {}).length > 0) return;
-    const tpl = createAkkuStarterTemplate();
+    const isCnc = taskId === "task_cnc";
+    const tpl = isCnc ? createCncStarterTemplate() : createAkkuStarterTemplate();
     p.blocks = tpl.blocks;
     p.variables = tpl.variables;
     if (typeof HistoryManager !== "undefined") {
-      HistoryManager.record("template_loaded", { taskId: "task_akku", title: "Akku-Problem Vorlage" }, { forceMilestone: true });
+      HistoryManager.record("template_loaded", {
+        taskId,
+        title: isCnc ? "CNC-Fräse Hitze-Vorlage" : "Akku-Problem Vorlage"
+      }, { forceMilestone: true });
     }
     saveToStorageNow();
     updateVariablesUI();
     renderPalette();
     renderCanvas();
     centerOnStartBlock();
-    showToast("Akku-Simulation automatisch auf der Arbeitsfläche geladen 🔋", "ok");
+    showToast(isCnc
+      ? "Fräser-Hitze-Simulation automatisch auf der Arbeitsfläche geladen 🔥"
+      : "Akku-Simulation automatisch auf der Arbeitsfläche geladen 🔋", "ok");
   }
 
   function isProjectEffectivelyEmpty(proj) {
@@ -10065,20 +10236,27 @@ Stufe 3 (Kran-Code ordnen): Hilf dabei, zuerst die exakten Motorpositionen für 
       id: "task_cnc",
       title: "Aufgabe 3: CNC-Fräse (Portalplotter)",
       showBrief: true,
-      studentBrief: "Programmiere deine 3-Achsen-CNC-Fräse (x-Brücke, y-Schlitten und z-Stifthub) so, dass sie eine präzise Bauteil-Kontur zeichnet – auch mit schrägen Linien! Auftragswechsel: Zeichne dasselbe Bauteil danach 1,5-mal so groß und versetzt daneben, ohne eine unerwünschte Verbindungslinie zu ziehen!",
-      aiKnowledge: `Studienkontext: AI & Robotics Explorer Camp (Kl. 4–6, Paararbeit an einer LEGO SPIKE Prime 3-Achsen-Portalbrücke). Realphänomen: Industrielle Präzisionsfertigung (CNC-Portalfräsen, Flachbett-Plotter, 3D-Druck, Kinematik wie ein Kirmes-Greifer).
-Hardware (3 Motoren):
-- x-Motor: fahrende Portalbrücke (links/rechts, Δx).
-- y-Motor: Querschlitten auf der Brücke (vor/zurück, Δy).
-- z-Motor: Stifthub mit 3D-gedrucktem Stifthalter (Stift senken = zeichnen, Stift heben = versetzen ohne Strich).
-Zwei eingebaute Schlüsselhürden (Didaktischer Kniff):
-1) Diagonalen-Falle (Steigung Δy/Δx): Wenn x- und y-Motor nacheinander laufen, entstehen Treppen statt gerader Schrägen! Für eine echte Diagonale müssen x- und y-Achse gleichzeitig laufen (z. B. über „starte Motor“ + „lasse ... laufen“ oder zwei parallele Ereignis-/Nachricht-Stapel), wobei das Geschwindigkeitsverhältnis die Steigung Δy/Δx bestimmt.
-2) Auftragswechsel (1,5× Skalierung & Versatz): „Dasselbe Bauteil jetzt 1,5× so groß und versetzt daneben!“ → bricht starres Hardcoding! Erzwingt Variablen (z. B. Faktor = 1.5 multipliziert mit den Grundstrecken über den grünen „×“-Operator) sowie gezieltes Anheben/Absenken der z-Achse beim Versetzen.
-Mathematischer Kern: Kartesische Koordinaten (x, y, z), Differenzvektoren (±Δx, ±Δy), Steigung/Proportionalität, Achsensymmetrie, Skalierung & Variablen.`,
-      scaffoldingHints: `Stufe 1 (Physisches Feedback nutzen): Bei einer Treppe statt einer Schräge: Frage, ob sich x-Brücke und y-Schlitten gerade nacheinander oder gleichzeitig bewegt haben. Bei einem Strich zwischen zwei Figuren: Frage, was der z-Motor (Stift) vor dem Weiterfahren machen muss.
-Stufe 2 (Mathematische & Programmier-Idee): Für Diagonalen: Reg an zu überlegen, wie beide Achsen-Motoren gleichzeitig laufen können und was passiert, wenn eine Achse schneller fährt als die andere (Steigung). Für die 1,5×-Vergrößerung: Frage, ob man wirklich jede einzelne Zahl von Hand umrechnen muss – oder ob eine orange Variable (z. B. „Faktor“) mit dem grünen „×“-Block aus Operatoren das automatisieren kann!
-Stufe 3 (Konkrete Umsetzung): Hilf beim sauberen Einsetzen einer Variable in den grünen „×“-Block (z. B. Grundstrecke × Faktor) oder beim Ablauf „Stift runter → Kontur → Stift hoch → versetzen → Stift runter“.`,
-      rules: "Verrate NIEMALS fertige Koordinatenfolgen oder kompletten Skalierungs-Code! Nutze immer das echte Feedback des Stifts (Treppe statt Schräge, Strich beim Versetzen) als Denkanstoß. Kindgerecht (Kl. 4–6), max. 4–5 Sätze, nur SPIKE-Wortblöcke."
+      studentBrief: "Programmiere deine 3-Achsen-CNC-Fräse (Port A = x-Schlitten, Port B = y-Bauplatte, Port C = z-Stifthub), sodass sie eine präzise Bauteil-Kontur zeichnet – auch mit schrägen Linien! Auftragswechsel: Zeichne dasselbe Bauteil danach 1,5-mal so groß und versetzt daneben, ohne unerwünschte Verbindungslinie. Achte dabei auf die Hitze-Anzeige (10→0) auf der Matrix: Wird der Fräser zu heiß (> 1800), bricht er ab und stoppt!",
+      aiKnowledge: `Studienkontext: AI & Robotics Explorer Camp (Kl. 4–6, Paararbeit am LEGO SPIKE Prime XY-Plotter / 3-Achsen-Portalbrücke nach QikEasy-Aufbau). Realphänomen: Industrielle CNC-Präzisionsfertigung & Werkzeugverschleiß / Überhitzung.
+Hardware & Verkabelung (SPIKE XY-Plotter):
+- Port A (X-Achse): Großer Motor oben auf der Portalbrücke, treibt über ein 12er-Kegelrad eine 14M-Zahnstange (seitlicher Querschlitten).
+- Port B (Y-Achse): Mittlerer Motor unten am Rahmen, treibt über ein 12er-Kegelrad eine 14M-Zahnstange unter der gelben 11×19-Bauplatte.
+- Port C (Z-Achse / Stifthub): Mittlerer Motor am X-Schlitten hebt/senkt den Stifthalter über einen kleinen Kurbelarm (~90°–180° Schwenk).
+- Wichtig (Zahnstangen-Grenze): Nutzbarer Verfahrweg je Achse beträgt ca. 7–8 cm (nur wenige hundert Grad Motordrehung) – zu große Werte lassen die Zahnstange an den Anschlag ratern!
+Hintergrund-Simulation „Fräser-Hitze“ (bereits vorinstalliert!):
+- Beim Programmstart merkt sich der Monitor „Start Position C“ (Stift oben!). Senkt man den Stift (|C Position − Start Position C| > 45°) und verfährt X/Y (Strecke > 2°), steigt „Hitze“ proportional zu Strecke × ((|A Geschwindigkeit| + |B Geschwindigkeit|) / 50).
+- Schnelles Fräsen oder schnelle Diagonalen (beide Achsen gleichzeitig!) treiben „Hitze“ rasant hoch; langsames Fräsen erzeugt kaum Hitze.
+- Abkühlen: Sobald der Stift gehoben ist (|C Position − Start Position C| ≤ 45°) ODER beide Achsen pausieren (Strecke ≤ 2°), sinkt „Hitze“ schrittweise (-18 je Schleifendurchlauf) wieder ab.
+- Grenze 1800: Wird Hitze > 1800, stoppen alle Motoren, ✕ erscheint und „stoppe alles“ beendet das Programm. Matrix zeigt live „Zustand“ (10 = kalt bis 0 = kurz vor Überhitzung).
+Drei eingebaute Schlüsselhürden (Didaktischer Kniff):
+1) Diagonalen-Falle (Steigung Δy/Δx): Wenn x- und y-Motor nacheinander laufen, entstehen Treppen statt gerader Schrägen! Für echte Diagonalen müssen Port A und Port B gleichzeitig laufen (z. B. über „starte Motor“ oder zwei parallele Ereignis-/Nachricht-Stapel), wobei das Geschwindigkeitsverhältnis die Steigung Δy/Δx bestimmt.
+2) Hitze-vs-Zeit-Trade-off: Vollgas + Diagonalen überhitzen den Fräser! Abhilfe: gezieltes Drosseln der Geschwindigkeit auf langen/schrägen Schnitten UND clevere Abkühlpausen (z. B. beim Versetzen mit gehobenem Stift).
+3) Auftragswechsel (1,5× Skalierung & Versatz): „Dasselbe Bauteil jetzt 1,5× so groß und versetzt daneben!“ → bricht starres Hardcoding! Erzwingt Variablen (z. B. Faktor = 1.5 multipliziert mit den Grundstrecken über den grünen „×“-Operator) sowie gezieltes Heben/Senken der z-Achse (Port C).
+Mathematischer Kern: Kartesische Koordinaten (x, y, z), Differenzvektoren (±Δx, ±Δy), Steigung/Proportionalität, Skalierung & Optimierung unter thermischem Budget.`,
+      scaffoldingHints: `Stufe 1 (Physisches & Hitze-Feedback nutzen): Bei einer Treppe statt einer Schräge: Frage, ob Port A (x) und Port B (y) gerade nacheinander oder gleichzeitig gelaufen sind. Bei einem Strich zwischen zwei Figuren oder schneller Überhitzung: Frage, ob Port C (Stifthub) vor dem Versetzen hochgefahren wurde und wie hoch das Tempo (A/B) gewählt war.
+Stufe 2 (Mathematische & Optimierungs-Idee): Für Diagonalen: Reg an zu überlegen, was passiert, wenn Port A und Port B gleichzeitig laufen und ein Motor schneller dreht als der andere (Steigung). Für die 1,5×-Vergrößerung: Frage, ob eine orange Variable „Faktor“ mit dem grünen „×“-Block das automatisieren kann. Gegen Überhitzung: Überlege, ob langsameres Tempo (< 50 %) oder eine kurze Pause mit gehobenem Stift helfen.
+Stufe 3 (Konkrete Umsetzung): Hilf beim sauberen Einsetzen von „Faktor“ in „×“ (Grundwinkel × Faktor), beim parallelen Starten von A und B oder bei der Abfolge „C senken → fräsen → C heben (kühlen) → versetzen“.`,
+      rules: "Verrate NIEMALS fertige Motorgrade, Koordinatenfolgen oder kompletten Skalierungs-Code! Nutze immer das echte Feedback des Stifts (Treppe statt Schräge, Strich beim Versetzen, sinkende Stabilitätszahl/✕ bei Überhitzung) als Denkanstoß. Kindgerecht (Kl. 4–6), max. 4–5 Sätze, nur SPIKE-Wortblöcke."
     },
     {
       id: "task_free",
@@ -11918,16 +12096,23 @@ Regeln:
 
     hasAkkuProtectedStacks(blocks = currentProject()?.blocks || []) {
       return blocks.some(b =>
-        String(b.id || "").startsWith("akku_") ||
-        (b.type === "var_set" && (b.params?.name === "verbraucht" || b.params?.name === "angezeigt"))
+        b.type === "var_set" && (b.params?.name === "verbraucht" || b.params?.name === "Hitze" || b.params?.name === "angezeigt")
       );
     },
 
     refreshUI() {
       const notice = document.getElementById("builder-akku-notice");
       if (notice) {
-        const hasAkku = hasActiveProject() && (currentProject().taskId === "task_akku" || this.hasAkkuProtectedStacks());
-        notice.classList.toggle("hidden", !hasAkku);
+        const taskId = hasActiveProject() ? currentProject().taskId : "";
+        const isCnc = taskId === "task_cnc" || (currentProject()?.blocks || []).some(b => String(b.id || "").startsWith("cnc_") || (b.type === "var_set" && b.params?.name === "Hitze"));
+        const hasProtected = hasActiveProject() && (taskId === "task_akku" || taskId === "task_cnc" || this.hasAkkuProtectedStacks());
+        notice.classList.toggle("hidden", !hasProtected);
+        const span = notice.querySelector("span");
+        if (span) {
+          span.textContent = isCnc
+            ? "Fräser-Hitze-Simulation bleibt geschützt – dein Plotter-Code wird links am freien Startblock eingesetzt."
+            : "Akku-Simulation bleibt geschützt – dein Fahrprogramm wird links am freien Startblock eingesetzt.";
+        }
       }
       AICoach.updateStatusBadge();
       this.renderHistory();
@@ -11962,7 +12147,9 @@ Regeln:
     },
 
     buildGeneratorSystemPrompt() {
-      const hasAkku = hasActiveProject() && (currentProject().taskId === "task_akku" || this.hasAkkuProtectedStacks());
+      const taskId = hasActiveProject() ? currentProject().taskId : "";
+      const hasAkku = hasActiveProject() && (taskId === "task_akku" || (this.hasAkkuProtectedStacks() && taskId !== "task_cnc"));
+      const hasCnc = hasActiveProject() && (taskId === "task_cnc");
       const hubPorts = SpikeBLE.connected
         ? Object.entries(SpikeBLE.ports).filter(([, v]) => v).map(([k, v]) => `Port ${k}: ${v.type}`).join(", ")
         : "nicht verbunden (Standard: Fahrmotoren A+B, Farbsensor C, Kraftsensor D, Abstandssensor E)";
@@ -12095,6 +12282,7 @@ WERTBLÖCKE / REPORTER (nur in inputs.<feld>):
 - Für „fahre bis Hindernis/Farbe“: erst move_start, dann wait_until mit passendem Sensor-Block, dann move_stop!
 - Wenn ein Ereignis („Wenn Farbe Rot ...“) gewünscht ist, nutze direkt einen passenden Ereignis-Hut (z. B. when_color, when_closer, when_pressed, when_hub_btn) ODER eine forever-Schleife mit if_then.
 ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter EINEM when_start-Hut (Tempo <= 50 % empfohlen, sonst doppelter Verbrauch). Erzeuge NICHT die Akku-Simulation neu!" : ""}
+${hasCnc ? "- WICHTIG (CNC-Fräse aktiv): Port A = X-Achse, Port B = Y-Achse, Port C = Z-Stifthub. Erzeuge NUR das Zeichenprogramm unter EINEM when_start-Hut. Erzeuge NICHT die Fräser-Hitze-Simulation neu!" : ""}
 - Modus: ${this.mode === "append" ? "ANHÄNGEN – erzeuge NUR die neuen zusätzlichen Blöcke, die ans bestehende Programm angehängt werden sollen." : "NEU BAUEN – erzeuge das vollständige gewünschte Programm (falls der Nutzer eine Änderung am bestehenden Programm beschreibt, übernimm die übrigen sinnvollen Schritte)."}`;
     },
 
@@ -12711,7 +12899,7 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
         if (!(v in proj.variables)) proj.variables[v] = 0;
       });
 
-      const isAkku = proj.taskId === "task_akku" || this.hasAkkuProtectedStacks(proj.blocks);
+      const isAkku = proj.taskId === "task_akku" || proj.taskId === "task_cnc" || this.hasAkkuProtectedStacks(proj.blocks);
 
       if (mode === "append") {
         // An bestehenden (linken) when_start-Stapel anhängen, zusätzliche Event-Hüte daneben setzen
@@ -12797,7 +12985,7 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
       const subIds = this.collectSubtreeIds(blocks, hatId);
       for (const id of subIds) {
         const b = blocks.find(x => x.id === id);
-        if (b && (b.type === "var_set" && (b.params?.name === "verbraucht" || b.params?.name === "angezeigt"))) {
+        if (b && b.type === "var_set" && (b.params?.name === "verbraucht" || b.params?.name === "Hitze" || b.params?.name === "angezeigt")) {
           return true;
         }
       }
@@ -12940,10 +13128,10 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
           variablesCreated: mat.variables
         });
 
-        const hasAkku = currentProject().taskId === "task_akku" || this.hasAkkuProtectedStacks();
+        const hasAkku = currentProject().taskId === "task_akku" || currentProject().taskId === "task_cnc" || this.hasAkkuProtectedStacks();
         showToast(
           hasAkku
-            ? `✨ ${mat.blocks.length} Blöcke am Startblock eingesetzt (Akku-Code geschützt)!`
+            ? `✨ ${mat.blocks.length} Blöcke am Startblock eingesetzt (Simulation geschützt)!`
             : `✨ ${mat.blocks.length} Blöcke aus Sprache erstellt!`,
           "ok"
         );
@@ -13595,7 +13783,7 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
         const mStyles = {
           task_akku:  { top: "from-amber-500 to-orange-500",   iconBg: "bg-amber-50 text-amber-700 border-amber-200/80",   badge: "Mit Akku-Simulation", hook: "Plane schlaue Wege & lade rechtzeitig an grünen Stationen auf.", svg: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><path d="M11 7l-3 5h4l-2 5"/></svg>` },
           task_hafen: { top: "from-sky-500 to-blue-600",       iconBg: "bg-sky-50 text-sky-700 border-sky-200/80",         badge: "Logik & Planung",     hook: "Stapele Container in möglichst wenigen Zügen geschickt um.",    svg: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="13" width="14" height="4" rx="1"/><rect x="7.5" y="8" width="9" height="4" rx="1"/><rect x="10" y="3" width="4" height="4" rx="1"/></svg>` },
-          task_cnc:   { top: "from-emerald-500 to-teal-600",   iconBg: "bg-emerald-50 text-emerald-700 border-emerald-200/80", badge: "Präzision & Formen", hook: "Steuere Achsen exakt und zeichne geometrische Figuren.",        svg: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>` },
+          task_cnc:   { top: "from-emerald-500 to-teal-600",   iconBg: "bg-emerald-50 text-emerald-700 border-emerald-200/80", badge: "Mit Hitze-Simulation", hook: "Fräse präzise Konturen, schräge Linien & 1,5×-Kopien ohne Überhitzung.", svg: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>` },
           task_free:  { top: "from-violet-500 to-indigo-600",  iconBg: "bg-violet-50 text-violet-700 border-violet-200/80", badge: "Freie Kreativität",   hook: "Baue deine ganz eigene Roboter-, Sound- oder KI-Kamera-Idee.",  svg: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>` }
         };
         missionHost.innerHTML = AICoach.tasks.slice(0, 4).map(t => {
@@ -13689,7 +13877,7 @@ ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter 
                 <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line">${esc(brief)}</p>
               </div>
               <div class="flex items-center justify-between pt-2 border-t border-black/5">
-                <span class="text-[11px] text-slate-500 font-medium">${t.id === "task_akku" ? "Startet mit fertiger Akku-Simulation 🔋" : "Startet mit Startblock"}</span>
+                <span class="text-[11px] text-slate-500 font-medium">${t.id === "task_akku" ? "Startet mit fertiger Akku-Simulation 🔋" : (t.id === "task_cnc" ? "Startet mit Fräser-Hitze-Simulation 🔥" : "Startet mit Startblock")}</span>
                 <button type="button" data-start-task="${esc(t.id)}" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-bold text-xs transition">
                   Aufgabe starten →
                 </button>
