@@ -2751,68 +2751,49 @@
       return list[0];
     };
 
-    // STAPEL 0 (LINKS): Freier Startblock für das Fräs-/Plotter-Programm der Kinder (A=X, B=Y, C=Z)
+    // STAPEL 0 (LINKS): Freier Startblock für das Laser-/Plotter-Programm der Kinder (A=X, B=Y, C=Z/Laser)
     add("when_start", {}, {}, { x: 40, y: 36 });
 
-    // STAPEL 1 (MITTE): Fräser-Hitze-Simulation für LEGO SPIKE XY-Plotter
-    //   Port A = X-Querschlitten (Portal), Port B = Y-Bauplatte (14M Zahnstange), Port C = Z-Stifthub (Kurbel)
+    // STAPEL 1 (MITTE): Option A – Reines Laser-Zeit-Modell über Port C (Z-Stifthub / Laser AN-AUS)
+    //   Port A & B verfahren X/Y; ONLY Motor C entscheidet, ob der Laser AN ist (|C - Start C| > 45°)
+    //   Solange C unten ist, zählt echte Brennzeit (Sekunden) in "Hitze" hoch; sobald C oben ist, kühlt er ab!
     const s1_start = add("when_start", {}, {}, { x: 410, y: 36 });
     const s1_setHitze0 = add("var_set", { name: "Hitze", val: 0 });
-
-    const s1_posA_init = add("motor_pos_val", { port: "A" });
-    const s1_setLastA_init = add("var_set", { name: "Letzte Position A", val: 0 }, { val: s1_posA_init.id });
-
-    const s1_posB_init = add("motor_pos_val", { port: "B" });
-    const s1_setLastB_init = add("var_set", { name: "Letzte Position B", val: 0 }, { val: s1_posB_init.id });
 
     const s1_posC_init = add("motor_pos_val", { port: "C" });
     const s1_setStartC_init = add("var_set", { name: "Start Position C", val: 0 }, { val: s1_posC_init.id });
 
+    const s1_t_init = add("sensor_timer_val");
+    const s1_setLastT_init = add("var_set", { name: "Letzte Zeit", val: 0 }, { val: s1_t_init.id });
+
     const s1_forever = add("forever");
 
-    // 1) Verfahrweg: setze Strecke auf |A Position - Letzte Position A| + |B Position - Letzte Position B|
-    const mPosA1 = add("motor_pos_val", { port: "A" });
-    const vLastA1 = add("var_get", { name: "Letzte Position A" });
-    const subA = add("op_sub", {}, { a: mPosA1.id, b: vLastA1.id });
-    const absA = add("op_math", { fn: "Betrag" }, { val: subA.id });
+    // 1) Verstrichene Zeit seit letztem Takt: Schrittzeit = Stoppuhr - Letzte Zeit
+    const tNow1 = add("sensor_timer_val");
+    const vLastT1 = add("var_get", { name: "Letzte Zeit" });
+    const subT = add("op_sub", {}, { a: tNow1.id, b: vLastT1.id });
+    const f_setDt = add("var_set", { name: "Schrittzeit", val: 0 }, { val: subT.id });
 
-    const mPosB1 = add("motor_pos_val", { port: "B" });
-    const vLastB1 = add("var_get", { name: "Letzte Position B" });
-    const subB = add("op_sub", {}, { a: mPosB1.id, b: vLastB1.id });
-    const absB = add("op_math", { fn: "Betrag" }, { val: subB.id });
-
-    const addAB = add("op_add", {}, { a: absA.id, b: absB.id });
-    const f_setStrecke = add("var_set", { name: "Strecke", val: 0 }, { val: addAB.id });
-
-    // 2) Prüfe: Ist der Stift unten (|C Position - Start Position C| > 45) UND wird gefräst (Strecke > 2)?
+    // 2) Prüfe: Ist Motor C heruntergelassen (|C Position - Start Position C| > 45)? -> Laser AN!
     const mPosC1 = add("motor_pos_val", { port: "C" });
     const vStartC1 = add("var_get", { name: "Start Position C" });
     const subC = add("op_sub", {}, { a: mPosC1.id, b: vStartC1.id });
     const absC = add("op_math", { fn: "Betrag" }, { val: subC.id });
-    const gtPenDown = add("op_gt", { b: 45 }, { a: absC.id });
+    const gtLaserOn = add("op_gt", { b: 45 }, { a: absC.id });
+    const f_ifLaserOn = add("if_else", {}, { cond: gtLaserOn.id });
 
-    const vStrecke1 = add("var_get", { name: "Strecke" });
-    const gtMove2 = add("op_gt", { b: 2 }, { a: vStrecke1.id });
-    const andMilling = add("op_and", {}, { c1: gtPenDown.id, c2: gtMove2.id });
-    const f_ifMilling = add("if_else", {}, { cond: andMilling.id });
+    // THEN (Laser AN -> echte Sekunden zu Hitze addieren, egal ob A/B fahren oder stehen):
+    const vDt1 = add("var_get", { name: "Schrittzeit" });
+    const f_addHeat = add("var_change", { name: "Hitze", val: 1 }, { val: vDt1.id });
+    f_ifLaserOn.childId = f_addHeat.id;
 
-    // THEN (Stift unten & fährt -> Erhitzen proportional zu (|vA| + |vB|) / 50):
-    const vStrecke2 = add("var_get", { name: "Strecke" });
-    const mSpdA = add("motor_speed_val", { port: "A" });
-    const absSpdA = add("op_math", { fn: "Betrag" }, { val: mSpdA.id });
-    const mSpdB = add("motor_speed_val", { port: "B" });
-    const absSpdB = add("op_math", { fn: "Betrag" }, { val: mSpdB.id });
-    const sumSpdAB = add("op_add", {}, { a: absSpdA.id, b: absSpdB.id });
-    const divSpd50 = add("op_div", { b: 50 }, { a: sumSpdAB.id });
-    const mulHeat = add("op_mul", {}, { a: vStrecke2.id, b: divSpd50.id });
-    const f_addHeat = add("var_change", { name: "Hitze", val: 1 }, { val: mulHeat.id });
-    f_ifMilling.childId = f_addHeat.id;
-
-    // ELSE (Stift oben ODER Pause -> Fräser kühlt ab):
+    // ELSE (C oben -> Laser AUS -> kühlt im 1:1-Takt wieder ab bis >= 0):
     const vHitzeCool = add("var_get", { name: "Hitze" });
     const gtHitze0 = add("op_gt", { b: 0 }, { a: vHitzeCool.id });
     const f_ifCanCool = add("if_then", {}, { cond: gtHitze0.id });
-    const f_coolStep = add("var_change", { name: "Hitze", val: -18 });
+    const vDt2 = add("var_get", { name: "Schrittzeit" });
+    const mulNegDt = add("op_mul", { b: -1 }, { a: vDt2.id });
+    const f_coolStep = add("var_change", { name: "Hitze", val: -1 }, { val: mulNegDt.id });
     const vHitzeNeg = add("var_get", { name: "Hitze" });
     const ltHitze0 = add("op_lt", { b: 0 }, { a: vHitzeNeg.id });
     const f_ifClamp0 = add("if_then", {}, { cond: ltHitze0.id });
@@ -2820,17 +2801,15 @@
     f_ifClamp0.childId = f_clampHitze0.id;
     chain(f_coolStep, f_ifClamp0);
     f_ifCanCool.childId = f_coolStep.id;
-    f_ifMilling.elseId = f_ifCanCool.id;
+    f_ifLaserOn.elseId = f_ifCanCool.id;
 
-    // 3) Letzte Positionen aktualisieren
-    const mPosA2 = add("motor_pos_val", { port: "A" });
-    const f_setLastA = add("var_set", { name: "Letzte Position A", val: 0 }, { val: mPosA2.id });
-    const mPosB2 = add("motor_pos_val", { port: "B" });
-    const f_setLastB = add("var_set", { name: "Letzte Position B", val: 0 }, { val: mPosB2.id });
+    // 3) Letzte Zeit aktualisieren
+    const tNow2 = add("sensor_timer_val");
+    const f_setLastT = add("var_set", { name: "Letzte Zeit", val: 0 }, { val: tNow2.id });
 
-    // 4) Überhitzung (Hitze > 1800) -> Motoren A/B/C stoppen, ✕ zeigen, alles stoppen
+    // 4) Überhitzung (Hitze > 5 Sekunden Netto-Laserzeit) -> Motoren A/B/C stoppen, ✕ zeigen, alles stoppen
     const vHitzeOver = add("var_get", { name: "Hitze" });
-    const gtHitzeMax = add("op_gt", { b: 1800 }, { a: vHitzeOver.id });
+    const gtHitzeMax = add("op_gt", { b: 5 }, { a: vHitzeOver.id });
     const f_ifOverheat = add("if_then", {}, { cond: gtHitzeMax.id });
     const f_stopA = add("motor_stop", { port: "A" });
     const f_stopB = add("motor_stop", { port: "B" });
@@ -2840,19 +2819,19 @@
     chain(f_stopA, f_stopB, f_stopC, f_showX, f_stopAll);
     f_ifOverheat.childId = f_stopA.id;
 
-    chain(f_setStrecke, f_ifMilling, f_setLastA, f_setLastB, f_ifOverheat);
-    s1_forever.childId = f_setStrecke.id;
-    chain(s1_start, s1_setHitze0, s1_setLastA_init, s1_setLastB_init, s1_setStartC_init, s1_forever);
+    chain(f_setDt, f_ifLaserOn, f_setLastT, f_ifOverheat);
+    s1_forever.childId = f_setDt.id;
+    chain(s1_start, s1_setHitze0, s1_setStartC_init, s1_setLastT_init, s1_forever);
 
-    // STAPEL 2 (RECHTS UNTEN): Live-Stabilitätsanzeige (10..0) auf 5x5 Hub-Matrix
-    const s2_start = add("when_start", {}, {}, { x: 1020, y: 380 });
+    // STAPEL 2 (RECHTS UNTEN): Live-Stabilitätsanzeige (10..0 für 0..5 s Hitze) auf 5x5 Hub-Matrix
+    const s2_start = add("when_start", {}, {}, { x: 960, y: 380 });
     const s2_setAngez0 = add("var_set", { name: "angezeigt", val: 0 });
     const s2_forever = add("forever");
 
     const vHitzeDisp = add("var_get", { name: "Hitze" });
-    const sub1800 = add("op_sub", { a: 1800 }, { b: vHitzeDisp.id });
-    const div180 = add("op_div", { b: 180 }, { a: sub1800.id });
-    const rndZust = add("op_round", {}, { val: div180.id });
+    const sub5 = add("op_sub", { a: 5 }, { b: vHitzeDisp.id });
+    const mul2 = add("op_mul", { b: 2 }, { a: sub5.id });
+    const rndZust = add("op_round", {}, { val: mul2.id });
     const s2_setZust = add("var_set", { name: "Zustand", val: 10 }, { val: rndZust.id });
 
     const vZust1 = add("var_get", { name: "Zustand" });
@@ -2876,10 +2855,9 @@
       blocks,
       variables: {
         "Hitze": 0,
-        "Letzte Position A": 0,
-        "Letzte Position B": 0,
         "Start Position C": 0,
-        "Strecke": 0,
+        "Letzte Zeit": 0,
+        "Schrittzeit": 0,
         "angezeigt": 0,
         "Zustand": 10
       }
@@ -2969,7 +2947,7 @@
     renderCanvas();
     centerOnStartBlock();
     showToast(isCnc
-      ? "Fräser-Hitze-Simulation automatisch auf der Arbeitsfläche geladen 🔥"
+      ? "Laser-Hitze-Simulation automatisch auf der Arbeitsfläche geladen 🔥"
       : "Akku-Simulation automatisch auf der Arbeitsfläche geladen 🔋", "ok");
   }
 
@@ -10236,27 +10214,27 @@ Stufe 3 (Kran-Code ordnen): Hilf dabei, zuerst die exakten Motorpositionen für 
       id: "task_cnc",
       title: "Aufgabe 3: CNC-Fräse (Portalplotter)",
       showBrief: true,
-      studentBrief: "Programmiere deine 3-Achsen-CNC-Fräse (Port A = x-Schlitten, Port B = y-Bauplatte, Port C = z-Stifthub), sodass sie eine präzise Bauteil-Kontur zeichnet – auch mit schrägen Linien! Auftragswechsel: Zeichne dasselbe Bauteil danach 1,5-mal so groß und versetzt daneben, ohne unerwünschte Verbindungslinie. Achte dabei auf die Hitze-Anzeige (10→0) auf der Matrix: Wird der Fräser zu heiß (> 1800), bricht er ab und stoppt!",
-      aiKnowledge: `Studienkontext: AI & Robotics Explorer Camp (Kl. 4–6, Paararbeit am LEGO SPIKE Prime XY-Plotter / 3-Achsen-Portalbrücke nach QikEasy-Aufbau). Realphänomen: Industrielle CNC-Präzisionsfertigung & Werkzeugverschleiß / Überhitzung.
+      studentBrief: "Programmiere deinen 3-Achsen-Laserplotter (Port A = x-Schlitten, Port B = y-Bauplatte, Port C = z-Stifthub/Laser), sodass er eine präzise Bauteil-Kontur abfährt – auch mit schrägen Linien! Auftragswechsel: Erstelle dasselbe Bauteil danach 1,5-mal so groß und versetzt daneben, ohne unerwünschte Verbindungslinie. Wichtig: Solange Port C heruntergelassen ist (Laser AN!), tickt die Laser-Hitze in Sekunden hoch (Limit: 5 s → Matrix 10→0) – wird C angehoben (Laser AUS), kühlt er sofort ab!",
+      aiKnowledge: `Studienkontext: AI & Robotics Explorer Camp (Kl. 4–6, Paararbeit am LEGO SPIKE Prime XY-Plotter / 3-Achsen-Portalbrücke nach QikEasy-Aufbau). Realphänomen: Industrielle CNC-/Laserfertigung (Thermisches Einschaltdauer-Limit / Laser-Kühlpausen).
 Hardware & Verkabelung (SPIKE XY-Plotter):
 - Port A (X-Achse): Großer Motor oben auf der Portalbrücke, treibt über ein 12er-Kegelrad eine 14M-Zahnstange (seitlicher Querschlitten).
 - Port B (Y-Achse): Mittlerer Motor unten am Rahmen, treibt über ein 12er-Kegelrad eine 14M-Zahnstange unter der gelben 11×19-Bauplatte.
-- Port C (Z-Achse / Stifthub): Mittlerer Motor am X-Schlitten hebt/senkt den Stifthalter über einen kleinen Kurbelarm (~90°–180° Schwenk).
+- Port C (Z-Achse / Stifthub = Laser AN/AUS): Mittlerer Motor am X-Schlitten hebt/senkt den Kopf über einen kleinen Kurbelarm (~90°–180° Schwenk).
 - Wichtig (Zahnstangen-Grenze): Nutzbarer Verfahrweg je Achse beträgt ca. 7–8 cm (nur wenige hundert Grad Motordrehung) – zu große Werte lassen die Zahnstange an den Anschlag ratern!
-Hintergrund-Simulation „Fräser-Hitze“ (bereits vorinstalliert!):
-- Beim Programmstart merkt sich der Monitor „Start Position C“ (Stift oben!). Senkt man den Stift (|C Position − Start Position C| > 45°) und verfährt X/Y (Strecke > 2°), steigt „Hitze“ proportional zu Strecke × ((|A Geschwindigkeit| + |B Geschwindigkeit|) / 50).
-- Schnelles Fräsen oder schnelle Diagonalen (beide Achsen gleichzeitig!) treiben „Hitze“ rasant hoch; langsames Fräsen erzeugt kaum Hitze.
-- Abkühlen: Sobald der Stift gehoben ist (|C Position − Start Position C| ≤ 45°) ODER beide Achsen pausieren (Strecke ≤ 2°), sinkt „Hitze“ schrittweise (-18 je Schleifendurchlauf) wieder ab.
-- Grenze 1800: Wird Hitze > 1800, stoppen alle Motoren, ✕ erscheint und „stoppe alles“ beendet das Programm. Matrix zeigt live „Zustand“ (10 = kalt bis 0 = kurz vor Überhitzung).
+Hintergrund-Simulation „Laser-Hitze über Motor C“ (Option A, bereits vorinstalliert!):
+- Beim Programmstart merkt sich der Monitor „Start Position C“ (Stift/Laser OBEN = AUS!).
+- Motor A und B erzeugen beim reinen Positionieren KEINERLEI Hitze! Erst und NUR solange Motor C heruntergelassen ist (|C Position − Start Position C| > 45°, Laser AN), zählt „Hitze“ die echte verstrichene Brennzeit in Sekunden (Stoppuhr − Letzte Zeit) hoch – egal ob X/Y gerade fahren oder auf einem Punkt verharren!
+- Abkühlen: Sobald Motor C wieder oben ist (|C Position − Start Position C| ≤ 45° → Laser automatisch AUS), kühlt „Hitze“ sofort im 1:1-Takt wieder herunter (bis 0).
+- Grenze 5 Sekunden: Wird Hitze > 5 (Netto-Brennzeit), stoppen alle Motoren (A/B/C), ✕ erscheint und „stoppe alles“ beendet das Programm. Matrix zeigt live „Zustand“ = (5 − Hitze) × 2 (10 = kalt, 0 = nach 5 s kurz vor Überhitzung).
 Drei eingebaute Schlüsselhürden (Didaktischer Kniff):
-1) Diagonalen-Falle (Steigung Δy/Δx): Wenn x- und y-Motor nacheinander laufen, entstehen Treppen statt gerader Schrägen! Für echte Diagonalen müssen Port A und Port B gleichzeitig laufen (z. B. über „starte Motor“ oder zwei parallele Ereignis-/Nachricht-Stapel), wobei das Geschwindigkeitsverhältnis die Steigung Δy/Δx bestimmt.
-2) Hitze-vs-Zeit-Trade-off: Vollgas + Diagonalen überhitzen den Fräser! Abhilfe: gezieltes Drosseln der Geschwindigkeit auf langen/schrägen Schnitten UND clevere Abkühlpausen (z. B. beim Versetzen mit gehobenem Stift).
-3) Auftragswechsel (1,5× Skalierung & Versatz): „Dasselbe Bauteil jetzt 1,5× so groß und versetzt daneben!“ → bricht starres Hardcoding! Erzwingt Variablen (z. B. Faktor = 1.5 multipliziert mit den Grundstrecken über den grünen „×“-Operator) sowie gezieltes Heben/Senken der z-Achse (Port C).
-Mathematischer Kern: Kartesische Koordinaten (x, y, z), Differenzvektoren (±Δx, ±Δy), Steigung/Proportionalität, Skalierung & Optimierung unter thermischem Budget.`,
-      scaffoldingHints: `Stufe 1 (Physisches & Hitze-Feedback nutzen): Bei einer Treppe statt einer Schräge: Frage, ob Port A (x) und Port B (y) gerade nacheinander oder gleichzeitig gelaufen sind. Bei einem Strich zwischen zwei Figuren oder schneller Überhitzung: Frage, ob Port C (Stifthub) vor dem Versetzen hochgefahren wurde und wie hoch das Tempo (A/B) gewählt war.
-Stufe 2 (Mathematische & Optimierungs-Idee): Für Diagonalen: Reg an zu überlegen, was passiert, wenn Port A und Port B gleichzeitig laufen und ein Motor schneller dreht als der andere (Steigung). Für die 1,5×-Vergrößerung: Frage, ob eine orange Variable „Faktor“ mit dem grünen „×“-Block das automatisieren kann. Gegen Überhitzung: Überlege, ob langsameres Tempo (< 50 %) oder eine kurze Pause mit gehobenem Stift helfen.
-Stufe 3 (Konkrete Umsetzung): Hilf beim sauberen Einsetzen von „Faktor“ in „×“ (Grundwinkel × Faktor), beim parallelen Starten von A und B oder bei der Abfolge „C senken → fräsen → C heben (kühlen) → versetzen“.`,
-      rules: "Verrate NIEMALS fertige Motorgrade, Koordinatenfolgen oder kompletten Skalierungs-Code! Nutze immer das echte Feedback des Stifts (Treppe statt Schräge, Strich beim Versetzen, sinkende Stabilitätszahl/✕ bei Überhitzung) als Denkanstoß. Kindgerecht (Kl. 4–6), max. 4–5 Sätze, nur SPIKE-Wortblöcke."
+1) Diagonalen-Falle (Steigung Δy/Δx): Wenn x- und y-Motor nacheinander laufen, entstehen Treppen statt gerader Schrägen UND man verliert kostbare Laser-Sekunden! Für echte Diagonalen müssen Port A und Port B gleichzeitig laufen, wobei das Geschwindigkeitsverhältnis die Steigung Δy/Δx bestimmt.
+2) Laser-Brennzeit-vs-Präzision-Trade-off: Wer zu langsam verfährt oder auf Punkten verweilt solange C unten ist, verbraucht zu viel Einschaltzeit und überhitzt (> 5 s)! Abhilfe: zügiges, abgestimmtes Verfahrtempo auf A/B UND gezieltes Anheben von Port C (Laser AUS / Kühlpause) zwischen Teilkonturen.
+3) Auftragswechsel (1,5× Skalierung & Versatz): „Dasselbe Bauteil jetzt 1,5× so groß und versetzt daneben!“ → bricht starres Hardcoding! Erzwingt Variablen (z. B. Faktor = 1.5 multipliziert mit den Grundstrecken über „×“) sowie gezieltes Heben von C (Versetzen ohne Strich + Abkühlen).
+Mathematischer Kern: Kartesische Koordinaten (x, y, z), Differenzvektoren (±Δx, ±Δy), Steigung/Proportionalität, Skalierung & Zeitbudgetierung.`,
+      scaffoldingHints: `Stufe 1 (Physisches & Hitze-Feedback nutzen): Bei einer Treppe statt einer Schräge: Frage, ob Port A (x) und Port B (y) nacheinander oder gleichzeitig gelaufen sind. Bei einem Strich zwischen zwei Figuren oder Überhitzung (> 5 s): Frage, ob Port C (Laser/Stift) wirklich hochgefahren wurde und wie lange er am Stück unten blieb.
+Stufe 2 (Mathematische & Optimierungs-Idee): Für Diagonalen: Reg an zu überlegen, was passiert, wenn Port A und Port B gleichzeitig laufen und ein Motor schneller dreht (Steigung). Für 1,5×: Variable „Faktor“ + „×“-Block. Gegen Überhitzung: Da nur die Dauer mit abgesenktem C zählt, hilft zügigeres Fahren auf A/B ODER ein kurzes Anheben von C zum Abkühlen!
+Stufe 3 (Konkrete Umsetzung): Hilf beim Einsetzen von „Faktor“ in „×“, beim parallelen Starten von A und B oder bei „C senken (Laser an) → Kontur → C heben (Laser aus & kühlt) → versetzen“.`,
+      rules: "Verrate NIEMALS fertige Motorgrade, Koordinatenfolgen oder kompletten Skalierungs-Code! Nutze immer das echte Feedback (Treppe statt Schräge, Strich beim Versetzen, sinkende Zustand-Zahl 10→0/✕ bei Überhitzung) als Denkanstoß. Kindgerecht (Kl. 4–6), max. 4–5 Sätze, nur SPIKE-Wortblöcke."
     },
     {
       id: "task_free",
@@ -12110,7 +12088,7 @@ Regeln:
         const span = notice.querySelector("span");
         if (span) {
           span.textContent = isCnc
-            ? "Fräser-Hitze-Simulation bleibt geschützt – dein Plotter-Code wird links am freien Startblock eingesetzt."
+            ? "Laser-Hitze-Simulation (Port C) bleibt geschützt – dein Plotter-Code wird links am freien Startblock eingesetzt."
             : "Akku-Simulation bleibt geschützt – dein Fahrprogramm wird links am freien Startblock eingesetzt.";
         }
       }
@@ -12282,7 +12260,7 @@ WERTBLÖCKE / REPORTER (nur in inputs.<feld>):
 - Für „fahre bis Hindernis/Farbe“: erst move_start, dann wait_until mit passendem Sensor-Block, dann move_stop!
 - Wenn ein Ereignis („Wenn Farbe Rot ...“) gewünscht ist, nutze direkt einen passenden Ereignis-Hut (z. B. when_color, when_closer, when_pressed, when_hub_btn) ODER eine forever-Schleife mit if_then.
 ${hasAkku ? "- WICHTIG (Akku-Problem aktiv): Erzeuge NUR das Fahrprogramm unter EINEM when_start-Hut (Tempo <= 50 % empfohlen, sonst doppelter Verbrauch). Erzeuge NICHT die Akku-Simulation neu!" : ""}
-${hasCnc ? "- WICHTIG (CNC-Fräse aktiv): Port A = X-Achse, Port B = Y-Achse, Port C = Z-Stifthub. Erzeuge NUR das Zeichenprogramm unter EINEM when_start-Hut. Erzeuge NICHT die Fräser-Hitze-Simulation neu!" : ""}
+${hasCnc ? "- WICHTIG (CNC-Laserplotter aktiv): Port A = X-Achse, Port B = Y-Achse, Port C = Z-Stifthub/Laser (unten = Laser AN, oben = Laser AUS). Erzeuge NUR das Zeichenprogramm unter EINEM when_start-Hut. Erzeuge NICHT die Laser-Hitze-Simulation neu!" : ""}
 - Modus: ${this.mode === "append" ? "ANHÄNGEN – erzeuge NUR die neuen zusätzlichen Blöcke, die ans bestehende Programm angehängt werden sollen." : "NEU BAUEN – erzeuge das vollständige gewünschte Programm (falls der Nutzer eine Änderung am bestehenden Programm beschreibt, übernimm die übrigen sinnvollen Schritte)."}`;
     },
 
@@ -13877,7 +13855,7 @@ ${hasCnc ? "- WICHTIG (CNC-Fräse aktiv): Port A = X-Achse, Port B = Y-Achse, Po
                 <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line">${esc(brief)}</p>
               </div>
               <div class="flex items-center justify-between pt-2 border-t border-black/5">
-                <span class="text-[11px] text-slate-500 font-medium">${t.id === "task_akku" ? "Startet mit fertiger Akku-Simulation 🔋" : (t.id === "task_cnc" ? "Startet mit Fräser-Hitze-Simulation 🔥" : "Startet mit Startblock")}</span>
+                <span class="text-[11px] text-slate-500 font-medium">${t.id === "task_akku" ? "Startet mit fertiger Akku-Simulation 🔋" : (t.id === "task_cnc" ? "Startet mit Laser-Hitze-Simulation 🔥" : "Startet mit Startblock")}</span>
                 <button type="button" data-start-task="${esc(t.id)}" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-bold text-xs transition">
                   Aufgabe starten →
                 </button>
