@@ -650,7 +650,7 @@
     }
     #block-select-list.grid-icons {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 4px;
     }
     #block-select-list.row-arrows {
@@ -2814,9 +2814,9 @@
     const f_stopA = add("motor_stop", { port: "A" });
     const f_stopB = add("motor_stop", { port: "B" });
     const f_stopC = add("motor_stop", { port: "C" });
-    const f_showX = add("light_show_sec", { icon: "✕", sec: 2 });
+    const f_showFlame = add("light_show_sec", { icon: "🔥", sec: 3 });
     const f_stopAll = add("stop_all", { target: "alles" });
-    chain(f_stopA, f_stopB, f_stopC, f_showX, f_stopAll);
+    chain(f_stopA, f_stopB, f_stopC, f_showFlame, f_stopAll);
     f_ifOverheat.childId = f_stopA.id;
 
     chain(f_setDt, f_ifLaserOn, f_setLastT, f_ifOverheat);
@@ -3330,14 +3330,14 @@
 
     // --- LICHT ---
     light_show_sec: {
-      cat: "light", shape: "stack", symbol: (b) => `💡 ${sel(b, "icon", ["♥", "😊", "★", "↑", "✔", "✕"])} ${num(b, "sec")}s`,
+      cat: "light", shape: "stack", symbol: (b) => `💡 ${sel(b, "icon", ["♥", "😊", "★", "↑", "✔", "✕", "🔥"])} ${num(b, "sec")}s`,
       defaults: { icon: "♥", sec: 2 },
-      render: (b) => `zeige ${sel(b, "icon", ["♥", "😊", "★", "↑", "✔", "✕"])} ${num(b, "sec")} Sekunden`
+      render: (b) => `zeige ${sel(b, "icon", ["♥", "😊", "★", "↑", "✔", "✕", "🔥"])} ${num(b, "sec")} Sekunden`
     },
     light_on: {
-      cat: "light", shape: "stack", symbol: (b) => `💡 ${sel(b, "icon", ["♥", "😊", "★", "↑", "✔", "✕"])}`,
+      cat: "light", shape: "stack", symbol: (b) => `💡 ${sel(b, "icon", ["♥", "😊", "★", "↑", "✔", "✕", "🔥"])}`,
       defaults: { icon: "♥" },
-      render: (b) => `zeige ${sel(b, "icon", ["♥", "😊", "★", "↑", "✔", "✕"])}`
+      render: (b) => `zeige ${sel(b, "icon", ["♥", "😊", "★", "↑", "✔", "✕", "🔥"])}`
     },
     light_write: {
       cat: "light", shape: "stack", symbol: (b) => `💡 ${txt(b, "text")}`,
@@ -4388,7 +4388,8 @@
     "★": "star",
     "↑": "up",
     "✔": "yes",
-    "✕": "no"
+    "✕": "no",
+    "🔥": "flame"
   };
 
   const PY_MOTOR_PATH_MAP = {
@@ -4868,7 +4869,14 @@
         "    'up':    (0,0,1,0,0, 0,1,1,1,0, 1,0,1,0,1, 0,0,1,0,0, 0,0,1,0,0),",
         "    'yes':   (0,0,0,0,0, 0,0,0,0,1, 0,0,0,1,0, 1,0,1,0,0, 0,1,0,0,0),",
         "    'no':    (1,0,0,0,1, 0,1,0,1,0, 0,0,1,0,0, 0,1,0,1,0, 1,0,0,0,1),",
+        "    'flame': (0,0,70,0,0, 0,90,95,45,0, 0,100,100,85,0, 40,100,100,100,35, 0,85,100,85,0),",
         "}",
+        "_FLAME_FRAMES = (",
+        "    (0,0,70,0,0, 0,90,95,45,0, 0,100,100,85,0, 40,100,100,100,35, 0,85,100,85,0),",
+        "    (0,0,40,85,0, 0,55,100,80,0, 35,90,100,100,0, 30,100,100,100,60, 0,85,100,85,0),",
+        "    (0,75,0,65,0, 0,85,95,80,0, 45,100,100,95,40, 50,100,100,100,55, 0,85,100,85,0),",
+        "    (0,55,100,0,0, 0,95,100,65,0, 30,95,100,100,35, 45,100,100,100,50, 0,85,100,85,0),",
+        ")",
         "def redraw_matrix():",
         "    b = max(0, min(100, int(matrix_brightness)))",
         "    if any(_matrix_base):",
@@ -4876,8 +4884,19 @@
         "def show_icon(key):",
         "    global _matrix_base",
         "    bmp = _ICONS.get(key, _ICONS['heart'])",
-        "    _matrix_base = [100 if px else 0 for px in bmp]",
+        "    _matrix_base = [int(px * 100 if px <= 1 else px) for px in bmp]",
         "    redraw_matrix()",
+        "async def show_flame_sec(dur_ms):",
+        "    global _matrix_base",
+        "    el = 0; idx = 0",
+        "    while el < dur_ms:",
+        "        if _stop_all: return",
+        "        _matrix_base = list(_FLAME_FRAMES[idx % len(_FLAME_FRAMES)])",
+        "        redraw_matrix()",
+        "        step = min(130, dur_ms - el)",
+        "        await runloop.sleep_ms(step)",
+        "        el += step; idx += 1",
+        "    clear_matrix()",
         "def clear_matrix():",
         "    global _matrix_base",
         "    _matrix_base = [0] * 25",
@@ -5143,9 +5162,13 @@
           out.push(`${indent}move_pair_stop()`);
         } else if (b.type === "light_show_sec") {
           const key = PY_ICON_KEY_MAP[p.icon] || "heart";
-          out.push(`${indent}show_icon('${key}')`);
-          out.push(`${indent}await runloop.sleep_ms(max(20, int((${compileExpr(b, "sec")}) * 1000)))`);
-          out.push(`${indent}clear_matrix()`);
+          if (key === "flame") {
+            out.push(`${indent}await show_flame_sec(max(130, int((${compileExpr(b, "sec")}) * 1000)))`);
+          } else {
+            out.push(`${indent}show_icon('${key}')`);
+            out.push(`${indent}await runloop.sleep_ms(max(20, int((${compileExpr(b, "sec")}) * 1000)))`);
+            out.push(`${indent}clear_matrix()`);
+          }
         } else if (b.type === "light_on") {
           const key = PY_ICON_KEY_MAP[p.icon] || "heart";
           out.push(`${indent}show_icon('${key}')`);
@@ -7341,7 +7364,7 @@
     pop.style.setProperty("--pop-border", cat.border);
 
     const isArrows = opts.length <= 4 && opts.every(o => ["↑","↓","←","→","↻","↺"].includes(String(o)));
-    const isIcons = opts.length <= 6 && opts.every(o => ["♥","😊","★","↑","✔","✕"].includes(String(o)));
+    const isIcons = opts.length <= 7 && opts.every(o => ["♥","😊","★","↑","✔","✕","🔥"].includes(String(o)));
     list.className = isArrows ? "row-arrows" : (isIcons ? "grid-icons" : "");
 
     list.innerHTML = opts.map((o, idx) => {
@@ -9399,21 +9422,37 @@
           py = `import runloop\nfrom hub import light_matrix\nasync def main():\n    await light_matrix.write(${pyStr(String(state.sim.matrix))}, ${bri})\nrunloop.run(main())\n`;
         } else {
           const holdMs = b.type === "light_show_sec" ? Math.max(100, Math.round(evalInputVal(b, "sec") * 1000)) : 2000;
-          const bitmaps = {
-            "♥": "0,1,0,1,0,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0,0,0,1,0,0",
-            "😊": "0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,1,0,1,1,1,0",
-            "★": "0,0,1,0,0,0,1,1,1,0,1,1,1,1,1,0,1,1,1,0,0,1,0,1,0",
-            "↑": "0,0,1,0,0,0,1,1,1,0,1,0,1,0,1,0,0,1,0,0,0,0,1,0,0",
-            "✔": "0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,0,0,1,0,0,0",
-            "✕": "1,0,0,0,1,0,1,0,1,0,0,0,1,0,0,0,1,0,1,0,1,0,0,0,1"
-          };
-          const bmp = bitmaps[p.icon] || bitmaps["♥"];
-          py = `import runloop\nfrom hub import light_matrix\nasync def main():\n    light_matrix.show([${bri} if x else 0 for x in (${bmp})])\n    await runloop.sleep_ms(${holdMs})\n${b.type === "light_show_sec" ? "    light_matrix.clear()\n" : ""}runloop.run(main())\n`;
+          if (p.icon === "🔥") {
+            py = `import runloop\nfrom hub import light_matrix\n_FL = ((0,0,70,0,0,0,90,95,45,0,0,100,100,85,0,40,100,100,100,35,0,85,100,85,0),(0,0,40,85,0,0,55,100,80,0,35,90,100,100,0,30,100,100,100,60,0,85,100,85,0),(0,75,0,65,0,0,85,95,80,0,45,100,100,95,40,50,100,100,100,55,0,85,100,85,0),(0,55,100,0,0,0,95,100,65,0,30,95,100,100,35,45,100,100,100,50,0,85,100,85,0))\nasync def main():\n    el = 0; i = 0\n    while el < ${holdMs}:\n        light_matrix.show([int(x * ${bri} / 100) for x in _FL[i % 4]])\n        st = min(130, ${holdMs} - el)\n        await runloop.sleep_ms(st)\n        el += st; i += 1\n${b.type === "light_show_sec" ? "    light_matrix.clear()\n" : ""}runloop.run(main())\n`;
+          } else {
+            const bitmaps = {
+              "♥": "0,1,0,1,0,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0,0,0,1,0,0",
+              "😊": "0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,1,0,1,1,1,0",
+              "★": "0,0,1,0,0,0,1,1,1,0,1,1,1,1,1,0,1,1,1,0,0,1,0,1,0",
+              "↑": "0,0,1,0,0,0,1,1,1,0,1,0,1,0,1,0,0,1,0,0,0,0,1,0,0",
+              "✔": "0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,0,0,1,0,0,0",
+              "✕": "1,0,0,0,1,0,1,0,1,0,0,0,1,0,0,0,1,0,1,0,1,0,0,0,1"
+            };
+            const bmp = bitmaps[p.icon] || bitmaps["♥"];
+            py = `import runloop\nfrom hub import light_matrix\nasync def main():\n    light_matrix.show([${bri} if x else 0 for x in (${bmp})])\n    await runloop.sleep_ms(${holdMs})\n${b.type === "light_show_sec" ? "    light_matrix.clear()\n" : ""}runloop.run(main())\n`;
+          }
         }
         await SpikeBLE.uploadAndRunPython(py, state.slot, false).catch(() => {});
       }
       if (b.type === "light_show_sec") {
-        await abortableSleep(Math.max(100, evalInputVal(b, "sec") * 1000), tok);
+        if (p.icon === "🔥") {
+          const totalMs = Math.max(130, evalInputVal(b, "sec") * 1000);
+          let el = 0, fIdx = 0;
+          while (el < totalMs && tok === state.runToken && state.running) {
+            state.sim._flameFrame = fIdx % 4;
+            drawSimulator();
+            const step = Math.min(130, totalMs - el);
+            await abortableSleep(step, tok);
+            el += step; fIdx++;
+          }
+        } else {
+          await abortableSleep(Math.max(100, evalInputVal(b, "sec") * 1000), tok);
+        }
         if (tok === state.runToken) {
           state.sim.matrix = "";
           drawSimulator();
@@ -9642,10 +9681,28 @@
     ctx.beginPath();
     ctx.roundRect(-13, -15, 26, 22, 3);
     ctx.fill();
-    ctx.fillStyle = `rgba(253, 224, 71, ${Math.max(0.2, state.sim.brightness / 100)})`;
-    ctx.font = "bold 12px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(String(state.sim.matrix || "").slice(0, 4), 0, 0);
+    if (state.sim.matrix === "🔥") {
+      const flFrames = [
+        [0,0,70,0,0, 0,90,95,45,0, 0,100,100,85,0, 40,100,100,100,35, 0,85,100,85,0],
+        [0,0,40,85,0, 0,55,100,80,0, 35,90,100,100,0, 30,100,100,100,60, 0,85,100,85,0],
+        [0,75,0,65,0, 0,85,95,80,0, 45,100,100,95,40, 50,100,100,100,55, 0,85,100,85,0],
+        [0,55,100,0,0, 0,95,100,65,0, 30,95,100,100,35, 45,100,100,100,50, 0,85,100,85,0]
+      ];
+      const fr = flFrames[(state.sim._flameFrame || 0) % 4];
+      for (let r = 0; r < 5; r++) {
+        for (let col = 0; col < 5; col++) {
+          const val = fr[r * 5 + col];
+          if (!val) continue;
+          ctx.fillStyle = val >= 90 ? "rgba(254, 240, 138, 0.96)" : (val >= 70 ? "rgba(251, 146, 60, 0.92)" : "rgba(239, 68, 68, 0.85)");
+          ctx.fillRect(-10 + col * 4.2, -13 + r * 3.8, 3.2, 2.9);
+        }
+      }
+    } else {
+      ctx.fillStyle = `rgba(253, 224, 71, ${Math.max(0.2, state.sim.brightness / 100)})`;
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(String(state.sim.matrix || "").slice(0, 4), 0, 0);
+    }
 
     // Einschalttaste mit LED-Farbe
     ctx.fillStyle = state.sim.btnColor;
@@ -10225,7 +10282,7 @@ Hintergrund-Simulation „Laser-Hitze über Motor C“ (Option A, bereits vorins
 - Beim Programmstart merkt sich der Monitor „Start Position C“ (Stift/Laser OBEN = AUS!).
 - Motor A und B erzeugen beim reinen Positionieren KEINERLEI Hitze! Erst und NUR solange Motor C heruntergelassen ist (|C Position − Start Position C| > 45°, Laser AN), zählt „Hitze“ die echte verstrichene Brennzeit in Sekunden (Stoppuhr − Letzte Zeit) hoch – egal ob X/Y gerade fahren oder auf einem Punkt verharren!
 - Abkühlen: Sobald Motor C wieder oben ist (|C Position − Start Position C| ≤ 45° → Laser automatisch AUS), kühlt „Hitze“ sofort im 1:1-Takt wieder herunter (bis 0).
-- Grenze 5 Sekunden: Wird Hitze > 5 (Netto-Brennzeit), stoppen alle Motoren (A/B/C), ✕ erscheint und „stoppe alles“ beendet das Programm. Matrix zeigt live „Zustand“ = (5 − Hitze) × 2 (10 = kalt, 0 = nach 5 s kurz vor Überhitzung).
+- Grenze 5 Sekunden: Wird Hitze > 5 (Netto-Brennzeit), stoppen alle Motoren (A/B/C), eine lodernde Pixel-Flamme 🔥 erscheint auf der Matrix und „stoppe alles“ beendet das Programm. Matrix zeigt live „Zustand“ = (5 − Hitze) × 2 (10 = kalt, 0 = nach 5 s kurz vor Überhitzung).
 Drei eingebaute Schlüsselhürden (Didaktischer Kniff):
 1) Diagonalen-Falle (Steigung Δy/Δx): Wenn x- und y-Motor nacheinander laufen, entstehen Treppen statt gerader Schrägen UND man verliert kostbare Laser-Sekunden! Für echte Diagonalen müssen Port A und Port B gleichzeitig laufen, wobei das Geschwindigkeitsverhältnis die Steigung Δy/Δx bestimmt.
 2) Laser-Brennzeit-vs-Präzision-Trade-off: Wer zu langsam verfährt oder auf Punkten verweilt solange C unten ist, verbraucht zu viel Einschaltzeit und überhitzt (> 5 s)! Abhilfe: zügiges, abgestimmtes Verfahrtempo auf A/B UND gezieltes Anheben von Port C (Laser AUS / Kühlpause) zwischen Teilkonturen.
@@ -10234,7 +10291,7 @@ Mathematischer Kern: Kartesische Koordinaten (x, y, z), Differenzvektoren (±Δx
       scaffoldingHints: `Stufe 1 (Physisches & Hitze-Feedback nutzen): Bei einer Treppe statt einer Schräge: Frage, ob Port A (x) und Port B (y) nacheinander oder gleichzeitig gelaufen sind. Bei einem Strich zwischen zwei Figuren oder Überhitzung (> 5 s): Frage, ob Port C (Laser/Stift) wirklich hochgefahren wurde und wie lange er am Stück unten blieb.
 Stufe 2 (Mathematische & Optimierungs-Idee): Für Diagonalen: Reg an zu überlegen, was passiert, wenn Port A und Port B gleichzeitig laufen und ein Motor schneller dreht (Steigung). Für 1,5×: Variable „Faktor“ + „×“-Block. Gegen Überhitzung: Da nur die Dauer mit abgesenktem C zählt, hilft zügigeres Fahren auf A/B ODER ein kurzes Anheben von C zum Abkühlen!
 Stufe 3 (Konkrete Umsetzung): Hilf beim Einsetzen von „Faktor“ in „×“, beim parallelen Starten von A und B oder bei „C senken (Laser an) → Kontur → C heben (Laser aus & kühlt) → versetzen“.`,
-      rules: "Verrate NIEMALS fertige Motorgrade, Koordinatenfolgen oder kompletten Skalierungs-Code! Nutze immer das echte Feedback (Treppe statt Schräge, Strich beim Versetzen, sinkende Zustand-Zahl 10→0/✕ bei Überhitzung) als Denkanstoß. Kindgerecht (Kl. 4–6), max. 4–5 Sätze, nur SPIKE-Wortblöcke."
+      rules: "Verrate NIEMALS fertige Motorgrade, Koordinatenfolgen oder kompletten Skalierungs-Code! Nutze immer das echte Feedback (Treppe statt Schräge, Strich beim Versetzen, sinkende Zustand-Zahl 10→0/Flamme 🔥 bei Überhitzung) als Denkanstoß. Kindgerecht (Kl. 4–6), max. 4–5 Sätze, nur SPIKE-Wortblöcke."
     },
     {
       id: "task_free",
@@ -12189,8 +12246,8 @@ MOTOREN (einzelne Motoren):
 - motor_speed: { port:"A".."F", speed:75 }
 
 LICHT:
-- light_show_sec: { icon:"♥"|"😊"|"★"|"↑"|"✔"|"✕", sec:2 }
-- light_on: { icon:"♥"|"😊"|"★"|"↑"|"✔"|"✕" }
+- light_show_sec: { icon:"♥"|"😊"|"★"|"↑"|"✔"|"✕"|"🔥", sec:2 }
+- light_on: { icon:"♥"|"😊"|"★"|"↑"|"✔"|"✕"|"🔥" }
 - light_write: { text:"Hallo" }
 - light_off: {}
 - light_brightness: { pct:75 }
@@ -12312,6 +12369,7 @@ ${hasCnc ? "- WICHTIG (CNC-Laserplotter aktiv): Port A = X-Achse, Port B = Y-Ach
       if (s === "↑" || s.includes("pfeil") || s.includes("arrow") || s.includes("hoch")) return "↑";
       if (s === "✔" || s.includes("haken") || s.includes("yes") || s.includes("ok") || s.includes("check") || s.includes("ja")) return "✔";
       if (s === "✕" || s === "x" || s.includes("kreuz") || s.includes("no") || s.includes("nein") || s.includes("cross")) return "✕";
+      if (s === "🔥" || s.includes("flamm") || s.includes("feuer") || s.includes("fire") || s.includes("brand") || s.includes("hitze")) return "🔥";
       return "♥";
     },
 
@@ -12769,7 +12827,7 @@ ${hasCnc ? "- WICHTIG (CNC-Laserplotter aktiv): Port A = X-Achse, Port B = Y-Ach
           return out;
         }
         // Licht: Symbol
-        if (lc.includes("zeig") || lc.includes("herz") || lc.includes("smil") || lc.includes("gesicht") || lc.includes("stern") || lc.includes("kreuz") || lc.includes("haken")) {
+        if (lc.includes("zeig") || lc.includes("herz") || lc.includes("smil") || lc.includes("gesicht") || lc.includes("stern") || lc.includes("kreuz") || lc.includes("haken") || lc.includes("flamm") || lc.includes("feuer")) {
           const icon = this.normalizeIcon(lc);
           if (lc.includes("sek")) {
             out.push({ type: "light_show_sec", params: { icon, sec: parseNum(lc, 2) } });
